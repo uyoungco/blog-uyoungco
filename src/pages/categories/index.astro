@@ -1,0 +1,10 @@
+---
+import Categories from '../../components/persona5/Categories';
+import { getPosts, groupPosts } from '../../data/posts';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+import '../../styles/persona5/categories-metro.css';
+---
+
+<PersonaLayout title="分类" scene="tokyo-metro" bodyClass="p5r-page-categories">
+  <Categories client:load terms={groupPosts(await getPosts(), 'categories')} />
+</PersonaLayout>

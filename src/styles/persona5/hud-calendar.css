@@ -1,0 +1,893 @@
+/* =============================================================================
+   Persona 5 Royal · 左上角日历 / 曜日 / 实时天气 / 时段 HUD 悬浮挂件样式表
+   - 独立作用域前缀：.p5-hud-calendar / .p5-hud-pop（高内聚低耦合，零副作用）
+   - 严格独立于定稿导航栏 .p5-header，依据 --p5-hud-nav-height 动态贴合其正下方
+   - 原生支持双主题联动：metaverse-dark（红黑深色）↔ maruki-light（第三学期黑白反转）
+   ============================================================================= */
+
+:root,
+:root[data-theme="metaverse-dark"] {
+  /* 深色默认：经典 P5 黑底白字 + 猩红点缀 */
+  --hud-plate-bg: #0A0B0F;
+  --hud-plate-frame: #FFFFFF;
+  --hud-plate-shadow: #E60012;
+  --hud-plate-accent-edge: #E60012;
+  --hud-digit-color: #FFFFFF;
+  --hud-digit-stroke: #0A0B0F;
+  --hud-slash-fill: #E60012;
+  --hud-slash-stroke: #FFFFFF;
+
+  --hud-wd-bg: #FFFFFF;
+  --hud-wd-text: #0A0B0F;
+  --hud-wd-frame: #0A0B0F;
+  --hud-wd-shadow: #E60012;
+  --hud-wd-sat-bg: #29B6F6;
+  --hud-wd-sat-text: #07131E;
+  --hud-wd-sat-shadow: #0A0B0F;
+  --hud-wd-sun-bg: #E60012;
+  --hud-wd-sun-text: #FFFFFF;
+  --hud-wd-sun-shadow: #0A0B0F;
+
+  --hud-weather-bg: #0A0B0F;
+  --hud-weather-frame: #FFFFFF;
+  --hud-weather-shadow: #E60012;
+  --hud-weather-ink: #FFFFFF;
+  --hud-weather-ink-sub: #0A0B0F;
+  --hud-weather-accent: #E60012;
+  --hud-weather-bolt: #FFD400;
+  --hud-weather-temp-bg: #E60012;
+  --hud-weather-temp-text: #FFFFFF;
+
+  --hud-phase-bg: #0A0B0F;
+  --hud-phase-frame: #FFFFFF;
+  --hud-phase-stripe: #E60012;
+  --hud-phase-text: #FFFFFF;
+  --hud-phase-sub: #FF7882;
+  --hud-phase-shadow: #E60012;
+
+  --hud-pop-bg: #0D0E14;
+  --hud-pop-surface: #161822;
+  --hud-pop-border: #FFFFFF;
+  --hud-pop-accent: #E60012;
+  --hud-pop-text: #F2F4F8;
+  --hud-pop-muted: #A2A8B8;
+  --hud-pop-shadow: 6px 6px 0 #E60012;
+  --hud-mona-bg: #FFFFFF;
+  --hud-mona-ink: #0B0C10;
+  --hud-mona-eye: #29B6F6;
+  --hud-mona-scarf: #FFC800;
+
+  --hud-pill-bg: #0B0C10;
+  --hud-pill-border: #FFFFFF;
+  --hud-pill-text: #FFFFFF;
+  --hud-pill-shadow: #E60012;
+}
+
+:root[data-theme="maruki-light"] {
+  /* 第三学期彩蛋「黑白反转」：纯白底板 + 幽深认知蓝/黑数字 + 伊甸鎏金描边 */
+  --hud-plate-bg: #FFFFFF;
+  --hud-plate-frame: #0E1C36;
+  --hud-plate-shadow: rgba(21, 62, 144, 0.36);
+  --hud-plate-accent-edge: #C59B27;
+  --hud-digit-color: #0E1C36;
+  --hud-digit-stroke: #FFFFFF;
+  --hud-slash-fill: #153E90;
+  --hud-slash-stroke: #D4AF37;
+
+  --hud-wd-bg: #0E1C36;
+  --hud-wd-text: #FFFFFF;
+  --hud-wd-frame: #C59B27;
+  --hud-wd-shadow: rgba(21, 62, 144, 0.28);
+  --hud-wd-sat-bg: #29B6F6;
+  --hud-wd-sat-text: #061A2C;
+  --hud-wd-sat-shadow: #153E90;
+  --hud-wd-sun-bg: #E60012;
+  --hud-wd-sun-text: #FFFFFF;
+  --hud-wd-sun-shadow: #0E1C36;
+
+  --hud-weather-bg: #FFFFFF;
+  --hud-weather-frame: #153E90;
+  --hud-weather-shadow: #C59B27;
+  --hud-weather-ink: #0E1C36;
+  --hud-weather-ink-sub: #FFFFFF;
+  --hud-weather-accent: #153E90;
+  --hud-weather-bolt: #C59B27;
+  --hud-weather-temp-bg: #153E90;
+  --hud-weather-temp-text: #FFFFFF;
+
+  --hud-phase-bg: #FFFFFF;
+  --hud-phase-frame: #153E90;
+  --hud-phase-stripe: #C59B27;
+  --hud-phase-text: #0E1C36;
+  --hud-phase-sub: #153E90;
+  --hud-phase-shadow: rgba(21, 62, 144, 0.32);
+
+  --hud-pop-bg: #FFFFFF;
+  --hud-pop-surface: #F2F6FD;
+  --hud-pop-border: #153E90;
+  --hud-pop-accent: #C59B27;
+  --hud-pop-text: #0E1C36;
+  --hud-pop-muted: #536687;
+  --hud-pop-shadow: 6px 6px 0 rgba(21, 62, 144, 0.28);
+  --hud-mona-bg: #153E90;
+  --hud-mona-ink: #FFFFFF;
+  --hud-mona-eye: #38BDF8;
+  --hud-mona-scarf: #D4AF37;
+
+  --hud-pill-bg: #FFFFFF;
+  --hud-pill-border: #153E90;
+  --hud-pill-text: #0E1C36;
+  --hud-pill-shadow: #C59B27;
+}
+
+/* 外层悬浮容器：默认停靠原左上角博客名称位，支持自由拖动并持久化位置 */
+.p5-hud-calendar {
+  position: fixed;
+  top: 12px;
+  left: max(16px, calc((100vw - min(100vw - 2 * clamp(1rem, 4.2vw, 3.8rem), 80rem)) / 2));
+  z-index: 62;
+  user-select: none;
+  transform-origin: top left;
+  transition:
+    top 0.28s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    left 0.28s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.32s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.28s ease;
+  font-family: var(--sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+  isolation: isolate;
+}
+
+.p5-hud-calendar.is-popover-open {
+  z-index: 68;
+}
+
+.p5-hud-calendar.is-dragging {
+  z-index: 80;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 移动端全屏导航菜单展开时退让层级，避免遮挡菜单 */
+body:has(.p5-header[data-menu-open]) .p5-hud-calendar {
+  z-index: 50;
+}
+
+/* 桌面端在默认左上位置滚入阅读区时的智能微缩（用户手动拖动到自定义位置后保持稳定） */
+.p5-hud-calendar.is-scrolled:not(.is-popover-open):not(.is-collapsed):not(.is-custom-pos):not(.is-dragging) {
+  transform: scale(0.84) translate(-4px, -2px);
+  opacity: 0.72;
+}
+.p5-hud-calendar.is-scrolled:not(.is-popover-open):not(.is-collapsed):not(.is-custom-pos):hover,
+.p5-hud-calendar.is-scrolled:not(.is-popover-open):not(.is-collapsed):not(.is-custom-pos):focus-within {
+  transform: scale(1) translate(0, 0);
+  opacity: 1;
+}
+
+/* 完整形态按钮触发器（支持点击与按住拖动） */
+.p5-hud-calendar__trigger {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  text-align: left;
+  outline: none;
+  transform: rotate(-2.5deg);
+  transition: transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+.p5-hud-calendar.is-dragging .p5-hud-calendar__trigger,
+.p5-hud-calendar.is-dragging .p5-hud-calendar__pill {
+  cursor: grabbing;
+}
+.p5-hud-calendar.is-dragging .p5-hud-calendar__trigger {
+  transform: rotate(-1deg) scale(1.03);
+}
+.p5-hud-calendar__trigger:hover {
+  transform: rotate(-0.8deg) scale(1.03);
+}
+.p5-hud-calendar__trigger:active {
+  transform: rotate(-1.6deg) scale(0.985);
+}
+.p5-hud-calendar__trigger:focus-visible .p5-hud-calendar__date-shell {
+  outline: 3px solid var(--hud-phase-stripe);
+  outline-offset: 4px;
+}
+
+/* 顶部拼贴层：日期主模块 + 右侧曜日徽章 */
+.p5-hud-calendar__top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 1. 日期主模块（三层不规则剪纸叠压） */
+.p5-hud-calendar__date-shell {
+  position: relative;
+  inline-size: 162px;
+  block-size: 74px;
+  isolation: isolate;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
+}
+/* 底层硬阴影多边形 */
+.p5-hud-calendar__date-shell::before {
+  content: "";
+  position: absolute;
+  inset: 5px -6px -6px 6px;
+  z-index: -3;
+  background: var(--hud-plate-shadow);
+  clip-path: polygon(4% 12%, 100% 0%, 94% 94%, 0% 100%);
+  transition: background 0.28s ease, transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+/* 外层白/深蓝剪纸描边框 */
+.p5-hud-calendar__date-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--hud-plate-frame);
+  clip-path: polygon(3% 10%, 99% 0%, 95% 92%, 0% 100%);
+  transition: background 0.28s ease;
+}
+/* 第三学期专属：伊甸鎏金内描边叠层 */
+.p5-hud-calendar__gold-rim {
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--hud-plate-accent-edge);
+  clip-path: polygon(3.2% 10.5%, 98.5% 0.8%, 94.8% 91.5%, 0.6% 99.2%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+:root[data-theme="maruki-light"] .p5-hud-calendar__gold-rim {
+  opacity: 1;
+}
+/* 内层日期核心底板 */
+.p5-hud-calendar__date-core {
+  position: absolute;
+  inset: 3.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hud-plate-bg);
+  clip-path: polygon(3.5% 11%, 98.5% 1%, 94.5% 91%, 0.8% 99%);
+  transition: background 0.28s ease;
+  overflow: visible;
+}
+:root[data-theme="maruki-light"] .p5-hud-calendar__date-core {
+  inset: 4.5px;
+}
+
+/* 错落张力数字排版：月 / 日 */
+.p5-hud-calendar__month,
+.p5-hud-calendar__day {
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--hud-digit-color);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.28s ease, transform 0.25s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+.p5-hud-calendar__month {
+  font-size: 2.08rem;
+  transform: translate(3px, -7px) rotate(-10deg) skewX(-8deg);
+  text-shadow:
+    2px 2px 0 var(--hud-digit-stroke),
+    -1.5px -1.5px 0 var(--hud-digit-stroke),
+    2px -1.5px 0 var(--hud-digit-stroke),
+    -1.5px 2px 0 var(--hud-digit-stroke);
+}
+.p5-hud-calendar__slash {
+  inline-size: 24px;
+  block-size: 56px;
+  flex-shrink: 0;
+  margin-inline: -2px;
+  overflow: visible;
+  transform: translateY(-1px) rotate(4deg);
+}
+.p5-hud-calendar__day {
+  font-size: 2.75rem;
+  transform: translate(-3px, 5px) rotate(5deg) skewX(-9deg);
+  text-shadow:
+    2.5px 2.5px 0 var(--hud-digit-stroke),
+    -1.5px -1.5px 0 var(--hud-digit-stroke),
+    2px -1.5px 0 var(--hud-digit-stroke),
+    -1.5px 2px 0 var(--hud-digit-stroke);
+}
+.p5-hud-calendar__trigger:hover .p5-hud-calendar__date-shell::before {
+  transform: translate(2px, 2px);
+}
+
+/* 2. 曜日徽章（紧贴日期右侧的倾斜不规则块） */
+.p5-hud-calendar__weekday {
+  position: relative;
+  z-index: 4;
+  margin-inline-start: -15px;
+  margin-block-start: -6px;
+  inline-size: 58px;
+  block-size: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(7deg) skewX(-6deg);
+  isolation: isolate;
+  filter: drop-shadow(3px 4px 0 var(--hud-wd-shadow));
+  transition: transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), filter 0.25s ease;
+}
+.p5-hud-calendar__weekday::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--hud-wd-frame);
+  clip-path: polygon(10% 0%, 100% 7%, 88% 97%, 0% 100%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__weekday::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: var(--hud-wd-bg);
+  clip-path: polygon(10% 2%, 98% 8%, 87% 95%, 2% 98%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__wd-kanji {
+  font-size: 1.48rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--hud-wd-text);
+  transform: skewX(4deg) translateY(1px);
+  transition: color 0.25s ease;
+}
+.p5-hud-calendar__wd-en {
+  margin-block-start: 2px;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--hud-wd-text);
+  opacity: 0.85;
+  transform: skewX(4deg);
+  transition: color 0.25s ease;
+}
+
+/* 周六（土 / SAT）：利落天蓝 */
+.p5-hud-calendar__weekday[data-day-type="sat"] {
+  filter: drop-shadow(3px 4px 0 var(--hud-wd-sat-shadow));
+}
+.p5-hud-calendar__weekday[data-day-type="sat"]::before {
+  background: #FFFFFF;
+}
+:root[data-theme="maruki-light"] .p5-hud-calendar__weekday[data-day-type="sat"]::before {
+  background: #153E90;
+}
+.p5-hud-calendar__weekday[data-day-type="sat"]::after {
+  background: var(--hud-wd-sat-bg);
+}
+.p5-hud-calendar__weekday[data-day-type="sat"] .p5-hud-calendar__wd-kanji,
+.p5-hud-calendar__weekday[data-day-type="sat"] .p5-hud-calendar__wd-en {
+  color: var(--hud-wd-sat-text);
+}
+
+/* 周日（日 / SUN）：标志性猩红 */
+.p5-hud-calendar__weekday[data-day-type="sun"] {
+  filter: drop-shadow(3px 4px 0 var(--hud-wd-sun-shadow));
+}
+.p5-hud-calendar__weekday[data-day-type="sun"]::before {
+  background: #FFFFFF;
+}
+:root[data-theme="maruki-light"] .p5-hud-calendar__weekday[data-day-type="sun"]::before {
+  background: #C59B27;
+}
+.p5-hud-calendar__weekday[data-day-type="sun"]::after {
+  background: var(--hud-wd-sun-bg);
+}
+.p5-hud-calendar__weekday[data-day-type="sun"] .p5-hud-calendar__wd-kanji,
+.p5-hud-calendar__weekday[data-day-type="sun"] .p5-hud-calendar__wd-en {
+  color: var(--hud-wd-sun-text);
+}
+
+.p5-hud-calendar__trigger:hover .p5-hud-calendar__weekday {
+  transform: rotate(10deg) skewX(-6deg) translate(2px, -2px);
+}
+
+/* 3. 中下咬合层：漫画感天气图标块 + 下方斜切时段横幅 */
+.p5-hud-calendar__bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-block-start: -11px;
+  margin-inline-start: 6px;
+}
+
+/* P5 漫画感天气图标块 */
+.p5-hud-calendar__weather {
+  position: relative;
+  z-index: 6;
+  inline-size: 54px;
+  block-size: 50px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(-5deg);
+  isolation: isolate;
+  filter: drop-shadow(3px 4px 0 var(--hud-weather-shadow));
+  transition: transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), filter 0.25s ease;
+}
+.p5-hud-calendar__weather::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--hud-weather-frame);
+  clip-path: polygon(8% 0%, 100% 6%, 91% 100%, 0% 92%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__weather::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: var(--hud-weather-bg);
+  clip-path: polygon(8% 2%, 98% 7%, 90% 98%, 2% 91%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__weather-svg {
+  inline-size: 36px;
+  block-size: 36px;
+  overflow: visible;
+  transform: rotate(3deg);
+}
+.p5-hud-calendar__weather-temp {
+  position: absolute;
+  right: -6px;
+  bottom: -5px;
+  z-index: 3;
+  padding: 1px 4px;
+  background: var(--hud-weather-temp-bg);
+  color: var(--hud-weather-temp-text);
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  transform: skewX(-10deg) rotate(3deg);
+  border: 1.5px solid var(--hud-weather-frame);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.p5-hud-calendar__weather-temp:empty {
+  display: none;
+}
+
+/* 4. 下方斜切时段横幅（TIME OF DAY） */
+.p5-hud-calendar__phase {
+  position: relative;
+  z-index: 3;
+  margin-inline-start: -10px;
+  margin-block-start: 6px;
+  min-inline-size: 158px;
+  padding: 7px 14px 7px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  isolation: isolate;
+  transform: rotate(1.5deg);
+  filter: drop-shadow(4px 4px 0 var(--hud-phase-shadow));
+  transition: filter 0.25s ease, transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+.p5-hud-calendar__phase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--hud-phase-frame);
+  clip-path: polygon(0% 12%, 97% 0%, 100% 88%, 4% 100%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__phase::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  z-index: -1;
+  background: linear-gradient(
+    106deg,
+    var(--hud-phase-stripe) 0 13px,
+    var(--hud-phase-bg) 13px 100%
+  );
+  clip-path: polygon(0.5% 13%, 96.5% 1%, 99.5% 87%, 4.5% 99%);
+  transition: background 0.25s ease;
+}
+.p5-hud-calendar__phase-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  transform: skewX(-7deg);
+}
+.p5-hud-calendar__phase-cn {
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--hud-phase-text);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.p5-hud-calendar__phase-en {
+  margin-block-start: 2px;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--hud-phase-sub);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.p5-hud-calendar__caret {
+  inline-size: 10px;
+  block-size: 10px;
+  flex-shrink: 0;
+  color: var(--hud-phase-text);
+  opacity: 0.72;
+  transition: transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), opacity 0.2s ease;
+}
+.p5-hud-calendar.is-popover-open .p5-hud-calendar__caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* 切换瞬间的锐利弹跳感（用于主题/时段变化） */
+.p5-hud-calendar.is-snap-pulse .p5-hud-calendar__trigger {
+  animation: p5HudSnap 0.32s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+@keyframes p5HudSnap {
+  0% { transform: rotate(-5deg) scale(0.93); }
+  55% { transform: rotate(-1.2deg) scale(1.045); }
+  100% { transform: rotate(-2.5deg) scale(1); }
+}
+
+/* 极简角标态（手动收起或移动端默认）：双层剪纸叠压，确保斜切四边描边与硬阴影完整显示 */
+.p5-hud-calendar__pill {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px 7px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--hud-pill-text);
+  isolation: isolate;
+  filter: drop-shadow(3px 3px 0 var(--hud-pill-shadow));
+  cursor: grab;
+  touch-action: none;
+  transform: rotate(-2deg);
+  transition: transform 0.22s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), filter 0.22s ease, color 0.22s ease;
+}
+.p5-hud-calendar__pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--hud-pill-border);
+  clip-path: polygon(6px 0, 100% 2px, calc(100% - 6px) 100%, 0 calc(100% - 2px));
+  transition: background 0.22s ease;
+}
+.p5-hud-calendar__pill::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  z-index: -1;
+  background: var(--hud-pill-bg);
+  clip-path: polygon(5.5px 0, 100% 1.8px, calc(100% - 5.5px) 100%, 0 calc(100% - 1.8px));
+  transition: background 0.22s ease;
+}
+.p5-hud-calendar__pill:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+.p5-hud-calendar__pill:focus-visible {
+  outline: 2.5px solid var(--hud-phase-stripe);
+  outline-offset: 4px;
+}
+.p5-hud-calendar__pill-date {
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.p5-hud-calendar__pill-wd {
+  padding: 1px 4px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.1;
+  background: var(--hud-wd-bg);
+  color: var(--hud-wd-text);
+  transform: skewX(-8deg);
+}
+.p5-hud-calendar__pill-wd[data-day-type="sat"] {
+  background: var(--hud-wd-sat-bg);
+  color: var(--hud-wd-sat-text);
+}
+.p5-hud-calendar__pill-wd[data-day-type="sun"] {
+  background: var(--hud-wd-sun-bg);
+  color: var(--hud-wd-sun-text);
+}
+.p5-hud-calendar__pill-icon {
+  inline-size: 19px;
+  block-size: 19px;
+  display: grid;
+  place-items: center;
+}
+.p5-hud-calendar__pill-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.p5-hud-calendar__pill-expand {
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+.p5-hud-calendar.is-collapsed .p5-hud-calendar__trigger {
+  display: none;
+}
+.p5-hud-calendar.is-collapsed .p5-hud-calendar__pill {
+  display: inline-flex;
+}
+
+/* 5. 点击展开的摩尔加纳迷你情报卡（Popover，绝对定位不干扰拖拽尺寸测量） */
+.p5-hud-calendar__popover {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  inline-size: min(296px, calc(100vw - 24px));
+  padding: 13px 14px 12px 17px;
+  background: var(--hud-pop-bg);
+  color: var(--hud-pop-text);
+  border: 2.5px solid var(--hud-pop-border);
+  box-shadow: var(--hud-pop-shadow), 0 16px 34px rgba(0, 0, 0, 0.45);
+  transform: rotate(-1.2deg) translateY(-10px) scale(0.94);
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)),
+    visibility 0.2s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.p5-hud-calendar__popover::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 6px;
+  background: var(--hud-pop-accent);
+}
+/* 上指三角尖角 */
+.p5-hud-calendar__popover::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 26px;
+  inline-size: 16px;
+  block-size: 11px;
+  background: var(--hud-pop-border);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+/* 拖至屏幕右半侧时情报卡自动右对齐展开 */
+.p5-hud-calendar.is-pop-align-right .p5-hud-calendar__popover {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+.p5-hud-calendar.is-pop-align-right .p5-hud-calendar__popover::after {
+  left: auto;
+  right: 26px;
+}
+/* 拖至屏幕下半侧时情报卡自动向上弹出 */
+.p5-hud-calendar.is-pop-above .p5-hud-calendar__popover {
+  top: auto;
+  bottom: calc(100% + 14px);
+  transform: rotate(-1.2deg) translateY(10px) scale(0.94);
+  transform-origin: bottom left;
+}
+.p5-hud-calendar.is-pop-above.is-pop-align-right .p5-hud-calendar__popover {
+  transform-origin: bottom right;
+}
+.p5-hud-calendar.is-pop-above .p5-hud-calendar__popover::after {
+  top: auto;
+  bottom: -11px;
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+}
+.p5-hud-calendar.is-popover-open .p5-hud-calendar__popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: rotate(-1.2deg) translateY(0) scale(1);
+}
+
+.p5-hud-pop__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 8px;
+  border-block-end: 2px solid var(--hud-pop-accent);
+}
+.p5-hud-pop__clock {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  transform: skewX(-8deg);
+}
+.p5-hud-pop__colon {
+  animation: p5HudBlink 1.2s steps(2, start) infinite;
+  margin-inline: 1px;
+}
+@keyframes p5HudBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+.p5-hud-pop__sec {
+  margin-inline-start: 3px;
+  font-size: 0.78rem;
+  opacity: 0.65;
+}
+.p5-hud-pop__location {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-inline-size: 0;
+  line-height: 1.2;
+  text-align: end;
+}
+.p5-hud-pop__city {
+  overflow-wrap: anywhere;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--hud-pop-text);
+}
+.p5-hud-pop__weather-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--hud-pop-muted);
+}
+
+/* 摩尔加纳对话区 */
+.p5-hud-pop__mona {
+  margin-block: 10px 11px;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: var(--hud-pop-surface);
+  border-inline-start: 3px solid var(--hud-pop-accent);
+}
+.p5-hud-pop__mona-avatar {
+  position: relative;
+  inline-size: 38px;
+  block-size: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--hud-mona-bg);
+  clip-path: polygon(8% 0%, 100% 4%, 92% 100%, 0% 94%);
+}
+.p5-hud-pop__mona-avatar svg {
+  inline-size: 30px;
+  block-size: 30px;
+}
+.p5-hud-pop__mona-name {
+  display: inline-block;
+  margin-block-end: 3px;
+  padding: 0 5px;
+  background: var(--hud-pop-accent);
+  color: #FFFFFF;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(-10deg);
+}
+:root[data-theme="maruki-light"] .p5-hud-pop__mona-name {
+  color: #081226;
+}
+.p5-hud-pop__mona-quote {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--hud-pop-text);
+}
+
+.p5-hud-pop__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p5-hud-pop__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.p5-hud-pop__btn--reset {
+  border-color: var(--hud-pop-accent);
+}
+.p5-hud-pop__btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1.5px solid var(--hud-pop-border);
+  background: transparent;
+  color: var(--hud-pop-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  transform: skewX(-8deg);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.p5-hud-pop__btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: skewX(8deg);
+}
+.p5-hud-pop__btn:hover {
+  background: var(--hud-pop-accent);
+  border-color: var(--hud-pop-accent);
+  color: #FFFFFF;
+}
+:root[data-theme="maruki-light"] .p5-hud-pop__btn:hover {
+  color: #081226;
+}
+.p5-hud-pop__cache-hint {
+  font-family: var(--mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+  font-size: 0.65rem;
+  color: var(--hud-pop-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 响应式：移动端小屏（< 900px）停靠左上原名称处并柔和收敛，支持自由拖动 */
+@media (max-width: 900px) {
+  .p5-hud-calendar:not(.is-custom-pos) {
+    top: 12px;
+    left: 14px;
+  }
+  .p5-hud-calendar:not(.is-collapsed) .p5-hud-calendar__trigger {
+    transform: rotate(-2deg) scale(0.84);
+    transform-origin: top left;
+  }
+  .p5-hud-calendar:not(.is-collapsed) .p5-hud-calendar__popover {
+    top: calc(100% - 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p5-hud-calendar,
+  .p5-hud-calendar *,
+  .p5-hud-calendar *::before,
+  .p5-hud-calendar *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

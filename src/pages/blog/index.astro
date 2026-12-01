@@ -1,0 +1,9 @@
+---
+import { CollectionPage } from '../../components/persona5/Editorial';
+import { getPosts } from '../../data/posts';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+---
+
+<PersonaLayout title="文章列表">
+  <CollectionPage title="文章列表" posts={await getPosts()} back={{ url: '/archives/', label: '归档' }} />
+</PersonaLayout>

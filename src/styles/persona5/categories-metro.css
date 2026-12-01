@@ -1,0 +1,1661 @@
+/* =============================================================================
+   Persona 5 Royal · Tokyo Fast Travel Categories Stylesheet
+   仅在分类索引页（:root[data-page-theme="tokyo-metro"] / body.p5r-page-categories）
+   加载并生效，严格样式隔离，绝不影响首页、天鹅绒归档页及其他页面。
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. 分类页专属主题变量与导航配色微调（严格锁定导航栏结构/高度/位置/字号/交互）
+   ----------------------------------------------------------------------------- */
+:root[data-page-theme="tokyo-metro"] {
+  --p5-red: #d9001b;
+  --p5-red-vivid: #e60012;
+  --p5-ink: #0b0b0b;
+  --p5-cream: #ffffff;
+  --p5-cyan: #ffe600;
+  --accent: #e60012;
+
+  /* P5R 东京快速移动专属色阶 */
+  --metro-red: #d9001b;
+  --metro-red-vivid: #e60012;
+  --metro-red-dark: #7a000f;
+  --metro-black: #0b0b0b;
+  --metro-charcoal: #141416;
+  --metro-white: #ffffff;
+  --metro-offwhite: #f7f4ee;
+  --metro-yellow: #ffe600;
+  --metro-yellow-dark: #c9b400;
+  --metro-muted: #b8b2b4;
+  --metro-grid: rgba(255, 255, 255, 0.06);
+  --metro-panel-bg: #111113;
+  --metro-panel-surface: #18181b;
+  --metro-panel-text: #ffffff;
+  --metro-panel-sub: #c6bfc1;
+  --metro-panel-border: #ffffff;
+  --metro-list-divider: rgba(255, 255, 255, 0.14);
+  --metro-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 暖纸浅色外观下：侧边情报卡改为白底黑字预告信卡片风格，与红黑电车画布形成更强层次 */
+:root[data-page-theme="tokyo-metro"][data-appearance="light"] {
+  --metro-panel-bg: #faf6ef;
+  --metro-panel-surface: #ffffff;
+  --metro-panel-text: #111111;
+  --metro-panel-sub: #544b4d;
+  --metro-panel-border: #111111;
+  --metro-list-divider: rgba(17, 17, 17, 0.14);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-page-theme="tokyo-metro"][data-appearance="auto"] {
+    --metro-panel-bg: #faf6ef;
+    --metro-panel-surface: #ffffff;
+    --metro-panel-text: #111111;
+    --metro-panel-sub: #544b4d;
+    --metro-panel-border: #111111;
+    --metro-list-divider: rgba(17, 17, 17, 0.14);
+  }
+}
+
+:root[data-page-theme="tokyo-metro"] ::selection {
+  color: #ffffff;
+  background: var(--metro-red-vivid);
+}
+
+:root[data-page-theme="tokyo-metro"] :focus-visible {
+  outline-color: var(--metro-yellow);
+}
+
+/* 导航栏仅微调配色（绝不改动结构、布局、高度、间距、字号或位置） */
+body.p5r-page-categories .p5-brand::after {
+  background: #0b0b0b;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 230, 0, 0.55);
+}
+
+body.p5r-page-categories .brand-star {
+  color: var(--metro-yellow);
+  filter: drop-shadow(1px 1px 0 #0b0b0b);
+}
+
+body.p5r-page-categories .brand-tag {
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+  box-shadow: 2px 2px 0 var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-nav-item .nav-plate {
+  background: rgba(11, 11, 11, 0.96);
+}
+
+body.p5r-page-categories .p5-nav-item .nav-back-white {
+  background: #ffffff;
+}
+
+body.p5r-page-categories .p5-nav-item:hover .nav-plate,
+body.p5r-page-categories .p5-nav-item:focus-visible .nav-plate {
+  background: var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-plate {
+  background: var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-back-white {
+  background: var(--metro-yellow);
+}
+
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-star,
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-pointer {
+  color: var(--metro-yellow);
+}
+
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-pointer {
+  background: var(--metro-yellow);
+}
+
+body.p5r-page-categories .p5-nav-item[aria-current="page"] .nav-code {
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+}
+
+body.p5r-page-categories .p5-action-btn {
+  background: #0b0b0b;
+  color: #ffffff;
+}
+
+body.p5r-page-categories .p5-action-btn:hover,
+body.p5r-page-categories .p5-action-btn:focus-visible {
+  background: var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-action-btn .key-cap {
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+}
+
+body.p5r-page-categories .p5-appearance-menu {
+  border-color: var(--metro-yellow);
+  background: #0b0b0b;
+  color: #ffffff;
+  box-shadow: 6px 6px 0 var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-appearance-title {
+  color: var(--metro-yellow);
+  border-block-end-color: var(--metro-red-vivid);
+}
+
+body.p5r-page-categories .p5-appearance-menu input {
+  accent-color: var(--metro-red-vivid);
+}
+
+@media (max-width: 860px) {
+  body.p5r-page-categories .p5-header[data-navigation-ready] .p5-nav {
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.3px) 0 0 / 8px 8px,
+      linear-gradient(125deg, #0b0b0b 0 64%, var(--metro-red-vivid) 64% 66%, #180508 66% 100%);
+  }
+}
+
+/* 全站搜索弹窗与页脚在分类页的红黑信号黄配色协调 */
+:root[data-page-theme="tokyo-metro"] .search-dialog {
+  background: #0e0e11;
+  color: #ffffff;
+  border-color: var(--metro-yellow);
+  box-shadow: 10px 10px 0 var(--metro-red-vivid), 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-heading h2 span {
+  color: var(--metro-yellow);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-close {
+  border-color: rgba(255, 230, 0, 0.7);
+  color: var(--metro-yellow);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-close:hover {
+  background: var(--metro-red-vivid);
+  border-color: var(--metro-red-vivid);
+  color: #ffffff;
+}
+
+:root[data-page-theme="tokyo-metro"] .search-input {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: #070709;
+  color: #ffffff;
+}
+
+:root[data-page-theme="tokyo-metro"] .search-input:focus {
+  border-color: var(--metro-yellow);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-status {
+  color: #c8bfc2;
+}
+
+:root[data-page-theme="tokyo-metro"] .search-results a {
+  border-block-start-color: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-results a:hover {
+  background: rgba(230, 0, 18, 0.24);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-results small {
+  color: var(--metro-yellow);
+}
+
+:root[data-page-theme="tokyo-metro"] .search-results p {
+  color: #d6cfd1;
+}
+
+:root[data-page-theme="tokyo-metro"] .site-footer {
+  border-block-start: 2px solid var(--metro-red-vivid);
+  background: #0b0b0b;
+  color: #d4cdd0;
+}
+
+:root[data-page-theme="tokyo-metro"] .footer-brand {
+  color: #ffffff;
+}
+
+:root[data-page-theme="tokyo-metro"] .footer-meta a:hover {
+  color: var(--metro-yellow);
+}
+
+/* -----------------------------------------------------------------------------
+   2. 分类页主体视觉系统（.p5r-categories-page 严格样式隔离）
+   ----------------------------------------------------------------------------- */
+body.p5r-page-categories {
+  background-color: var(--metro-black);
+  color: var(--metro-white);
+  overflow-x: clip;
+}
+
+.p5r-categories-page {
+  position: relative;
+  isolation: isolate;
+  min-block-size: calc(100vh - 4.2rem);
+  padding-block: clamp(5.8rem, 8vw, 7rem) clamp(3.2rem, 5vw, 4.5rem);
+  overflow: clip;
+  background-color: var(--metro-black);
+}
+
+/* 背景层 1：高饱和 P5R 猩红斜切巨幅色块 */
+.p5r-categories-page .metro-bg-red-slash {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  background: var(--metro-red);
+  clip-path: polygon(0 0, 74% 0, 52% 100%, 0 100%);
+}
+
+/* 背景层 2：AI 生成的东京都市夜俯瞰剪影插画 */
+.p5r-categories-page .metro-bg-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background: url("/images/persona5/backgrounds/tokyo-map-backdrop.jpg") center 40% / cover no-repeat;
+  opacity: 0.24;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.22) saturate(1.1);
+}
+
+/* 背景层 3：漫画半调网点 + 东京极淡坐标网格 + 斜纹 */
+.p5r-categories-page .metro-bg-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(11, 11, 11, 0.34) 1.15px, transparent 1.25px),
+    linear-gradient(to right, var(--metro-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--metro-grid) 1px, transparent 1px),
+    repeating-linear-gradient(-55deg, transparent 0 38px, rgba(255, 255, 255, 0.028) 38px 40px);
+  background-size: 7px 7px, 48px 48px, 48px 48px, 100% 100%;
+}
+
+/* 背景层 4：底部斜切暗影压暗与顶部导航暗边护眼 */
+.p5r-categories-page .metro-bg-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 11, 11, 0.62) 0%, rgba(11, 11, 11, 0.08) 18%, rgba(11, 11, 11, 0.14) 80%, rgba(11, 11, 11, 0.72) 100%),
+    linear-gradient(108deg, transparent 48%, rgba(11, 11, 11, 0.88) 58%, rgba(11, 11, 11, 0.96) 100%);
+}
+
+/* 背景层 5：装饰性红白斜条纹切边 */
+.p5r-categories-page .metro-bg-stripe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(106deg, transparent 0 55.6%, #0b0b0b 55.6% 56.6%, #ffffff 56.6% 57.1%, transparent 57.1%);
+  opacity: 0.9;
+}
+
+.p5r-categories-page .metro-container {
+  inline-size: min(100% - 2 * clamp(1rem, 3.2vw, 2.8rem), 84rem);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* -----------------------------------------------------------------------------
+   3. 页面头部标识区（P5R 菜单斜切标题牌 + 统计徽章）
+   ----------------------------------------------------------------------------- */
+.p5r-categories-page .metro-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.15rem 1.8rem;
+  margin-block-end: 1.45rem;
+}
+
+.p5r-categories-page .metro-title-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.p5r-categories-page .metro-kicker {
+  display: inline-flex;
+  align-items: stretch;
+  transform: skewX(-12deg) rotate(-1.5deg);
+  filter: drop-shadow(4px 4px 0 #0b0b0b);
+}
+
+.p5r-categories-page .metro-kicker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.72rem;
+  background: #0b0b0b;
+  color: var(--metro-yellow);
+  font-family: var(--display-en);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border: 2px solid #ffffff;
+}
+
+.p5r-categories-page .metro-kicker-tag::before {
+  content: "";
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  background: var(--metro-red-vivid);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1.5px var(--metro-yellow);
+}
+
+.p5r-categories-page .metro-kicker-sub {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  background: #ffffff;
+  color: #0b0b0b;
+  font-family: var(--display-en);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 2px solid #0b0b0b;
+  border-inline-start: 0;
+}
+
+.p5r-categories-page .metro-kicker-tag > span,
+.p5r-categories-page .metro-kicker-sub > span {
+  transform: skewX(12deg);
+}
+
+.p5r-categories-page .metro-main-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  transform: rotate(-1.4deg);
+  transform-origin: left center;
+}
+
+.p5r-categories-page .metro-title-en {
+  display: inline-block;
+  padding: 0.12em 0.38em 0.14em 0.32em;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-family: var(--display-en);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  clip-path: polygon(3% 4%, 100% 0%, 96% 96%, 0% 100%);
+  filter: drop-shadow(5px 5px 0 #ffffff) drop-shadow(8px 8px 0 rgba(11, 11, 11, 0.92));
+}
+
+.p5r-categories-page .metro-title-en .accent-char {
+  display: inline-block;
+  color: var(--metro-yellow);
+  transform: rotate(6deg) scale(1.08);
+}
+
+.p5r-categories-page .metro-title-zh {
+  display: inline-block;
+  padding: 0.18em 0.56em 0.2em;
+  background: #ffffff;
+  color: #0b0b0b;
+  font-size: clamp(1.22rem, 2.1vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  transform: skewX(-10deg) rotate(1.6deg);
+  box-shadow: 5px 5px 0 #0b0b0b;
+  border: 2.5px solid #0b0b0b;
+}
+
+.p5r-categories-page .metro-title-zh > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+/* 右侧统计徽章组 */
+.p5r-categories-page .metro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.p5r-categories-page .metro-stat-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem 0.44rem;
+  background: #0b0b0b;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  transform: skewX(-12deg) rotate(-1deg);
+  box-shadow: 5px 5px 0 var(--metro-red-vivid), 8px 8px 0 rgba(11, 11, 11, 0.85);
+}
+
+.p5r-categories-page .metro-stat-badge.is-yellow {
+  box-shadow: 5px 5px 0 var(--metro-yellow), 8px 8px 0 rgba(11, 11, 11, 0.85);
+}
+
+.p5r-categories-page .metro-stat-badge > * {
+  transform: skewX(12deg);
+}
+
+.p5r-categories-page .metro-stat-num {
+  font-family: var(--display-en);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--metro-yellow);
+  letter-spacing: 0.04em;
+}
+
+.p5r-categories-page .metro-stat-badge.is-yellow .metro-stat-num {
+  color: #ffffff;
+}
+
+.p5r-categories-page .metro-stat-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.p5r-categories-page .metro-stat-code {
+  position: absolute;
+  inset: -0.68rem auto auto 0.45rem;
+  padding: 0.02rem 0.32rem;
+  background: var(--metro-red-vivid);
+  color: #ffffff;
+  font-family: var(--display-en);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border: 1.5px solid #0b0b0b;
+}
+
+/* -----------------------------------------------------------------------------
+   4. 主工作区：左侧 62% 东京电车路线图画布 + 右侧 38% 站点情报浮窗
+   ----------------------------------------------------------------------------- */
+.p5r-categories-page .metro-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(20.5rem, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* 左侧电车画布外框 */
+.p5r-categories-page .metro-map-stage {
+  position: relative;
+  background: rgba(11, 11, 11, 0.86);
+  border: 3px solid #ffffff;
+  box-shadow: 10px 10px 0 #0b0b0b, 14px 14px 0 rgba(230, 0, 18, 0.72);
+  overflow: hidden;
+}
+
+.p5r-categories-page .metro-stage-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.58rem 1rem;
+  background: #0b0b0b;
+  border-block-end: 2.5px solid var(--metro-red-vivid);
+}
+
+.p5r-categories-page .metro-stage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--display-en);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.p5r-categories-page .metro-stage-dot {
+  inline-size: 0.62rem;
+  block-size: 0.62rem;
+  background: var(--metro-yellow);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px var(--metro-red-vivid);
+}
+
+.p5r-categories-page .metro-stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #dcd5d7;
+}
+
+.p5r-categories-page .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+}
+
+.p5r-categories-page .legend-swatch {
+  inline-size: 1.05rem;
+  block-size: 0.28rem;
+  transform: skewX(-18deg);
+}
+
+.p5r-categories-page .legend-swatch.is-main {
+  background: var(--metro-red-vivid);
+  border: 1px solid #ffffff;
+}
+
+.p5r-categories-page .legend-swatch.is-loop {
+  background: #ffffff;
+  border: 1px solid #0b0b0b;
+}
+
+.p5r-categories-page .legend-swatch.is-branch {
+  background: var(--metro-yellow);
+}
+
+.p5r-categories-page .metro-canvas-wrap {
+  position: relative;
+  min-block-size: 34rem;
+  max-block-size: 46rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 24% 28%, rgba(230, 0, 18, 0.26) 0%, transparent 56%),
+    radial-gradient(circle at 78% 76%, rgba(217, 0, 27, 0.18) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.1px),
+    linear-gradient(135deg, #160407 0%, #0d0b0d 55%, #170508 100%);
+  background-size: 100% 100%, 100% 100%, 14px 14px, 100% 100%;
+}
+
+/* 东京地图背景水印字 */
+.p5r-categories-page .metro-watermark {
+  position: absolute;
+  inset: auto 1rem 0.6rem auto;
+  font-family: var(--display-en);
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+  user-select: none;
+  transform: skewX(-10deg);
+  text-align: right;
+}
+
+/* 自定义硬核黑红滚动条 */
+.p5r-categories-page .metro-canvas-wrap::-webkit-scrollbar,
+.p5r-categories-page .info-post-list::-webkit-scrollbar {
+  inline-size: 8px;
+  block-size: 8px;
+}
+
+.p5r-categories-page .metro-canvas-wrap::-webkit-scrollbar-track,
+.p5r-categories-page .info-post-list::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+.p5r-categories-page .metro-canvas-wrap::-webkit-scrollbar-thumb,
+.p5r-categories-page .info-post-list::-webkit-scrollbar-thumb {
+  background: var(--metro-red-vivid);
+  border: 1.5px solid #ffffff;
+}
+
+.p5r-categories-page .metro-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 34rem;
+  user-select: none;
+}
+
+/* SVG 轨道与动效 */
+.p5r-categories-page .metro-track-ghost {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+
+.p5r-categories-page .metro-track-river {
+  fill: none;
+  stroke: rgba(230, 0, 18, 0.2);
+  stroke-width: 18;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.p5r-categories-page .metro-track-casing {
+  fill: none;
+  stroke: #0b0b0b;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.p5r-categories-page .metro-track-outline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.p5r-categories-page .metro-track-core {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+  transition: stroke-opacity 0.2s ease;
+}
+
+.p5r-categories-page .metro-track-pulse {
+  fill: none;
+  stroke: var(--metro-yellow);
+  stroke-width: 3.2;
+  stroke-dasharray: 12 18;
+  stroke-linecap: square;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.p5r-categories-page .metro-track-pulse.is-active {
+  opacity: 0.95;
+  animation: p5rMetroDashFlow 1.2s linear infinite;
+}
+
+@keyframes p5rMetroDashFlow {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* SVG 站点节点与 P5R 尖刺锁定框 */
+.p5r-categories-page .metro-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.p5r-categories-page .node-reticle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.45) rotate(-25deg);
+  transition: transform 0.22s var(--metro-ease), opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.p5r-categories-page .metro-node:hover .node-reticle,
+.p5r-categories-page .metro-node:focus-visible .node-reticle,
+.p5r-categories-page .metro-node.is-active .node-reticle {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.p5r-categories-page .metro-node.is-active .node-reticle-spikes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p5rReticleSpin 9s linear infinite;
+}
+
+.p5r-categories-page .metro-node.is-active .node-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p5rNodePulseRing 1.4s var(--metro-ease) infinite;
+}
+
+@keyframes p5rReticleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes p5rNodePulseRing {
+  0% { transform: scale(0.82); opacity: 0.95; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+.p5r-categories-page .node-pin-outer {
+  transition: transform 0.18s var(--metro-ease), fill 0.16s ease, stroke 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.p5r-categories-page .metro-node:hover .node-pin-outer,
+.p5r-categories-page .metro-node.is-active .node-pin-outer {
+  transform: scale(1.22);
+}
+
+.p5r-categories-page .metro-node.is-active .node-pin-outer {
+  fill: var(--metro-yellow);
+  stroke: #0b0b0b;
+}
+
+.p5r-categories-page .metro-node.is-active .node-pin-inner {
+  fill: var(--metro-red-vivid);
+}
+
+/* 站名牌交互（斜切黑底白字 -> 悬停/选中瞬间反色放大） */
+.p5r-categories-page .node-sign-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s var(--metro-ease);
+}
+
+.p5r-categories-page .metro-node:hover .node-sign-group,
+.p5r-categories-page .metro-node:focus-visible .node-sign-group {
+  transform: translateY(-4px) scale(1.06) rotate(-2deg);
+}
+
+.p5r-categories-page .metro-node.is-active .node-sign-group {
+  transform: translateY(-5px) scale(1.1) rotate(-3deg);
+}
+
+.p5r-categories-page .node-sign-shadow {
+  fill: var(--metro-red-vivid);
+  transition: fill 0.16s ease;
+}
+
+.p5r-categories-page .metro-node.is-active .node-sign-shadow {
+  fill: var(--metro-yellow);
+}
+
+.p5r-categories-page .node-sign-plate {
+  fill: #0b0b0b;
+  stroke: #ffffff;
+  stroke-width: 2;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+.p5r-categories-page .metro-node:hover .node-sign-plate {
+  fill: #1b0509;
+  stroke: var(--metro-yellow);
+}
+
+.p5r-categories-page .metro-node.is-active .node-sign-plate {
+  fill: var(--metro-red-vivid);
+  stroke: #ffffff;
+  stroke-width: 2.6;
+}
+
+.p5r-categories-page .node-sign-title {
+  fill: #ffffff;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transition: fill 0.16s ease;
+}
+
+.p5r-categories-page .node-sign-sub {
+  fill: var(--metro-yellow);
+  font-family: var(--display-en), var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.p5r-categories-page .metro-node.is-active .node-sign-sub {
+  fill: #ffffff;
+}
+
+.p5r-categories-page .node-count-plate {
+  fill: var(--metro-red-vivid);
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+.p5r-categories-page .metro-node.is-active .node-count-plate {
+  fill: var(--metro-yellow);
+  stroke: #0b0b0b;
+}
+
+.p5r-categories-page .node-count-text {
+  fill: #ffffff;
+  font-family: var(--display-en);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.p5r-categories-page .metro-node.is-active .node-count-text {
+  fill: #0b0b0b;
+}
+
+/* 底部快捷键提示条 */
+.p5r-categories-page .metro-stage-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.52rem 1rem;
+  background: #0b0b0b;
+  border-block-start: 2px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+  color: #c7bfc2;
+}
+
+.p5r-categories-page .metro-kbd-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.p5r-categories-page .metro-kbd {
+  display: inline-block;
+  padding: 0.04rem 0.34rem;
+  margin-inline-end: 0.25rem;
+  background: #ffffff;
+  color: #0b0b0b;
+  font-family: var(--display-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: skewX(-10deg);
+}
+
+/* -----------------------------------------------------------------------------
+   5. 右侧交互联动区：「站点情报 / AREA INFO」侧边浮窗（约 38%）
+   ----------------------------------------------------------------------------- */
+.p5r-categories-page .metro-info-panel {
+  position: sticky;
+  top: 5.5rem;
+  background: var(--metro-panel-bg);
+  color: var(--metro-panel-text);
+  border: 3px solid var(--metro-panel-border);
+  box-shadow: 10px 10px 0 #0b0b0b, 14px 14px 0 var(--metro-yellow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部站点头图栏 */
+.p5r-categories-page .info-hero {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 10.6rem;
+  padding: 1.05rem 1.2rem 1.25rem;
+  background: #0b0b0b;
+  color: #ffffff;
+  overflow: hidden;
+  border-block-end: 4px solid var(--metro-red-vivid);
+}
+
+.p5r-categories-page .info-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: url("/images/persona5/backgrounds/metro-station-header.jpg") center 42% / cover no-repeat;
+  opacity: 0.48;
+  transform: scale(1.04);
+  filter: contrast(1.15) saturate(1.15);
+}
+
+.p5r-categories-page .info-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(108deg, rgba(11, 11, 11, 0.94) 0%, rgba(11, 11, 11, 0.78) 54%, rgba(217, 0, 27, 0.56) 100%),
+    repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255, 255, 255, 0.03) 12px 14px);
+}
+
+.p5r-categories-page .info-hero-ribbon {
+  position: absolute;
+  inset: auto -10% -12px auto;
+  inline-size: 56%;
+  block-size: 26px;
+  z-index: -1;
+  background: var(--metro-red-vivid);
+  transform: rotate(-5deg);
+  border-block-start: 2px solid var(--metro-yellow);
+}
+
+.p5r-categories-page .info-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-block-end: 0.65rem;
+}
+
+.p5r-categories-page .info-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.58rem;
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+  font-family: var(--display-en);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(-12deg);
+  box-shadow: 3px 3px 0 #0b0b0b;
+}
+
+.p5r-categories-page .info-code-pill > span {
+  transform: skewX(12deg);
+}
+
+.p5r-categories-page .info-line-tag {
+  font-family: var(--display-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.84);
+  text-transform: uppercase;
+}
+
+.p5r-categories-page .info-station-name {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #0b0b0b, 5px 5px 0 var(--metro-red-vivid);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.p5r-categories-page .info-station-meta {
+  margin-block-start: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f3ecee;
+}
+
+.p5r-categories-page .info-subtitle-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.1rem 0.5rem;
+  background: rgba(11, 11, 11, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: var(--metro-yellow);
+  transform: skewX(-10deg);
+}
+
+.p5r-categories-page .info-subtitle-tag > span {
+  transform: skewX(10deg);
+}
+
+.p5r-categories-page .info-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.52rem;
+  background: var(--metro-red-vivid);
+  color: #ffffff;
+  font-weight: 900;
+  transform: skewX(-10deg);
+  box-shadow: 2.5px 2.5px 0 #0b0b0b;
+}
+
+.p5r-categories-page .info-count-pill > span {
+  transform: skewX(10deg);
+}
+
+/* 父子支线快捷换乘胶囊 */
+.p5r-categories-page .info-transfer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.65rem 1.1rem;
+  background: rgba(230, 0, 18, 0.12);
+  border-block-end: 1.5px solid var(--metro-list-divider);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.p5r-categories-page .transfer-label {
+  font-family: var(--display-en);
+  color: var(--metro-red-vivid);
+  letter-spacing: 0.08em;
+}
+
+.p5r-categories-page .transfer-btn {
+  cursor: pointer;
+  padding: 0.16rem 0.56rem;
+  background: #0b0b0b;
+  color: #ffffff;
+  border: 1.5px solid var(--metro-red-vivid);
+  font-size: 0.74rem;
+  font-weight: 800;
+  transform: skewX(-10deg);
+  transition: transform 0.16s var(--metro-ease), background 0.16s, color 0.16s;
+}
+
+.p5r-categories-page .transfer-btn > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.p5r-categories-page .transfer-btn:hover {
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+  border-color: #0b0b0b;
+  transform: skewX(-10deg) translateY(-1px);
+}
+
+/* 列表栏头 */
+.p5r-categories-page .info-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.15rem 0.45rem;
+  font-family: var(--display-en);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--metro-panel-sub);
+  border-block-end: 1.5px solid var(--metro-list-divider);
+}
+
+/* 文章快速预览列表（支持自定义垂直滚动条） */
+.p5r-categories-page .info-post-list {
+  margin: 0;
+  padding: 0.45rem 0.75rem 0.65rem;
+  list-style: none;
+  max-block-size: 21.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.p5r-categories-page .info-post-link {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.68rem 0.75rem;
+  text-decoration: none;
+  color: var(--metro-panel-text);
+  border-block-end: 1px dashed var(--metro-list-divider);
+  transition: transform 0.16s var(--metro-ease), color 0.14s ease;
+}
+
+/* P5R 菜单标志性猩红斜切高亮条 */
+.p5r-categories-page .info-post-link::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  background: var(--metro-red-vivid);
+  clip-path: polygon(2% 0%, 100% 4%, 98% 100%, 0% 94%);
+  transform: scaleX(0) skewX(-8deg);
+  transform-origin: left center;
+  transition: transform 0.18s var(--metro-ease);
+}
+
+.p5r-categories-page .info-post-link:hover,
+.p5r-categories-page .info-post-link:focus-visible {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.p5r-categories-page .info-post-link:hover::before,
+.p5r-categories-page .info-post-link:focus-visible::before {
+  transform: scaleX(1) skewX(-4deg);
+}
+
+.p5r-categories-page .info-post-date {
+  padding: 0.12rem 0.42rem;
+  background: #0b0b0b;
+  color: var(--metro-yellow);
+  font-family: var(--display-en);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: skewX(-10deg);
+  transition: background 0.16s, color 0.16s;
+}
+
+.p5r-categories-page .info-post-link:hover .info-post-date {
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+}
+
+.p5r-categories-page .info-post-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p5r-categories-page .info-post-arrow {
+  font-family: var(--display-en);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--metro-red-vivid);
+  opacity: 0.65;
+  transform: translateX(-3px);
+  transition: transform 0.16s var(--metro-ease), color 0.16s, opacity 0.16s;
+}
+
+.p5r-categories-page .info-post-link:hover .info-post-arrow {
+  color: var(--metro-yellow);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* 底部行动按钮：GO TO AREA / 查看全部归档 → */
+.p5r-categories-page .info-footer {
+  padding: 0.9rem 1.15rem 1.15rem;
+  border-block-start: 2px solid var(--metro-list-divider);
+  background: var(--metro-panel-surface);
+}
+
+.p5r-categories-page .info-cta-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  inline-size: 100%;
+  padding: 0.8rem 1.15rem;
+  background: var(--metro-red-vivid);
+  color: #ffffff;
+  text-decoration: none;
+  border: 2.5px solid #0b0b0b;
+  transform: skewX(-8deg) rotate(-0.8deg);
+  box-shadow: 5px 5px 0 #0b0b0b;
+  transition: transform 0.18s var(--metro-ease), background 0.16s, box-shadow 0.18s, color 0.16s;
+  overflow: hidden;
+}
+
+.p5r-categories-page .info-cta-btn > * {
+  transform: skewX(8deg);
+}
+
+.p5r-categories-page .info-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.35s var(--metro-ease);
+}
+
+.p5r-categories-page .info-cta-btn:hover,
+.p5r-categories-page .info-cta-btn:focus-visible {
+  background: #0b0b0b;
+  color: var(--metro-yellow);
+  border-color: var(--metro-yellow);
+  transform: skewX(-8deg) rotate(0deg) translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--metro-red-vivid);
+}
+
+.p5r-categories-page .info-cta-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.p5r-categories-page .info-cta-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.p5r-categories-page .info-cta-en {
+  font-family: var(--display-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--metro-yellow);
+}
+
+.p5r-categories-page .info-cta-zh {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.p5r-categories-page .info-cta-arrow {
+  font-family: var(--display-en);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.18s var(--metro-ease);
+}
+
+.p5r-categories-page .info-cta-btn:hover .info-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* -----------------------------------------------------------------------------
+   6. 空状态面板（NO SIGNAL // 暂无区域数据）
+   ----------------------------------------------------------------------------- */
+.p5r-categories-page .metro-empty-state {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5.2rem) clamp(1.5rem, 4vw, 3rem);
+  background: #0b0b0b;
+  border: 3px solid #ffffff;
+  box-shadow: 10px 10px 0 var(--metro-red-vivid);
+  text-align: center;
+  overflow: hidden;
+}
+
+.p5r-categories-page .metro-empty-code {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  margin-block-end: 0.9rem;
+  background: var(--metro-yellow);
+  color: #0b0b0b;
+  font-family: var(--display-en);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  transform: skewX(-12deg);
+}
+
+.p5r-categories-page .metro-empty-state h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 var(--metro-red-vivid);
+}
+
+.p5r-categories-page .metro-empty-state p {
+  max-inline-size: 32rem;
+  margin: 0 auto;
+  color: #c8bfc2;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------------------------------------
+   7. 移动端自适应（< 768px）：垂直东京电车线路图 + 手风琴展开
+   ----------------------------------------------------------------------------- */
+.p5r-categories-page .metro-mobile-line {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .p5r-categories-page .metro-workspace {
+    grid-template-columns: minmax(0, 1.35fr) minmax(18.5rem, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .p5r-categories-page {
+    padding-block: 5.5rem 3rem;
+  }
+
+  .p5r-categories-page .metro-bg-red-slash {
+    clip-path: polygon(0 0, 100% 0, 100% 34%, 0 46%);
+  }
+
+  .p5r-categories-page .metro-bg-stripe {
+    display: none;
+  }
+
+  .p5r-categories-page .metro-workspace {
+    display: none;
+  }
+
+  .p5r-categories-page .metro-mobile-line {
+    display: block;
+    position: relative;
+    padding-inline-start: 2.35rem;
+  }
+
+  /* 左侧贯穿上下的红白竖向电车轨道 */
+  .p5r-categories-page .metro-mobile-line::before {
+    content: "";
+    position: absolute;
+    inset: 1.1rem auto 1.4rem 0.88rem;
+    inline-size: 8px;
+    background: var(--metro-red-vivid);
+    border-inline: 2px solid #ffffff;
+    box-shadow: 3px 0 0 #0b0b0b;
+  }
+
+  .p5r-categories-page .mobile-station-item {
+    position: relative;
+    margin-block-end: 1.05rem;
+  }
+
+  .p5r-categories-page .mobile-station-item.is-child {
+    margin-inline-start: 0.95rem;
+  }
+
+  /* 轨道换乘节点圆环 */
+  .p5r-categories-page .mobile-station-dot {
+    position: absolute;
+    inset: 1.25rem auto auto -1.9rem;
+    inline-size: 1.18rem;
+    block-size: 1.18rem;
+    border-radius: 50%;
+    background: #0b0b0b;
+    border: 3.5px solid #ffffff;
+    box-shadow: 0 0 0 2.5px var(--metro-red-vivid);
+    transition: transform 0.18s var(--metro-ease), background 0.16s, border-color 0.16s;
+  }
+
+  .p5r-categories-page .mobile-station-item.is-child .mobile-station-dot {
+    inset-inline-start: -2.62rem;
+    inline-size: 0.92rem;
+    block-size: 0.92rem;
+    border-radius: 0;
+    transform: rotate(45deg);
+    background: var(--metro-yellow);
+    border: 2.5px solid #0b0b0b;
+  }
+
+  .p5r-categories-page .mobile-station-item.is-child::before {
+    content: "";
+    position: absolute;
+    inset: 1.68rem auto auto -1.75rem;
+    inline-size: 1.55rem;
+    block-size: 3px;
+    background: var(--metro-yellow);
+  }
+
+  .p5r-categories-page .mobile-station-item.is-open .mobile-station-dot {
+    background: var(--metro-yellow);
+    border-color: #0b0b0b;
+    transform: scale(1.22);
+  }
+
+  /* 倾斜站点卡片头部（大触控热区 >= 62px） */
+  .p5r-categories-page .mobile-station-trigger {
+    cursor: pointer;
+    inline-size: 100%;
+    min-block-size: 3.9rem;
+    padding: 0.78rem 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: left;
+    background: #0b0b0b;
+    color: #ffffff;
+    border: 2.5px solid #ffffff;
+    box-shadow: 5px 5px 0 var(--metro-red-vivid);
+    transform: skewX(-5deg);
+    transition: background 0.16s, border-color 0.16s, box-shadow 0.16s, transform 0.18s var(--metro-ease);
+  }
+
+  .p5r-categories-page .mobile-station-trigger > * {
+    transform: skewX(5deg);
+  }
+
+  .p5r-categories-page .mobile-station-item.is-open .mobile-station-trigger {
+    background: var(--metro-red-vivid);
+    border-color: var(--metro-yellow);
+    box-shadow: 5px 5px 0 #0b0b0b;
+  }
+
+  .p5r-categories-page .mobile-station-meta {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .p5r-categories-page .mobile-station-sub {
+    font-family: var(--display-en), var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--metro-yellow);
+  }
+
+  .p5r-categories-page .mobile-station-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .p5r-categories-page .mobile-station-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .p5r-categories-page .mobile-station-count {
+    padding: 0.15rem 0.48rem;
+    background: var(--metro-yellow);
+    color: #0b0b0b;
+    font-family: var(--display-en);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .p5r-categories-page .mobile-station-chevron {
+    font-family: var(--display-en);
+    font-size: 0.9rem;
+    transition: transform 0.2s var(--metro-ease);
+  }
+
+  .p5r-categories-page .mobile-station-item.is-open .mobile-station-chevron {
+    transform: rotate(90deg);
+  }
+
+  /* 移动端手风琴内容区 */
+  .p5r-categories-page .mobile-station-body {
+    margin-block-start: 0.45rem;
+    margin-inline-start: 0.2rem;
+    background: var(--metro-panel-bg);
+    color: var(--metro-panel-text);
+    border: 2.5px solid var(--metro-panel-border);
+    box-shadow: 5px 5px 0 #0b0b0b;
+    overflow: hidden;
+  }
+
+  .p5r-categories-page .mobile-post-list {
+    margin: 0;
+    padding: 0.35rem 0.5rem;
+    list-style: none;
+  }
+
+  .p5r-categories-page .mobile-post-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 0.5rem;
+    text-decoration: none;
+    color: var(--metro-panel-text);
+    border-block-end: 1px dashed var(--metro-list-divider);
+  }
+
+  .p5r-categories-page .mobile-post-link:last-child {
+    border-block-end: 0;
+  }
+
+  .p5r-categories-page .mobile-post-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .p5r-categories-page .mobile-post-date {
+    flex-shrink: 0;
+    font-family: var(--display-en);
+    font-size: 0.74rem;
+    color: var(--metro-red-vivid);
+    font-weight: 700;
+  }
+
+  .p5r-categories-page .mobile-cta-wrap {
+    padding: 0.65rem 0.75rem 0.8rem;
+    background: var(--metro-panel-surface);
+    border-block-start: 1.5px solid var(--metro-list-divider);
+  }
+
+  .p5r-categories-page .mobile-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.62rem 0.9rem;
+    background: var(--metro-red-vivid);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.88rem;
+    border: 2px solid #0b0b0b;
+    box-shadow: 3.5px 3.5px 0 #0b0b0b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p5r-categories-page *,
+  .p5r-categories-page *::before,
+  .p5r-categories-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =============================================================================
+   第三学期丸喜白蓝鎏金浅色模式（maruki-light）· 分类页暖纸浅色 Banner 切换
+   - 黑色主题继续使用原版 tokyo-map-backdrop.jpg 与 metro-station-header.jpg
+   ============================================================================= */
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page {
+  background-color: #f4f7fc;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-bg-red-slash {
+  background: linear-gradient(135deg, rgba(21, 62, 144, 0.14) 0%, rgba(56, 189, 248, 0.09) 100%);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-bg-artwork {
+  background-image: url("/images/persona5/backgrounds/tokyo-map-backdrop-light.jpg");
+  opacity: 0.44;
+  mix-blend-mode: normal;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-bg-texture {
+  background-image:
+    radial-gradient(rgba(21, 62, 144, 0.08) 1px, transparent 1.15px),
+    linear-gradient(to right, rgba(21, 62, 144, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 62, 144, 0.07) 1px, transparent 1px),
+    repeating-linear-gradient(-55deg, transparent 0 38px, rgba(21, 62, 144, 0.03) 38px 40px);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-bg-vignette {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(244, 247, 252, 0.78) 0%,
+      rgba(244, 247, 252, 0.34) 22%,
+      rgba(244, 247, 252, 0.38) 78%,
+      rgba(244, 247, 252, 0.88) 100%
+    ),
+    linear-gradient(
+      108deg,
+      rgba(244, 247, 252, 0.16) 0%,
+      rgba(244, 247, 252, 0.42) 56%,
+      rgba(244, 247, 252, 0.74) 100%
+    );
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-bg-stripe {
+  background: linear-gradient(
+    106deg,
+    transparent 0 55.6%,
+    rgba(21, 62, 144, 0.52) 55.6% 56.5%,
+    #c59b27 56.5% 57.05%,
+    transparent 57.05%
+  );
+  opacity: 0.72;
+}
+
+/* 右侧站点情报面板 · 暖纸浅色电车站台头图 */
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .metro-info-panel {
+  box-shadow: 10px 10px 0 rgba(21, 62, 144, 0.24), 14px 14px 0 #c59b27;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-hero {
+  background: #f4f7fc;
+  color: #0e1c36;
+  border-block-end-color: #c59b27;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-hero-art {
+  background-image: url("/images/persona5/backgrounds/metro-station-header-light.jpg");
+  opacity: 0.9;
+  filter: contrast(1.02) saturate(1.04);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-hero-scrim {
+  background:
+    linear-gradient(
+      108deg,
+      rgba(244, 247, 252, 0.92) 0%,
+      rgba(244, 247, 252, 0.68) 48%,
+      rgba(21, 62, 144, 0.16) 100%
+    ),
+    repeating-linear-gradient(-45deg, transparent 0 12px, rgba(21, 62, 144, 0.03) 12px 14px);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-hero-ribbon {
+  background: #153e90;
+  border-block-start-color: #c59b27;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-code-pill {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #c59b27;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-line-tag {
+  color: #153e90;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.08rem 0.42rem;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-station-name {
+  color: #0e1c36;
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.92), 4px 4px 0 rgba(197, 155, 39, 0.36);
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-subtitle-tag {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #153e90;
+  color: #153e90;
+}
+
+:root[data-page-theme="tokyo-metro"][data-theme="maruki-light"] .p5r-categories-page .info-count-pill {
+  background: #c59b27;
+  color: #081226;
+  box-shadow: 2.5px 2.5px 0 #153e90;
+}

@@ -1,0 +1,2261 @@
+/* =============================================================================
+   Persona 5 Royal · Confidants (COOP) & Phantom SNS Friends Page Stylesheet
+   作用域：严格限定在 :root[data-page-theme="coop-links"] 与 .p5-links-page
+   绝不污染全局或其他页面样式；对定稿导航栏仅做纯颜色微调。
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. COOP 友链页专属 CSS 变量
+   ----------------------------------------------------------------------------- */
+:root[data-page-theme="coop-links"] {
+  /* 导航栏复用变量纯配色微调（绝不改动尺寸/间距/位置/阴影几何/圆角与交互形态） */
+  --p5-ink: #0d0e12;
+  --p5-cream: #ffffff;
+  --p5-red: #e60012;
+  --p5-red-vivid: #e60012;
+  --p5-cyan: #38b6ff;
+  --red: #e60012;
+  --black: #0d0e12;
+  --cream: #ffffff;
+  --accent: #38b6ff;
+
+  /* COOP 核心色板：冷峻深炭黑 + 质感暗灰 + 纯白斜切 + 猩红点缀 + 好感天蓝 + 满级星耀金 */
+  --coop-bg: #0d0e12;
+  --coop-bg-deep: #08090c;
+  --coop-surface: #181a20;
+  --coop-surface-raised: #1f222a;
+  --coop-surface-soft: #13151b;
+  --coop-white: #ffffff;
+  --coop-silver: #d4dae6;
+  --coop-muted: #939cad;
+  --coop-dim: #636b7c;
+  --coop-red: #e60012;
+  --coop-red-deep: #b8000e;
+  --coop-sky: #38b6ff;
+  --coop-sky-deep: #147ec2;
+  --coop-gold: #ffc800;
+  --coop-gold-soft: #ffe37a;
+  --coop-border: rgba(255, 255, 255, 0.2);
+  --coop-border-strong: rgba(255, 255, 255, 0.88);
+  --coop-halftone: rgba(255, 255, 255, 0.055);
+  --coop-shadow: #000000;
+
+  /* 字体栈与动效节奏 */
+  --coop-font-display: "Oswald", "Impact", "Arial Black", sans-serif;
+  --coop-font-arcana: "Cinzel", Georgia, "Times New Roman", serif;
+  --coop-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --coop-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --coop-ease-snap: cubic-bezier(0.22, 1.38, 0.36, 1);
+  --coop-ease-slash: cubic-bezier(0.16, 1, 0.3, 1);
+  --coop-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --coop-dur-fast: 160ms;
+  --coop-dur-mid: 280ms;
+}
+
+/* -----------------------------------------------------------------------------
+   2. 定稿导航栏纯配色微调（仅调整颜色属性，严禁修改布局/高度/间距/字号/形态）
+   ----------------------------------------------------------------------------- */
+body.p5-links-page .p5-brand::before {
+  background: #e60012;
+}
+
+body.p5-links-page .p5-brand::after {
+  background: #111319;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.42);
+}
+
+body.p5-links-page .brand-star {
+  color: #ffc800;
+  filter: drop-shadow(1px 1px 0 #0d0e12);
+}
+
+body.p5-links-page .p5-brand:hover .brand-star {
+  color: #38b6ff;
+}
+
+body.p5-links-page .brand-tag {
+  background: #ffffff;
+  color: #0d0e12;
+  box-shadow: 2px 2px 0 #38b6ff;
+}
+
+body.p5-links-page .p5-nav-item .nav-plate {
+  background: rgba(24, 26, 32, 0.96);
+}
+
+body.p5-links-page .p5-nav-item .nav-back-white {
+  background: #d8e0ec;
+}
+
+body.p5-links-page .p5-nav-item:hover .nav-plate,
+body.p5-links-page .p5-nav-item:focus-visible .nav-plate {
+  background: #e60012;
+}
+
+body.p5-links-page .p5-nav-item:hover .nav-back-white,
+body.p5-links-page .p5-nav-item:focus-visible .nav-back-white {
+  background: #ffffff;
+}
+
+body.p5-links-page .p5-nav-item[aria-current="page"] .nav-plate {
+  background: #e60012;
+}
+
+body.p5-links-page .p5-nav-item[aria-current="page"] .nav-back-white {
+  background: #ffffff;
+}
+
+body.p5-links-page .p5-nav-item[aria-current="page"] .nav-code {
+  background: #ffc800;
+  color: #0d0e12;
+  box-shadow: 1.5px 1.5px 0 #0d0e12;
+}
+
+body.p5-links-page .p5-nav-item[aria-current="page"] .nav-star {
+  color: #ffc800;
+}
+
+body.p5-links-page .p5-nav-item[aria-current="page"] .nav-pointer {
+  background: #38b6ff;
+}
+
+body.p5-links-page .p5-action-btn {
+  background: #181a20;
+  color: #ffffff;
+}
+
+body.p5-links-page .p5-action-btn:hover,
+body.p5-links-page .p5-action-btn:focus-visible {
+  background: #38b6ff;
+  color: #0d0e12;
+}
+
+body.p5-links-page .p5-action-btn .key-cap {
+  background: #e60012;
+  color: #ffffff;
+}
+
+body.p5-links-page .p5-action-btn:hover .key-cap {
+  background: #ffc800;
+  color: #0d0e12;
+}
+
+body.p5-links-page .p5-appearance-menu {
+  border-color: #ffffff;
+  background: #0d0e12;
+  color: #ffffff;
+  box-shadow: 6px 6px 0 #38b6ff;
+}
+
+body.p5-links-page .p5-appearance-title {
+  color: #ffc800;
+  border-block-end-color: #e60012;
+}
+
+body.p5-links-page .p5-appearance-menu label:hover {
+  color: #38b6ff;
+}
+
+body.p5-links-page .p5-appearance-menu input {
+  accent-color: #38b6ff;
+}
+
+@media (max-width: 860px) {
+  body.p5-links-page .p5-header[data-navigation-ready] .p5-nav {
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.06) 1.2px, transparent 1.3px) 0 0 / 8px 8px,
+      linear-gradient(125deg, #0d0e12 0 64%, #e60012 64% 65.6%, #181a20 65.6% 100%);
+  }
+}
+
+/* 页脚与 COOP 冷炭黑画布无缝衔接 */
+:root[data-page-theme="coop-links"] .site-footer {
+  position: relative;
+  z-index: 2;
+  background: #08090c;
+  color: var(--coop-silver);
+  border-block-start: 3px solid var(--coop-red);
+}
+
+:root[data-page-theme="coop-links"] .footer-brand {
+  color: var(--coop-white);
+}
+
+:root[data-page-theme="coop-links"] .footer-meta {
+  color: var(--coop-muted);
+}
+
+:root[data-page-theme="coop-links"] .footer-meta a:hover {
+  color: var(--coop-sky);
+}
+
+/* -----------------------------------------------------------------------------
+   3. 全局 COOP 画布与氛围背景层
+   ----------------------------------------------------------------------------- */
+body.p5-links-page {
+  position: relative;
+  background-color: var(--coop-bg);
+  background-image: none;
+  color: var(--coop-white);
+  font-family: var(--coop-font-sans);
+  overflow-x: clip;
+}
+
+body.p5-links-page ::selection {
+  background: var(--coop-sky);
+  color: #08090c;
+}
+
+body.p5-links-page :focus-visible {
+  outline: 3px solid var(--coop-sky);
+  outline-offset: 3px;
+}
+
+.p5-links-page .coop-stage {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100vh;
+  padding-block: clamp(6.6rem, 10.5vw, 8.6rem) clamp(4rem, 7vw, 6rem);
+  overflow: clip;
+}
+
+/* 背景氛围图层（冷峻深炭黑几何星芒暗纹） */
+.p5-links-page .coop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-color: var(--coop-bg);
+  background-image:
+    linear-gradient(180deg, rgba(13, 14, 18, 0.72) 0%, rgba(13, 14, 18, 0.56) 42%, rgba(8, 9, 12, 0.92) 100%),
+    url("/images/persona5/backgrounds/coop-bg-atmosphere.jpg");
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+}
+
+/* 漫画半色调网点 + 凌厉斜切装饰光线 */
+.p5-links-page .coop-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(var(--coop-halftone) 1px, transparent 1.1px),
+    repeating-linear-gradient(
+      -58deg,
+      transparent 0 78px,
+      rgba(255, 255, 255, 0.028) 78px 79px
+    );
+  background-size: 7px 7px, 100% 100%;
+}
+
+/* P5R COOP 标志性斜切白灰锐角装饰光带 */
+.p5-links-page .coop-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(124deg, transparent 0 67%, rgba(255, 255, 255, 0.045) 67% 67.35%, transparent 67.35% 100%),
+    linear-gradient(124deg, transparent 0 74%, rgba(56, 182, 255, 0.065) 74% 74.25%, transparent 74.25% 100%),
+    linear-gradient(-18deg, transparent 0 88%, rgba(230, 0, 18, 0.14) 88% 88.45%, transparent 88.45% 100%);
+}
+
+/* -----------------------------------------------------------------------------
+   4. 顶部 Hero 区：协助人契约总览（CONFIDANTS / COOP）
+   ----------------------------------------------------------------------------- */
+.p5-links-page .coop-hero {
+  position: relative;
+  margin-block-end: clamp(2.4rem, 4.8vw, 3.6rem);
+}
+
+.p5-links-page .coop-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-block-end: clamp(1.5rem, 3vw, 2.2rem);
+  border-block-end: 2px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.p5-links-page .coop-hero-grid::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -3px 0;
+  inline-size: clamp(8rem, 22vw, 18rem);
+  block-size: 4px;
+  background: var(--coop-red);
+  transform: skewX(-28deg);
+}
+
+.p5-links-page .coop-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 0.9rem;
+}
+
+.p5-links-page .coop-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.78rem;
+  background: var(--coop-white);
+  color: var(--coop-bg);
+  font-family: var(--coop-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  clip-path: polygon(4% 0%, 100% 0%, 95% 100%, 0% 100%);
+  box-shadow: 4px 4px 0 var(--coop-red);
+}
+
+.p5-links-page .coop-badge-sub {
+  font-family: var(--coop-font-arcana);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  color: var(--coop-sky);
+  text-transform: uppercase;
+}
+
+/* P5R 经典大小字母错落斜切拼贴主标题 */
+.p5-links-page .coop-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  line-height: 1;
+}
+
+.p5-links-page .coop-title-ransom {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-family: var(--coop-font-display);
+  font-size: clamp(2.5rem, 6.2vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  filter: drop-shadow(5px 6px 0 #000000);
+}
+
+.p5-links-page .coop-title-ransom span {
+  display: inline-block;
+  line-height: 0.94;
+}
+
+.p5-links-page .coop-title-ransom .ch-invert {
+  padding: 0.05em 0.14em;
+  background: var(--coop-white);
+  color: var(--coop-bg);
+  transform: rotate(-5deg) translateY(-2px);
+  clip-path: polygon(6% 0%, 100% 4%, 93% 100%, 0% 95%);
+}
+
+.p5-links-page .coop-title-ransom .ch-red {
+  padding: 0.05em 0.14em;
+  background: var(--coop-red);
+  color: var(--coop-white);
+  transform: rotate(4deg) translateY(2px);
+  clip-path: polygon(0% 5%, 96% 0%, 100% 95%, 5% 100%);
+}
+
+.p5-links-page .coop-title-ransom .ch-tilt-l {
+  transform: rotate(-3.5deg) translateY(1px);
+  color: var(--coop-white);
+}
+
+.p5-links-page .coop-title-ransom .ch-tilt-r {
+  transform: rotate(3deg) translateY(-2px);
+  color: var(--coop-silver);
+}
+
+.p5-links-page .coop-title-ransom .ch-sky {
+  padding: 0.04em 0.12em;
+  background: var(--coop-sky);
+  color: #08090c;
+  transform: rotate(-4deg) translateY(1px);
+  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 96%);
+}
+
+.p5-links-page .coop-title-cn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.95rem;
+  background: var(--coop-surface);
+  border: 2px solid var(--coop-white);
+  color: var(--coop-white);
+  font-size: clamp(1.1rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  transform: skewX(-10deg);
+  box-shadow: 5px 5px 0 var(--coop-shadow);
+}
+
+.p5-links-page .coop-title-cn > i {
+  font-style: normal;
+  color: var(--coop-gold);
+}
+
+/* 契约台词引文条 */
+.p5-links-page .coop-oath {
+  margin: 1.25rem 0 0;
+  max-inline-size: 38rem;
+  padding: 0.72rem 1.1rem;
+  background: rgba(24, 26, 32, 0.88);
+  border-inline-start: 4px solid var(--coop-sky);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0% 0%, 100% 0%, 98% 100%, 0% 100%);
+  color: var(--coop-silver);
+  font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+  letter-spacing: 0.04em;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.85);
+}
+
+.p5-links-page .coop-oath strong {
+  color: var(--coop-white);
+  font-weight: 800;
+}
+
+/* 右侧羁绊总览 HUD 统计徽章 */
+.p5-links-page .coop-hud-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.p5-links-page .coop-stat-box {
+  position: relative;
+  padding: 1rem 1.15rem 0.95rem;
+  background: var(--coop-surface);
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  clip-path: polygon(0% 8%, 95% 0%, 100% 92%, 5% 100%);
+  box-shadow: 6px 6px 0 var(--coop-shadow);
+  overflow: hidden;
+}
+
+.p5-links-page .coop-stat-box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: 4px;
+  background: var(--coop-sky);
+}
+
+.p5-links-page .coop-stat-box.is-gold {
+  border-color: var(--coop-gold);
+}
+
+.p5-links-page .coop-stat-box.is-gold::before {
+  background: var(--coop-gold);
+}
+
+.p5-links-page .coop-stat-label {
+  display: block;
+  font-family: var(--coop-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--coop-muted);
+  text-transform: uppercase;
+}
+
+.p5-links-page .coop-stat-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.35rem;
+}
+
+.p5-links-page .coop-stat-num {
+  font-family: var(--coop-font-display);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--coop-sky);
+  text-shadow: 3px 3px 0 #000000;
+}
+
+.p5-links-page .coop-stat-box.is-gold .coop-stat-num {
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-stat-unit {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--coop-silver);
+}
+
+.p5-links-page .coop-hud-footnote {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  font-family: var(--coop-font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--coop-muted);
+  text-transform: uppercase;
+}
+
+.p5-links-page .coop-pulse-dot {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  background: var(--coop-sky);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(56, 182, 255, 0.28);
+  animation: coopPulse 2s ease-in-out infinite;
+}
+
+@keyframes coopPulse {
+  0%, 100% { opacity: 1; transform: rotate(45deg) scale(1); }
+  50% { opacity: 0.45; transform: rotate(45deg) scale(0.75); }
+}
+
+/* 分组切换标签栏（P5 菜单斜切选项条） */
+.p5-links-page .coop-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.p5-links-page .coop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.75rem;
+}
+
+.p5-links-page .coop-tab {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.56rem 1.25rem 0.56rem 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  background: rgba(24, 26, 32, 0.94);
+  color: var(--coop-silver);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  transform: skewX(-4deg);
+  box-shadow: 4px 4px 0 #000000;
+  transition:
+    transform var(--coop-dur-fast) var(--coop-ease-snap),
+    background var(--coop-dur-fast) ease,
+    color var(--coop-dur-fast) ease,
+    border-color var(--coop-dur-fast) ease,
+    box-shadow var(--coop-dur-fast) ease;
+}
+
+.p5-links-page .coop-tab > * {
+  transform: skewX(4deg);
+}
+
+.p5-links-page .coop-tab-en {
+  font-family: var(--coop-font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--coop-sky);
+  transition: color var(--coop-dur-fast) ease;
+}
+
+.p5-links-page .coop-tab-count {
+  padding: 0.04rem 0.36rem;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--coop-font-display);
+  font-size: 0.76rem;
+  color: var(--coop-white);
+}
+
+.p5-links-page .coop-tab:hover {
+  transform: skewX(-4deg) translate(-2px, -3px);
+  border-color: var(--coop-white);
+  color: var(--coop-white);
+  box-shadow: 6px 6px 0 var(--coop-sky);
+}
+
+.p5-links-page .coop-tab[aria-pressed="true"] {
+  background: var(--coop-white);
+  border-color: var(--coop-white);
+  color: #0d0e12;
+  transform: skewX(-4deg) translate(-2px, -3px);
+  box-shadow: 6px 6px 0 var(--coop-red);
+}
+
+.p5-links-page .coop-tab[aria-pressed="true"] .coop-tab-en {
+  color: var(--coop-red);
+}
+
+.p5-links-page .coop-tab[aria-pressed="true"] .coop-tab-count {
+  background: #0d0e12;
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-filter-status {
+  font-family: var(--coop-font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--coop-muted);
+  text-transform: uppercase;
+}
+
+.p5-links-page .coop-filter-status strong {
+  color: var(--coop-white);
+}
+
+/* 可选页面自定义说明正文区 */
+.p5-links-page .coop-custom-prose {
+  margin-block-end: 2rem;
+  padding: 1rem 1.25rem;
+  background: rgba(24, 26, 32, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-inline-start: 4px solid var(--coop-red);
+  color: var(--coop-silver);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.p5-links-page .coop-custom-prose a {
+  color: var(--coop-sky);
+}
+
+/* -----------------------------------------------------------------------------
+   5. 主体区域：马赛塔罗牌协助人卡片矩阵（TAROT CONFIDANT CARDS）
+   ----------------------------------------------------------------------------- */
+.p5-links-page .coop-roster-section {
+  margin-block-end: clamp(3.6rem, 6.5vw, 5.2rem);
+}
+
+.p5-links-page .coop-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.2vw, 1.85rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.p5-links-page .coop-card-item {
+  position: relative;
+  display: flex;
+  animation: coopCardEnter 0.34s var(--coop-ease-slash) both;
+}
+
+.p5-links-page .coop-card-item[hidden] {
+  display: none !important;
+}
+
+@keyframes coopCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) skewX(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewX(0);
+  }
+}
+
+.p5-links-page .coop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  text-decoration: none;
+  color: var(--coop-white);
+  isolation: isolate;
+  transform: translate(0, 0);
+  transition: transform 0.24s var(--coop-ease-snap);
+}
+
+/* 卡片背后的斜切硬阴影装饰衬板 */
+.p5-links-page .coop-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px -6px -6px 6px;
+  z-index: -2;
+  background: #000000;
+  clip-path: polygon(0% 3%, 96% 0%, 100% 96%, 3% 100%);
+  transition: transform 0.24s var(--coop-ease-snap), background 0.22s ease;
+}
+
+/* 卡片主体斜切容器 */
+.p5-links-page .coop-card-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--coop-surface);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  clip-path: polygon(0% 0%, calc(100% - 20px) 0%, 100% 20px, 100% 100%, 18px 100%, 0% calc(100% - 18px));
+  overflow: hidden;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+/* 马赛塔罗牌古典雕版暗纹叠加层 */
+.p5-links-page .coop-card-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/images/persona5/backgrounds/tarot-engraving-watermark.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  filter: contrast(1.15) saturate(0.7);
+  transition: opacity 0.28s ease, transform 0.45s var(--coop-ease-slash);
+}
+
+/* 卡片内部细微网点遮罩，保持正文极高可读性 */
+.p5-links-page .coop-card-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.04) 0.8px, transparent 0.9px) 0 0 / 6px 6px,
+    linear-gradient(160deg, rgba(13, 14, 18, 0.2) 0%, rgba(13, 14, 18, 0.72) 55%, rgba(13, 14, 18, 0.92) 100%);
+}
+
+/* 悬停斜向白/红刀光扫过层 */
+.p5-links-page .coop-card-sheen {
+  position: absolute;
+  inset: -20% auto -20% -130%;
+  inline-size: 85%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 0 28%,
+    rgba(255, 255, 255, 0.28) 38% 46%,
+    rgba(230, 0, 18, 0.34) 47% 53%,
+    transparent 62% 100%
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+
+.p5-links-page .coop-card.is-max .coop-card-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 0 28%,
+    rgba(255, 255, 255, 0.32) 38% 45%,
+    rgba(255, 200, 0, 0.38) 46% 54%,
+    transparent 62% 100%
+  );
+}
+
+/* 顶部马赛塔罗牌秘仪条 */
+.p5-links-page .coop-arcana-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.62rem 1.25rem 0.58rem 0.95rem;
+  background: rgba(8, 9, 12, 0.92);
+  border-block-end: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.p5-links-page .coop-arcana-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-inline-size: 0;
+}
+
+.p5-links-page .coop-arcana-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.15rem;
+  padding: 0.14rem 0.4rem;
+  background: var(--coop-white);
+  color: #0d0e12;
+  font-family: var(--coop-font-arcana);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  box-shadow: 2px 2px 0 var(--coop-sky);
+  flex-shrink: 0;
+}
+
+.p5-links-page .coop-arcana-names {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.p5-links-page .coop-arcana-en {
+  font-family: var(--coop-font-arcana);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--coop-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p5-links-page .coop-arcana-zh {
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--coop-white);
+  line-height: 1.15;
+}
+
+.p5-links-page .coop-group-chip {
+  padding: 0.12rem 0.46rem;
+  background: rgba(56, 182, 255, 0.14);
+  border: 1px solid rgba(56, 182, 255, 0.5);
+  color: var(--coop-sky);
+  font-family: var(--coop-font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+  flex-shrink: 0;
+}
+
+/* 满级挚友卡片（RANK MAX）金箔质感点缀 */
+.p5-links-page .coop-card.is-max .coop-card-surface {
+  border-color: rgba(255, 200, 0, 0.68);
+}
+
+.p5-links-page .coop-card.is-max .coop-arcana-bar {
+  background: linear-gradient(90deg, rgba(255, 200, 0, 0.16) 0%, rgba(8, 9, 12, 0.94) 55%);
+  border-block-end-color: rgba(255, 200, 0, 0.55);
+}
+
+.p5-links-page .coop-card.is-max .coop-arcana-num {
+  background: var(--coop-gold);
+  color: #0d0e12;
+  box-shadow: 2px 2px 0 var(--coop-red);
+}
+
+.p5-links-page .coop-card.is-max .coop-arcana-en {
+  color: var(--coop-gold-soft);
+}
+
+.p5-links-page .coop-card.is-max .coop-group-chip {
+  background: rgba(255, 200, 0, 0.16);
+  border-color: rgba(255, 200, 0, 0.72);
+  color: var(--coop-gold);
+}
+
+/* 卡片正文区：斜切头像画框 + 站点信息 + 协助情报 */
+.p5-links-page .coop-card-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.95rem;
+  padding: 1.15rem 1.15rem 1.05rem;
+}
+
+.p5-links-page .coop-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.p5-links-page .coop-avatar-wrap {
+  position: relative;
+  inline-size: 4.1rem;
+  block-size: 4.1rem;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+.p5-links-page .coop-avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 3px -4px -4px 4px;
+  z-index: -1;
+  background: var(--coop-red);
+  clip-path: polygon(8% 0%, 100% 6%, 92% 100%, 0% 94%);
+  transform: rotate(4deg);
+  transition: transform 0.24s var(--coop-ease-snap), background 0.22s ease;
+}
+
+.p5-links-page .coop-card.is-max .coop-avatar-wrap::before {
+  background: var(--coop-gold);
+}
+
+.p5-links-page .coop-avatar-frame {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 2.5px;
+  background: var(--coop-white);
+  clip-path: polygon(6% 0%, 100% 4%, 94% 100%, 0% 95%);
+  transform: rotate(-2.5deg);
+  transition: transform 0.24s var(--coop-ease-snap);
+}
+
+.p5-links-page .coop-avatar-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  clip-path: polygon(6% 0%, 100% 4%, 94% 100%, 0% 95%);
+  background: #101218;
+}
+
+.p5-links-page .coop-id-meta {
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.p5-links-page .coop-site-name {
+  margin: 0 0 0.22rem;
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--coop-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.p5-links-page .coop-site-host {
+  display: inline-block;
+  font-family: var(--coop-font-mono);
+  font-size: 0.74rem;
+  color: var(--coop-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+/* 协助能力简介区 */
+.p5-links-page .coop-ability-box {
+  position: relative;
+  flex: 1;
+  padding: 0.65rem 0.8rem;
+  background: rgba(11, 12, 16, 0.78);
+  border-inline-start: 3px solid rgba(255, 255, 255, 0.45);
+  transition: border-color 0.2s ease;
+}
+
+.p5-links-page .coop-ability-label {
+  display: block;
+  margin-block-end: 0.24rem;
+  font-family: var(--coop-font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--coop-sky);
+  text-transform: uppercase;
+}
+
+.p5-links-page .coop-card.is-max .coop-ability-label {
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-site-desc {
+  margin: 0;
+  color: var(--coop-silver);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 底部 10 星 RANK 羁绊条 + VISIT 斜角入口 */
+.p5-links-page .coop-card-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.72rem 1.05rem 0.78rem 1.15rem;
+  background: rgba(8, 9, 12, 0.86);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.p5-links-page .coop-rank-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+}
+
+.p5-links-page .coop-rank-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.p5-links-page .coop-rank-text {
+  font-family: var(--coop-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--coop-white);
+}
+
+.p5-links-page .coop-rank-badge-max {
+  padding: 0.04rem 0.42rem;
+  background: var(--coop-gold);
+  color: #0d0e12;
+  font-family: var(--coop-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transform: skewX(-12deg);
+  box-shadow: 2px 2px 0 var(--coop-red);
+}
+
+.p5-links-page .coop-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14rem;
+}
+
+.p5-links-page .coop-star {
+  inline-size: 0.82rem;
+  block-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.16);
+  transition: transform 0.2s var(--coop-ease-snap), color 0.2s ease;
+}
+
+.p5-links-page .coop-star.is-lit {
+  color: var(--coop-sky);
+  filter: drop-shadow(0 0 4px rgba(56, 182, 255, 0.45));
+}
+
+.p5-links-page .coop-card.is-max .coop-star.is-lit {
+  color: var(--coop-gold);
+  filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.55));
+}
+
+.p5-links-page .coop-visit-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.3rem 0.72rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.22s var(--coop-ease-snap);
+}
+
+/* 标志性 P5R 悬停微交互：阴影弹出 + 刀光扫过 + ♪ 好感度音符飘散 */
+.p5-links-page .coop-card:hover,
+.p5-links-page .coop-card:focus-visible {
+  transform: translate(-5px, -6px);
+  z-index: 6;
+}
+
+.p5-links-page .coop-card:hover::before,
+.p5-links-page .coop-card:focus-visible::before {
+  transform: translate(5px, 6px);
+  background: var(--coop-red);
+}
+
+.p5-links-page .coop-card.is-max:hover::before,
+.p5-links-page .coop-card.is-max:focus-visible::before {
+  background: var(--coop-gold);
+}
+
+.p5-links-page .coop-card:hover .coop-card-surface,
+.p5-links-page .coop-card:focus-visible .coop-card-surface {
+  border-color: var(--coop-white);
+  background: var(--coop-surface-raised);
+}
+
+.p5-links-page .coop-card.is-max:hover .coop-card-surface,
+.p5-links-page .coop-card.is-max:focus-visible .coop-card-surface {
+  border-color: var(--coop-gold);
+}
+
+.p5-links-page .coop-card:hover .coop-card-watermark,
+.p5-links-page .coop-card:focus-visible .coop-card-watermark {
+  opacity: 0.25;
+  transform: scale(1.06);
+}
+
+.p5-links-page .coop-card:hover .coop-card-sheen,
+.p5-links-page .coop-card:focus-visible .coop-card-sheen {
+  animation: coopSheenSweep 0.56s var(--coop-ease-slash) forwards;
+}
+
+@keyframes coopSheenSweep {
+  0% { opacity: 0.95; transform: translateX(0) skewX(-18deg); }
+  100% { opacity: 0; transform: translateX(320%) skewX(-18deg); }
+}
+
+.p5-links-page .coop-card:hover .coop-avatar-frame,
+.p5-links-page .coop-card:focus-visible .coop-avatar-frame {
+  transform: rotate(1.5deg) scale(1.06);
+}
+
+.p5-links-page .coop-card:hover .coop-avatar-wrap::before,
+.p5-links-page .coop-card:focus-visible .coop-avatar-wrap::before {
+  transform: rotate(-3deg) translate(2px, 2px);
+  background: var(--coop-sky);
+}
+
+.p5-links-page .coop-card.is-max:hover .coop-avatar-wrap::before,
+.p5-links-page .coop-card.is-max:focus-visible .coop-avatar-wrap::before {
+  background: var(--coop-gold);
+}
+
+.p5-links-page .coop-card:hover .coop-site-name,
+.p5-links-page .coop-card:focus-visible .coop-site-name {
+  color: var(--coop-sky);
+}
+
+.p5-links-page .coop-card.is-max:hover .coop-site-name,
+.p5-links-page .coop-card.is-max:focus-visible .coop-site-name {
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-card:hover .coop-ability-box,
+.p5-links-page .coop-card:focus-visible .coop-ability-box {
+  border-inline-start-color: var(--coop-sky);
+}
+
+.p5-links-page .coop-card.is-max:hover .coop-ability-box,
+.p5-links-page .coop-card.is-max:focus-visible .coop-ability-box {
+  border-inline-start-color: var(--coop-gold);
+}
+
+.p5-links-page .coop-card:hover .coop-visit-cta,
+.p5-links-page .coop-card:focus-visible .coop-visit-cta {
+  background: var(--coop-red);
+  color: var(--coop-white);
+  transform: translateX(2px);
+}
+
+.p5-links-page .coop-card.is-max:hover .coop-visit-cta,
+.p5-links-page .coop-card.is-max:focus-visible .coop-visit-cta {
+  background: var(--coop-gold);
+  color: #0d0e12;
+}
+
+/* 卡片右上角 ♪ 好感度音符容器与上浮动画 */
+.p5-links-page .coop-notes-layer {
+  position: absolute;
+  inset: -0.9rem -0.55rem auto auto;
+  z-index: 8;
+  inline-size: 4.5rem;
+  block-size: 3.6rem;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.p5-links-page .coop-note {
+  position: absolute;
+  font-family: var(--coop-font-sans);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--coop-sky);
+  text-shadow:
+    -2px -2px 0 #000000,
+     2px -2px 0 #000000,
+    -2px  2px 0 #000000,
+     2px  2px 0 #000000,
+     3px  4px 0 #000000;
+  opacity: 0;
+  transform: translateY(10px) scale(0.45) rotate(-14deg);
+}
+
+.p5-links-page .coop-card.is-max .coop-note {
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-note.n1 { right: 0.45rem; bottom: 0.3rem; font-size: 1.55rem; }
+.p5-links-page .coop-note.n2 { right: 1.75rem; bottom: 0.55rem; font-size: 1.18rem; }
+.p5-links-page .coop-note.n3 { right: 0.05rem; bottom: 1.15rem; font-size: 1rem; }
+
+.p5-links-page .coop-card:hover .coop-note.n1,
+.p5-links-page .coop-card:focus-visible .coop-note.n1 {
+  animation: coopNoteFloat1 1.15s var(--coop-ease-out) infinite;
+}
+
+.p5-links-page .coop-card:hover .coop-note.n2,
+.p5-links-page .coop-card:focus-visible .coop-note.n2 {
+  animation: coopNoteFloat2 1.15s var(--coop-ease-out) 0.16s infinite;
+}
+
+.p5-links-page .coop-card:hover .coop-note.n3,
+.p5-links-page .coop-card:focus-visible .coop-note.n3 {
+  animation: coopNoteFloat3 1.15s var(--coop-ease-out) 0.32s infinite;
+}
+
+@keyframes coopNoteFloat1 {
+  0% { opacity: 0; transform: translate(0, 10px) scale(0.5) rotate(-14deg); }
+  20% { opacity: 1; transform: translate(-2px, -4px) scale(1.12) rotate(8deg); }
+  75% { opacity: 0.95; transform: translate(5px, -24px) scale(1.02) rotate(-6deg); }
+  100% { opacity: 0; transform: translate(8px, -36px) scale(0.86) rotate(4deg); }
+}
+
+@keyframes coopNoteFloat2 {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.45) rotate(12deg); }
+  22% { opacity: 1; transform: translate(-6px, -6px) scale(1.08) rotate(-10deg); }
+  78% { opacity: 0.92; transform: translate(-12px, -28px) scale(0.96) rotate(8deg); }
+  100% { opacity: 0; transform: translate(-16px, -40px) scale(0.78) rotate(-5deg); }
+}
+
+@keyframes coopNoteFloat3 {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.4) rotate(-8deg); }
+  25% { opacity: 1; transform: translate(5px, -8px) scale(1.04) rotate(12deg); }
+  80% { opacity: 0.9; transform: translate(11px, -26px) scale(0.92) rotate(-10deg); }
+  100% { opacity: 0; transform: translate(14px, -36px) scale(0.75) rotate(6deg); }
+}
+
+/* 空状态提示 */
+.p5-links-page .coop-empty-state {
+  padding: 2rem 1.5rem;
+  background: var(--coop-surface);
+  border: 2px dashed rgba(255, 255, 255, 0.32);
+  border-inline-start: 5px solid var(--coop-red);
+  color: var(--coop-silver);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+/* -----------------------------------------------------------------------------
+   6. 底部区域：缔结新契约（本站怪盗档案卡 + 手机 SNS 锯齿气泡申请区）
+   ----------------------------------------------------------------------------- */
+.p5-links-page .coop-contract-section {
+  position: relative;
+}
+
+.p5-links-page .coop-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.4rem;
+  margin-block-end: 1.8rem;
+}
+
+.p5-links-page .coop-section-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.p5-links-page .coop-section-title .en-pill {
+  padding: 0.16rem 0.62rem;
+  background: var(--coop-red);
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.p5-links-page .coop-section-hint {
+  margin: 0;
+  color: var(--coop-muted);
+  font-size: 0.88rem;
+}
+
+.p5-links-page .coop-contract-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+/* 左侧：本站交换契约卡（MY CONFIDANT INFO） */
+.p5-links-page .coop-dossier {
+  position: relative;
+  background: var(--coop-surface);
+  border: 2px solid var(--coop-white);
+  clip-path: polygon(0% 0%, calc(100% - 24px) 0%, 100% 24px, 100% 100%, 0% 100%);
+  box-shadow: 8px 8px 0 #000000;
+  overflow: hidden;
+}
+
+.p5-links-page .coop-dossier-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.15rem 1.25rem;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 8px, transparent 8px 16px),
+    #0d0e12;
+  border-block-end: 3px solid var(--coop-red);
+}
+
+.p5-links-page .coop-host-avatar {
+  inline-size: 3.7rem;
+  block-size: 3.7rem;
+  padding: 2px;
+  background: var(--coop-white);
+  clip-path: polygon(8% 0%, 100% 4%, 92% 100%, 0% 95%);
+  transform: rotate(-3deg);
+  box-shadow: 4px 4px 0 var(--coop-red);
+  flex-shrink: 0;
+}
+
+.p5-links-page .coop-host-avatar img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  clip-path: polygon(8% 0%, 100% 4%, 92% 100%, 0% 95%);
+}
+
+.p5-links-page .coop-dossier-title-group {
+  min-inline-size: 0;
+}
+
+.p5-links-page .coop-dossier-eyebrow {
+  display: inline-block;
+  padding: 0.06rem 0.42rem;
+  margin-block-end: 0.25rem;
+  background: var(--coop-gold);
+  color: #0d0e12;
+  font-family: var(--coop-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transform: skewX(-10deg);
+}
+
+.p5-links-page .coop-dossier-title-group h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.p5-links-page .coop-dossier-sub {
+  margin: 0.15rem 0 0;
+  font-family: var(--coop-font-arcana);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--coop-sky);
+}
+
+.p5-links-page .coop-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.p5-links-page .coop-info-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.56rem 0.75rem;
+  background: rgba(11, 12, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-inline-start: 3px solid var(--coop-sky);
+}
+
+.p5-links-page .coop-info-content {
+  min-inline-size: 0;
+}
+
+.p5-links-page .coop-info-key {
+  display: block;
+  font-family: var(--coop-font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--coop-muted);
+  text-transform: uppercase;
+}
+
+.p5-links-page .coop-info-val {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--coop-white);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.p5-links-page .coop-info-val.is-mono {
+  font-family: var(--coop-font-mono);
+  font-size: 0.8rem;
+  color: var(--coop-silver);
+}
+
+.p5-links-page .coop-copy-btn {
+  cursor: pointer;
+  padding: 0.28rem 0.66rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  background: #181a20;
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--coop-ease-snap);
+}
+
+.p5-links-page .coop-copy-btn:hover {
+  background: var(--coop-sky);
+  border-color: var(--coop-sky);
+  color: #08090c;
+  transform: translate(-1px, -2px);
+}
+
+.p5-links-page .coop-dossier-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0 1.2rem 1.25rem;
+}
+
+.p5-links-page .coop-bulk-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.64rem 0.9rem;
+  border: 2px solid var(--coop-white);
+  background: var(--coop-red);
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 0.18s var(--coop-ease-snap), background 0.16s ease, color 0.16s ease, box-shadow 0.18s ease;
+}
+
+.p5-links-page .coop-bulk-btn.is-secondary {
+  background: #0d0e12;
+  border-color: var(--coop-sky);
+  color: var(--coop-sky);
+}
+
+.p5-links-page .coop-bulk-btn:hover {
+  transform: translate(-2px, -3px);
+  background: var(--coop-white);
+  border-color: var(--coop-white);
+  color: #0d0e12;
+  box-shadow: 6px 6px 0 var(--coop-sky);
+}
+
+.p5-links-page .coop-bulk-btn.is-secondary:hover {
+  box-shadow: 6px 6px 0 var(--coop-gold);
+}
+
+/* 右侧：手机 SNS（IM）锯齿聊天气泡申请说明 */
+.p5-links-page .coop-sns-shell {
+  position: relative;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.1px) 0 0 / 8px 8px,
+    linear-gradient(155deg, #161820 0%, #0f1016 55%, #190d11 100%);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 8px 8px 0 #000000;
+  overflow: hidden;
+}
+
+.p5-links-page .coop-sns-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--coop-red);
+  color: var(--coop-white);
+  border-block-end: 3px solid #000000;
+}
+
+.p5-links-page .coop-sns-topbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px 0;
+  block-size: 6px;
+  background: linear-gradient(90deg, #ffffff 0 36%, transparent 36% 40%, #ffc800 40% 62%, transparent 62% 100%);
+}
+
+.p5-links-page .coop-sns-im-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.p5-links-page .coop-sns-im-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14rem 0.52rem;
+  background: #0d0e12;
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.86rem;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  transform: skewX(-12deg) rotate(-3deg);
+  box-shadow: 3px 3px 0 #ffffff;
+}
+
+.p5-links-page .coop-sns-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--coop-font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  background: rgba(13, 14, 18, 0.84);
+  padding: 0.2rem 0.55rem;
+  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+}
+
+.p5-links-page .coop-sns-signal-dot {
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  background: #55ff99;
+  transform: rotate(45deg);
+}
+
+.p5-links-page .coop-sns-feed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding: 1.55rem 1.35rem 1.45rem;
+}
+
+.p5-links-page .coop-sns-feed::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 2.55rem;
+  inline-size: 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0 12px,
+    transparent 12px 20px
+  );
+  pointer-events: none;
+}
+
+.p5-links-page .coop-sns-msg {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  z-index: 1;
+}
+
+.p5-links-page .coop-sns-msg.is-alt {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.p5-links-page .coop-sns-avatar-box {
+  position: relative;
+  inline-size: 3.15rem;
+  block-size: 3.15rem;
+  flex-shrink: 0;
+  margin-block-start: 0.15rem;
+}
+
+.p5-links-page .coop-sns-avatar-box::before {
+  content: "";
+  position: absolute;
+  inset: 3px -4px -4px 3px;
+  background: var(--coop-red);
+  clip-path: polygon(10% 0%, 100% 8%, 88% 100%, 0% 90%);
+  transform: rotate(6deg);
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-avatar-box::before {
+  background: var(--coop-sky);
+  transform: rotate(-6deg);
+}
+
+.p5-links-page .coop-sns-avatar-inner {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 2px;
+  background: var(--coop-white);
+  clip-path: polygon(6% 0%, 100% 5%, 94% 100%, 0% 94%);
+  transform: rotate(-4deg);
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-avatar-inner {
+  transform: rotate(4deg);
+}
+
+.p5-links-page .coop-sns-avatar-inner img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  clip-path: polygon(6% 0%, 100% 5%, 94% 100%, 0% 94%);
+}
+
+.p5-links-page .coop-sns-bubble-wrap {
+  position: relative;
+  min-inline-size: 0;
+  filter: drop-shadow(5px 5px 0 #000000);
+}
+
+.p5-links-page .coop-sns-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 0.28rem;
+  padding: 0.08rem 0.55rem;
+  background: #0d0e12;
+  color: var(--coop-white);
+  font-family: var(--coop-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(-12deg);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-speaker {
+  background: var(--coop-gold);
+  color: #0d0e12;
+  border-color: #0d0e12;
+}
+
+.p5-links-page .coop-sns-bubble {
+  position: relative;
+  inline-size: 100%;
+  padding: 0.9rem 1.15rem 0.95rem 1.35rem;
+  background: var(--coop-white);
+  color: #0d0e12;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.62;
+  clip-path: polygon(
+    14px 4px,
+    100% 0%,
+    calc(100% - 6px) 52%,
+    100% 100%,
+    12px calc(100% - 3px),
+    14px 36px,
+    0px 26px,
+    14px 16px
+  );
+}
+
+.p5-links-page .coop-sns-bubble strong {
+  color: var(--coop-red-deep);
+  font-weight: 900;
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-bubble {
+  padding: 0.9rem 1.4rem 0.95rem 1.1rem;
+  background: var(--coop-red);
+  color: var(--coop-white);
+  clip-path: polygon(
+    0% 2%,
+    calc(100% - 14px) 0%,
+    calc(100% - 14px) 16px,
+    100% 25px,
+    calc(100% - 14px) 36px,
+    calc(100% - 12px) 100%,
+    4px calc(100% - 4px),
+    0% 56%
+  );
+}
+
+.p5-links-page .coop-sns-msg.is-alt .coop-sns-bubble strong {
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-sns-msg.is-dark .coop-sns-bubble {
+  background: #1b1e26;
+  color: var(--coop-silver);
+  border-inline-start: 4px solid var(--coop-sky);
+  clip-path: polygon(
+    14px 2px,
+    100% 0%,
+    98.5% 100%,
+    12px calc(100% - 2px),
+    14px 34px,
+    0px 24px,
+    14px 14px
+  );
+}
+
+.p5-links-page .coop-sns-msg.is-dark .coop-sns-bubble strong {
+  color: var(--coop-sky);
+}
+
+.p5-links-page .coop-sns-code {
+  margin: 0.65rem 0 0;
+  padding: 0.65rem 0.8rem;
+  background: #0a0b0f;
+  border: 1px dashed rgba(56, 182, 255, 0.55);
+  color: #e4ecff;
+  font-family: var(--coop-font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+/* 评论区 / 申请留言挂载位 */
+.p5-links-page .coop-comment-mount {
+  position: relative;
+  margin: 0 1.35rem 1.4rem;
+  padding: 1.15rem 1.2rem;
+  background: rgba(8, 9, 12, 0.9);
+  border: 2px dashed rgba(255, 255, 255, 0.34);
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+}
+
+.p5-links-page .coop-comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.85rem;
+}
+
+.p5-links-page .coop-comment-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--coop-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--coop-gold);
+}
+
+.p5-links-page .coop-comment-slot-tag {
+  font-family: var(--coop-font-mono);
+  font-size: 0.72rem;
+  color: var(--coop-muted);
+}
+
+.p5-links-page .coop-comment-placeholder {
+  margin: 0;
+  color: var(--coop-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.p5-links-page .coop-comment-placeholder code {
+  padding: 0.1rem 0.35rem;
+  background: rgba(56, 182, 255, 0.14);
+  color: var(--coop-sky);
+  font-family: var(--coop-font-mono);
+  font-size: 0.8rem;
+}
+
+/* -----------------------------------------------------------------------------
+   7. P5 斜切复制提示条（Toast）
+   ----------------------------------------------------------------------------- */
+.p5-links-page .coop-toast {
+  position: fixed;
+  inset: auto 1.4rem 1.5rem auto;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.78rem 1.35rem 0.78rem 1.15rem;
+  background: #0d0e12;
+  border: 2px solid var(--coop-white);
+  color: var(--coop-white);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
+  box-shadow: 6px 6px 0 var(--coop-red);
+  transform: translateY(20px) skewX(-6deg) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.24s var(--coop-ease-snap), opacity 0.2s ease;
+}
+
+.p5-links-page .coop-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) skewX(-6deg) scale(1);
+}
+
+.p5-links-page .coop-toast-note {
+  color: var(--coop-sky);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.p5-links-page .coop-toast-tag {
+  padding: 0.08rem 0.42rem;
+  background: var(--coop-gold);
+  color: #0d0e12;
+  font-family: var(--coop-font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+/* -----------------------------------------------------------------------------
+   8. 响应式适配（平板 & 移动端）
+   ----------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .p5-links-page .coop-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p5-links-page .coop-contract-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .p5-links-page .coop-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p5-links-page .coop-hud-footnote {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .p5-links-page .coop-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p5-links-page .coop-sns-feed {
+    padding: 1.25rem 0.9rem 1.15rem;
+  }
+
+  .p5-links-page .coop-sns-feed::before {
+    inset-inline-start: 1.95rem;
+  }
+
+  .p5-links-page .coop-sns-avatar-box {
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
+  }
+
+  .p5-links-page .coop-comment-mount {
+    margin: 0 0.9rem 1.1rem;
+  }
+
+  .p5-links-page .coop-toast {
+    inset: auto 1rem 1rem 1rem;
+    justify-content: center;
+  }
+}
+
+/* =============================================================================
+   9. 第三学期丸喜白蓝鎏金浅色模式（maruki-light）全面适配
+   - 保持深色模式 metaverse-dark 零改动
+   - 全面替换为冷白/冰蓝纸面、皇家深蓝与伊甸鎏金点缀
+   ============================================================================= */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] body.p5-links-page {
+  background-color: #f4f7fc;
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] body.p5-links-page ::selection {
+  background: #153e90;
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-backdrop {
+  background-color: #f4f7fc;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(244, 247, 252, 0.86) 0%,
+      rgba(235, 243, 253, 0.88) 44%,
+      rgba(244, 247, 252, 0.96) 100%
+    ),
+    url("/images/persona5/backgrounds/coop-bg-atmosphere.jpg");
+  filter: saturate(0.25) brightness(1.12);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-backdrop::before {
+  background-image:
+    radial-gradient(rgba(21, 62, 144, 0.06) 1px, transparent 1.1px),
+    repeating-linear-gradient(
+      -58deg,
+      transparent 0 78px,
+      rgba(21, 62, 144, 0.04) 78px 79px
+    );
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-backdrop::after {
+  background:
+    linear-gradient(124deg, transparent 0 67%, rgba(21, 62, 144, 0.08) 67% 67.35%, transparent 67.35% 100%),
+    linear-gradient(124deg, transparent 0 74%, rgba(56, 189, 248, 0.14) 74% 74.28%, transparent 74.28% 100%),
+    linear-gradient(-18deg, transparent 0 88%, rgba(197, 155, 39, 0.24) 88% 88.48%, transparent 88.48% 100%);
+}
+
+/* Hero 区 */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-hero-grid {
+  border-block-end-color: rgba(21, 62, 144, 0.2);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-hero-grid::after {
+  background: linear-gradient(90deg, #153e90 0%, #c59b27 100%);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-badge-tag {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom {
+  filter: drop-shadow(4px 5px 0 rgba(21, 62, 144, 0.2));
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom .ch-invert {
+  background: #0e1c36;
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom .ch-red {
+  background: #153e90;
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom .ch-tilt-l {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom .ch-tilt-r {
+  color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-ransom .ch-sky {
+  background: #c59b27;
+  color: #081226;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-title-cn {
+  background: #ffffff;
+  border-color: #153e90;
+  color: #0e1c36;
+  box-shadow: 5px 5px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-oath {
+  background: rgba(255, 255, 255, 0.94);
+  border-inline-start-color: #153e90;
+  border-block-end-color: rgba(21, 62, 144, 0.16);
+  color: #263b5e;
+  box-shadow: 5px 5px 0 rgba(21, 62, 144, 0.18);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-oath strong {
+  color: #0e1c36;
+}
+
+/* 分组筛选标签 */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-tab {
+  background: #ffffff;
+  border-color: rgba(21, 62, 144, 0.34);
+  color: #0e1c36;
+  box-shadow: 4px 4px 0 rgba(21, 62, 144, 0.22);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-tab:hover {
+  background: #edf3fc;
+  border-color: #153e90;
+  color: #153e90;
+  box-shadow: 6px 6px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-tab[aria-pressed="true"] {
+  background: #153e90;
+  border-color: #153e90;
+  color: #ffffff;
+  box-shadow: 6px 6px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-tab[aria-pressed="true"] .coop-tab-en {
+  color: #f4d77b;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-tab[aria-pressed="true"] .coop-tab-count {
+  background: #c59b27;
+  color: #081226;
+}
+
+/* 协助人塔罗牌友链卡 */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card::before {
+  background: rgba(21, 62, 144, 0.2);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:hover::before,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:focus-visible::before {
+  background: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max:hover::before,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max:focus-visible::before {
+  background: #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card-surface {
+  background: #ffffff;
+  border-color: rgba(21, 62, 144, 0.3);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:hover .coop-card-surface,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:focus-visible .coop-card-surface {
+  border-color: #153e90;
+  background: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card-watermark {
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  filter: saturate(0.15) contrast(1.1);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:hover .coop-card-watermark,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:focus-visible .coop-card-watermark {
+  opacity: 0.1;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card-surface::after {
+  background:
+    radial-gradient(rgba(21, 62, 144, 0.035) 0.8px, transparent 0.9px) 0 0 / 6px 6px,
+    linear-gradient(160deg, rgba(255, 255, 255, 0) 0%, rgba(232, 240, 252, 0.42) 100%);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 0 28%,
+    rgba(255, 255, 255, 0.55) 38% 46%,
+    rgba(197, 155, 39, 0.28) 47% 53%,
+    transparent 62% 100%
+  );
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-arcana-bar {
+  background: #edf3fc;
+  border-block-end-color: rgba(21, 62, 144, 0.18);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max .coop-arcana-bar {
+  background: linear-gradient(90deg, rgba(197, 155, 39, 0.18) 0%, #edf3fc 58%);
+  border-block-end-color: rgba(197, 155, 39, 0.6);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-arcana-num {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max .coop-arcana-num {
+  background: #c59b27;
+  color: #081226;
+  box-shadow: 2px 2px 0 #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-arcana-en {
+  color: #536687;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-arcana-zh {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-group-chip {
+  background: rgba(21, 62, 144, 0.08);
+  border-color: rgba(21, 62, 144, 0.32);
+  color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-site-name {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:hover .coop-site-name,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:focus-visible .coop-site-name {
+  color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-site-host {
+  color: #536687;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-ability-box {
+  background: #f4f8fe;
+  border-inline-start-color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-site-desc {
+  color: #263b5e;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card-footer {
+  background: #edf3fc;
+  border-block-start-color: rgba(21, 62, 144, 0.16);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-rank-text {
+  color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-star {
+  color: rgba(21, 62, 144, 0.18);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-visit-cta {
+  background: #ffffff;
+  color: #153e90;
+  box-shadow: inset 0 0 0 1px rgba(21, 62, 144, 0.28);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:hover .coop-visit-cta,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card:focus-visible .coop-visit-cta {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max:hover .coop-visit-cta,
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-card.is-max:focus-visible .coop-visit-cta {
+  background: #c59b27;
+  color: #081226;
+}
+
+/* 底部缔结新契约 & 本站怪盗档案卡 */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-section-title {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-section-title .en-pill {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-dossier {
+  background: #ffffff;
+  border-color: #153e90;
+  box-shadow: 8px 8px 0 rgba(21, 62, 144, 0.22);
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-dossier-head {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0 8px, transparent 8px 16px),
+    linear-gradient(135deg, #153e90 0%, #1d4ed8 100%);
+  border-block-end-color: #c59b27;
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-dossier-title-group h3 {
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-host-avatar {
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-info-row {
+  background: #f4f8fe;
+  border-color: rgba(21, 62, 144, 0.16);
+  border-inline-start-color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-info-key {
+  color: #536687;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-info-val {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-copy-btn {
+  background: #ffffff;
+  border-color: #153e90;
+  color: #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .coop-copy-btn:hover {
+  background: #153e90;
+  border-color: #153e90;
+  color: #ffffff;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .more-link {
+  color: #153e90;
+  border-block-end-color: #c59b27;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .p5-links-page .more-link:hover {
+  color: #1d4ed8;
+  border-block-end-color: #153e90;
+}
+
+/* 友链页浅色页脚 */
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .site-footer {
+  background: #ffffff;
+  color: #0e1c36;
+  border-block-start: 3px solid #153e90;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .footer-brand {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .footer-meta {
+  color: #536687;
+}
+
+:root[data-page-theme="coop-links"][data-theme="maruki-light"] .footer-meta a:hover {
+  color: #153e90;
+}

@@ -1,0 +1,2346 @@
+/* =============================================================================
+   Persona 5 Royal · Special Interrogation Room (About Dossier) Stylesheet
+   作用域：严格限定在 :root[data-page-theme="interrogation-about"] 与 .p5-about-page
+   绝不污染全站或其他页面样式；对定稿导航栏仅做纯颜色微调。
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. 特别审讯室专属 CSS 变量
+   ----------------------------------------------------------------------------- */
+:root[data-page-theme="interrogation-about"] {
+  /* 全站复用变量纯配色覆写（供定稿导航栏与页脚自动适配冷暗顶灯光影） */
+  --p5-ink: #0d121a;
+  --p5-cream: #e8ecef;
+  --p5-red: #d90429;
+  --p5-red-vivid: #e60012;
+  --p5-cyan: #7cc4fa;
+  --red: #d90429;
+  --black: #0b0e13;
+  --cream: #e8ecef;
+  --accent: #d90429;
+
+  /* 审讯室核心色阶 */
+  --ir-bg-abyss: #0b0e13;
+  --ir-bg-concrete: #151a22;
+  --ir-bg-panel: #1b222d;
+  --ir-bg-steel: #2a323f;
+  --ir-border-steel: rgba(186, 200, 218, 0.22);
+  --ir-border-bright: rgba(232, 236, 239, 0.78);
+
+  /* 顶灯高光与卷宗纸面 */
+  --ir-silver: #e8ecef;
+  --ir-silver-muted: #9aa7b8;
+  --ir-silver-dim: #667385;
+  --ir-dossier-paper: #eae4d7;
+  --ir-dossier-paper-deep: #dcd4c3;
+  --ir-dossier-ink: #12151b;
+  --ir-dossier-muted: #4b525e;
+
+  /* 检方印章红、涂黑墨条与监控信号 */
+  --ir-crimson: #d90429;
+  --ir-crimson-vivid: #e60012;
+  --ir-crimson-dark: #8c0219;
+  --ir-redact-ink: #050505;
+  --ir-rec-green: #22c55e;
+  --ir-caution-yellow: #eab308;
+  --ir-shadow-hard: #050505;
+
+  /* 字体栈 */
+  --ir-font-display: "Oswald", "Impact", "Arial Black", sans-serif;
+  --ir-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --ir-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Menlo", "Consolas", monospace;
+
+  /* 动效曲线 */
+  --ir-ease-snap: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --ir-ease-slash: cubic-bezier(0.16, 1, 0.3, 1);
+  --ir-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-page-theme="interrogation-about"] ::selection {
+  color: #ffffff;
+  background: var(--ir-crimson-vivid);
+}
+
+:root[data-page-theme="interrogation-about"] :focus-visible {
+  outline-color: var(--ir-crimson-vivid);
+}
+
+/* -----------------------------------------------------------------------------
+   2. 定稿导航栏纯配色微调（严格遵守红线：仅改颜色，严禁改结构/尺寸/位置/字号/形态）
+   ----------------------------------------------------------------------------- */
+body.p5-about-page .p5-brand-shell {
+  filter: drop-shadow(0 0 0.9px rgba(232, 236, 239, 0.72)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+body.p5-about-page .p5-brand::before {
+  background: var(--ir-crimson);
+}
+
+body.p5-about-page .p5-brand::after {
+  background: #121822;
+  box-shadow: inset 0 0 0 1.5px rgba(200, 214, 229, 0.36);
+}
+
+body.p5-about-page .brand-star {
+  color: var(--ir-crimson-vivid);
+  filter: drop-shadow(1px 1px 0 #e8ecef);
+}
+
+body.p5-about-page .brand-chars {
+  color: #e8ecef;
+}
+
+body.p5-about-page .brand-chars > :nth-child(2) {
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+  text-shadow: 1.5px 1.5px 0 #0b0e13;
+}
+
+body.p5-about-page .brand-tag {
+  background: #e8ecef;
+  color: #0b0e13;
+  box-shadow: 2px 2px 0 var(--ir-crimson);
+}
+
+body.p5-about-page .p5-nav-item {
+  color: #e8ecef;
+  filter: drop-shadow(3px 4px 0 rgba(5, 7, 11, 0.85));
+}
+
+body.p5-about-page .p5-nav-item .nav-plate {
+  background: rgba(17, 22, 31, 0.95);
+}
+
+body.p5-about-page .p5-nav-item .nav-back-white {
+  background: #b9c5d4;
+}
+
+body.p5-about-page .p5-nav-item .nav-code {
+  background: #0d121a;
+  color: #e8ecef;
+}
+
+body.p5-about-page .p5-nav-item:hover .nav-plate,
+body.p5-about-page .p5-nav-item:focus-visible .nav-plate {
+  background: var(--ir-crimson);
+}
+
+body.p5-about-page .p5-nav-item:hover .nav-back-white,
+body.p5-about-page .p5-nav-item:focus-visible .nav-back-white {
+  background: #e8ecef;
+}
+
+body.p5-about-page .p5-nav-item[aria-current="page"] .nav-plate {
+  background: var(--ir-crimson-vivid);
+}
+
+body.p5-about-page .p5-nav-item[aria-current="page"] .nav-back-white {
+  background: #e8ecef;
+}
+
+body.p5-about-page .p5-nav-item[aria-current="page"] .nav-code {
+  background: var(--ir-dossier-paper);
+  color: #0b0e13;
+  box-shadow: 1.5px 1.5px 0 #050505;
+}
+
+body.p5-about-page .p5-nav-item[aria-current="page"] .nav-star {
+  color: #e8ecef;
+}
+
+body.p5-about-page .p5-nav-item[aria-current="page"] .nav-pointer {
+  background: #e8ecef;
+}
+
+body.p5-about-page .p5-action-btn {
+  background: #121822;
+  color: #e8ecef;
+  filter: drop-shadow(0 0 1px rgba(200, 214, 229, 0.78)) drop-shadow(3px 4px 0 rgba(5, 7, 11, 0.88));
+}
+
+body.p5-about-page .p5-action-btn:hover,
+body.p5-about-page .p5-action-btn:focus-visible {
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+}
+
+body.p5-about-page .p5-action-btn .key-cap {
+  background: var(--ir-crimson);
+  color: #ffffff;
+}
+
+body.p5-about-page .p5-action-btn:hover .key-cap {
+  background: #e8ecef;
+  color: #0b0e13;
+}
+
+body.p5-about-page .p5-appearance-menu {
+  border-color: #9aa7b8;
+  background: #10151e;
+  color: #e8ecef;
+  box-shadow: 6px 6px 0 var(--ir-crimson);
+}
+
+body.p5-about-page .p5-appearance-title {
+  color: #ff5c72;
+  border-block-end-color: var(--ir-crimson);
+}
+
+body.p5-about-page .p5-appearance-menu label:hover {
+  color: #ff5c72;
+}
+
+body.p5-about-page .p5-appearance-menu input {
+  accent-color: var(--ir-crimson-vivid);
+}
+
+@media (max-width: 860px) {
+  body.p5-about-page .p5-header[data-navigation-ready] .p5-nav {
+    background:
+      radial-gradient(rgba(232, 236, 239, 0.07) 1.2px, transparent 1.3px) 0 0 / 8px 8px,
+      linear-gradient(125deg, #0b0e13 0 64%, var(--ir-crimson) 64% 66%, #151a22 66% 100%);
+  }
+}
+
+/* 页脚与搜索框在审讯室页的冷峻配色协调 */
+body.p5-about-page .site-footer {
+  background: #080b10;
+  color: var(--ir-silver);
+  border-block-start-color: var(--ir-crimson);
+  position: relative;
+  z-index: 2;
+}
+
+body.p5-about-page .footer-meta {
+  color: var(--ir-silver-muted);
+}
+
+body.p5-about-page .search-dialog {
+  border-color: var(--ir-silver);
+  background: #0f141c;
+  color: var(--ir-silver);
+  box-shadow: 10px 10px 0 var(--ir-crimson);
+}
+
+body.p5-about-page .search-input {
+  border-color: var(--ir-bg-steel);
+  background: #151b25;
+  color: var(--ir-silver);
+}
+
+/* -----------------------------------------------------------------------------
+   3. 审讯室画布、顶灯光束与监控取景框
+   ----------------------------------------------------------------------------- */
+body.p5-about-page {
+  background-color: var(--ir-bg-abyss);
+  background-image: none;
+  color: var(--ir-silver);
+  font-family: var(--ir-font-sans);
+  overflow-x: clip;
+}
+
+.p5-about-page .ir-scene {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(5.6rem, 9vw, 7.2rem) clamp(3.5rem, 6vw, 5.5rem);
+  min-block-size: calc(100vh - 4rem);
+}
+
+/* 审讯室环境背景图 + 孤灯锥形光束 + 半色调网点 + 扫描线 */
+.p5-about-page .ir-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-color: var(--ir-bg-abyss);
+  overflow: hidden;
+}
+
+.p5-about-page .ir-backdrop-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.34;
+  filter: contrast(1.12) saturate(0.75) brightness(0.75);
+}
+
+.p5-about-page .ir-backdrop-spotlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 4%, rgba(232, 236, 239, 0.2) 0%, rgba(154, 176, 204, 0.08) 38%, transparent 72%),
+    conic-gradient(from 154deg at 50% -12%, transparent 0deg, rgba(226, 236, 248, 0.11) 20deg, rgba(232, 240, 250, 0.17) 26deg, rgba(226, 236, 248, 0.08) 34deg, transparent 54deg),
+    radial-gradient(circle at 50% 40%, transparent 32%, rgba(7, 10, 14, 0.84) 94%);
+}
+
+.p5-about-page .ir-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(232, 236, 239, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(232, 236, 239, 0.018) 0px,
+      rgba(232, 236, 239, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-size: 6px 6px, 100% 4px;
+}
+
+/* 监控画面四角取景框 */
+.p5-about-page .ir-cctv-frame {
+  position: fixed;
+  inset: 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.p5-about-page .ir-cctv-corner {
+  position: absolute;
+  inline-size: 24px;
+  block-size: 24px;
+  border-color: rgba(232, 236, 239, 0.28);
+  border-style: solid;
+  border-width: 0;
+}
+
+.p5-about-page .ir-cctv-corner--tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.p5-about-page .ir-cctv-corner--tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.p5-about-page .ir-cctv-corner--bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.p5-about-page .ir-cctv-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* 主容器 */
+.p5-about-page .ir-container {
+  position: relative;
+  z-index: 2;
+  inline-size: min(100% - 2 * clamp(1rem, 4vw, 3.2rem), 76rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2.6rem, 4.5vw, 4rem);
+}
+
+/* -----------------------------------------------------------------------------
+   4. 模块一：顶部监控状态条 + 绝密嫌疑人档案头（SUBJECT FILE）
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  padding: 0.58rem 1rem;
+  background: rgba(15, 20, 28, 0.88);
+  border: 1.5px solid var(--ir-border-steel);
+  border-inline-start: 5px solid var(--ir-crimson-vivid);
+  box-shadow: 5px 5px 0 rgba(5, 5, 5, 0.85);
+  font-family: var(--ir-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ir-silver-muted);
+}
+
+.p5-about-page .ir-telemetry-left,
+.p5-about-page .ir-telemetry-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.p5-about-page .ir-cam-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  background: var(--ir-bg-steel);
+  color: var(--ir-silver);
+  font-weight: 700;
+}
+
+.p5-about-page .ir-signal-dot {
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  background: var(--ir-rec-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+.p5-about-page .ir-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--ir-silver);
+  font-weight: 700;
+}
+
+.p5-about-page .ir-rec-dot {
+  inline-size: 0.56rem;
+  block-size: 0.56rem;
+  border-radius: 50%;
+  background: var(--ir-crimson-vivid);
+  box-shadow: 0 0 10px rgba(230, 0, 18, 0.95);
+  animation: irRecBlink 1.15s steps(2, start) infinite;
+}
+
+@keyframes irRecBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+.p5-about-page .ir-case-chip {
+  padding: 0.12rem 0.5rem;
+  background: var(--ir-crimson);
+  color: #ffffff;
+  font-family: var(--ir-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skew(-10deg);
+}
+
+.p5-about-page .ir-case-chip > span {
+  display: inline-block;
+  transform: skew(10deg);
+}
+
+/* 页面标题斜切条 */
+.p5-about-page .ir-hero-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-block-start: -0.9rem;
+}
+
+.p5-about-page .ir-hero-title-group {
+  position: relative;
+}
+
+.p5-about-page .ir-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.45rem;
+  font-family: var(--ir-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ir-silver-muted);
+}
+
+.p5-about-page .ir-hero-eyebrow::before {
+  content: "";
+  inline-size: 1.8rem;
+  block-size: 3px;
+  background: var(--ir-crimson-vivid);
+  transform: skew(-20deg);
+}
+
+.p5-about-page .ir-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ir-silver);
+  text-shadow: 4px 4px 0 #050505;
+}
+
+.p5-about-page .ir-hero-title-accent {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  padding: 0.05em 0.34em 0.08em;
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+  clip-path: polygon(4% 0%, 100% 3%, 96% 100%, 0% 95%);
+  transform: rotate(-1.5deg);
+  text-shadow: 2px 2px 0 #050505;
+}
+
+.p5-about-page .ir-hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.p5-about-page .ir-declassify-meter {
+  padding: 0.42rem 0.78rem;
+  background: rgba(21, 26, 34, 0.9);
+  border: 1.5px solid var(--ir-border-steel);
+  font-family: var(--ir-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ir-silver-muted);
+}
+
+.p5-about-page .ir-declassify-meter strong {
+  color: var(--ir-silver);
+  font-weight: 800;
+}
+
+.p5-about-page .ir-btn-slash {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.52rem 1.08rem;
+  border: 2px solid var(--ir-silver);
+  background: var(--ir-bg-concrete);
+  color: var(--ir-silver);
+  font-family: var(--ir-font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  box-shadow: 4px 4px 0 #050505;
+  transition: transform 0.18s var(--ir-ease-snap), background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.p5-about-page .ir-btn-slash:hover,
+.p5-about-page .ir-btn-slash:focus-visible {
+  background: var(--ir-crimson-vivid);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translate(-2px, -2px);
+}
+
+.p5-about-page .ir-btn-slash[aria-pressed="true"] {
+  background: var(--ir-dossier-paper);
+  border-color: var(--ir-crimson-vivid);
+  color: var(--ir-dossier-ink);
+}
+
+.p5-about-page .ir-btn-slash[aria-pressed="true"]:hover {
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+}
+
+/* 嫌疑人档案主卡（实体卷宗夹造型） */
+.p5-about-page .ir-dossier-folder {
+  position: relative;
+  margin-block-start: 0.7rem;
+}
+
+/* 文件夹顶部标签耳 */
+.p5-about-page .ir-folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  padding-inline-start: 1.2rem;
+}
+
+.p5-about-page .ir-folder-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 1.25rem 0.32rem 0.95rem;
+  background: var(--ir-dossier-paper);
+  color: var(--ir-dossier-ink);
+  font-family: var(--ir-font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  clip-path: polygon(0% 100%, 5% 0%, 92% 0%, 100% 100%);
+  border-top: 3px solid var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-folder-tab--sub {
+  background: var(--ir-bg-steel);
+  color: var(--ir-silver-muted);
+  border-top-color: rgba(232, 236, 239, 0.35);
+  font-weight: 700;
+}
+
+.p5-about-page .ir-dossier-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(220px, 278px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 2.8rem);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  background-color: var(--ir-dossier-paper);
+  color: var(--ir-dossier-ink);
+  border: 2.5px solid #050505;
+  box-shadow: 9px 9px 0 #050505, 12px 12px 0 rgba(217, 4, 41, 0.72);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+/* 档案纸张肌理叠加层 */
+.p5-about-page .ir-dossier-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/images/persona5/backgrounds/dossier-paper-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+
+/* 卷宗顶部黑红机密警戒细条 */
+.p5-about-page .ir-dossier-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: 5px;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    -45deg,
+    #050505 0px,
+    #050505 14px,
+    var(--ir-crimson-vivid) 14px,
+    var(--ir-crimson-vivid) 28px
+  );
+}
+
+.p5-about-page .ir-dossier-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 右上角做旧红色橡胶印章（极秘档案 / CLASSIFIED） */
+.p5-about-page .ir-classified-stamp {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.55rem;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0.34rem 0.76rem;
+  border: 3.5px double rgba(217, 4, 41, 0.84);
+  color: rgba(217, 4, 41, 0.86);
+  text-align: center;
+  transform: rotate(11deg);
+  mix-blend-mode: multiply;
+  background: radial-gradient(rgba(217, 4, 41, 0.08) 1px, transparent 1.2px) 0 0 / 5px 5px;
+  box-shadow: inset 0 0 0 1px rgba(217, 4, 41, 0.28);
+  user-select: none;
+}
+
+.p5-about-page .ir-stamp-cn {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  line-height: 1.1;
+  padding-inline-start: 0.22em;
+}
+
+.p5-about-page .ir-stamp-en {
+  display: block;
+  margin-block-start: 0.14rem;
+  padding-block-start: 0.14rem;
+  border-top: 1.5px solid rgba(217, 4, 41, 0.72);
+  font-family: var(--ir-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+/* 左侧嫌疑人拍立得证件照区 */
+.p5-about-page .ir-mugshot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block-start: 0.6rem;
+}
+
+.p5-about-page .ir-mugshot-frame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 252px;
+  padding: 0.72rem 0.72rem 1.05rem;
+  background: #f6f3ec;
+  border: 2px solid #12151b;
+  box-shadow: 6px 6px 0 #12151b;
+  transform: rotate(-2.4deg);
+  transition: transform 0.26s var(--ir-ease-snap), box-shadow 0.26s var(--ir-ease-out);
+}
+
+.p5-about-page .ir-mugshot-frame:hover {
+  transform: rotate(-0.4deg) scale(1.02);
+  box-shadow: 8px 8px 0 var(--ir-crimson-vivid);
+}
+
+/* 金属回形针装饰 */
+.p5-about-page .ir-paperclip {
+  position: absolute;
+  top: -1.15rem;
+  left: 1.1rem;
+  z-index: 4;
+  inline-size: 1.65rem;
+  block-size: 3.1rem;
+  color: #364152;
+  filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+/* 斜贴警示胶带 */
+.p5-about-page .ir-evidence-tape {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.95rem;
+  z-index: 4;
+  padding: 0.14rem 0.78rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    #0b0e13 0 8px,
+    var(--ir-crimson-vivid) 8px 16px
+  );
+  color: #ffffff;
+  font-family: var(--ir-font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 1px 1px 0 #050505;
+  transform: rotate(22deg);
+  box-shadow: 2px 2px 0 rgba(5, 5, 5, 0.45);
+  pointer-events: none;
+}
+
+.p5-about-page .ir-mugshot-viewport {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #141922;
+  border: 1.5px solid #12151b;
+}
+
+.p5-about-page .ir-mugshot-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(0.58) contrast(1.22) brightness(0.92) sepia(0.08) hue-rotate(178deg);
+  transition: filter 0.35s var(--ir-ease-out), transform 0.35s var(--ir-ease-out);
+}
+
+.p5-about-page .ir-mugshot-frame:hover .ir-mugshot-img {
+  filter: grayscale(0) contrast(1.06) brightness(1.02) saturate(1.08);
+  transform: scale(1.04);
+}
+
+/* 悬停猩红斜切光效 */
+.p5-about-page .ir-mugshot-slash {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(230, 0, 18, 0.42) 47%,
+    rgba(255, 255, 255, 0.68) 50%,
+    rgba(230, 0, 18, 0.25) 54%,
+    transparent 64%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.52s var(--ir-ease-slash);
+}
+
+.p5-about-page .ir-mugshot-frame:hover .ir-mugshot-slash {
+  transform: translateX(115%);
+}
+
+/* 拍立得底部标尺 */
+.p5-about-page .ir-mugshot-ruler {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.22rem 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 12, 0.85));
+  font-family: var(--ir-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: rgba(232, 236, 239, 0.88);
+}
+
+.p5-about-page .ir-mugshot-caption {
+  margin-block-start: 0.62rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--ir-font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #12151b;
+}
+
+.p5-about-page .ir-mugshot-id {
+  color: var(--ir-crimson);
+  font-family: var(--ir-font-display);
+  letter-spacing: 0.08em;
+}
+
+.p5-about-page .ir-subject-status-pill {
+  inline-size: 100%;
+  max-inline-size: 252px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.72rem;
+  background: #12151b;
+  color: var(--ir-silver);
+  font-family: var(--ir-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  clip-path: polygon(3% 0%, 100% 0%, 97% 100%, 0% 100%);
+}
+
+/* 右侧嫌疑人基础情报栏 */
+.p5-about-page .ir-intel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-inline-end: 0.4rem;
+}
+
+.p5-about-page .ir-intel-head {
+  padding-block-end: 0.78rem;
+  border-block-end: 2px solid #12151b;
+}
+
+.p5-about-page .ir-intel-kicker {
+  font-family: var(--ir-font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ir-crimson);
+  text-transform: uppercase;
+}
+
+.p5-about-page .ir-subject-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.85rem;
+  margin-block-start: 0.2rem;
+}
+
+.p5-about-page .ir-subject-name {
+  margin: 0;
+  font-family: var(--ir-font-display);
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #0b0e13;
+}
+
+.p5-about-page .ir-subject-alias {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ir-dossier-muted);
+}
+
+/* 情报键值表 */
+.p5-about-page .ir-intel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem 1.2rem;
+  margin: 0;
+}
+
+.p5-about-page .ir-intel-item {
+  padding: 0.55rem 0.75rem;
+  background: rgba(18, 21, 27, 0.055);
+  border-inline-start: 3px solid #12151b;
+}
+
+.p5-about-page .ir-intel-item--wide {
+  grid-column: 1 / -1;
+  border-inline-start-color: var(--ir-crimson);
+}
+
+.p5-about-page .ir-intel-item dt {
+  font-family: var(--ir-font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ir-dossier-muted);
+  text-transform: uppercase;
+  margin-block-end: 0.18rem;
+}
+
+.p5-about-page .ir-intel-item dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ir-dossier-ink);
+  line-height: 1.5;
+}
+
+/* 个人宣言引语条 */
+.p5-about-page .ir-manifesto {
+  position: relative;
+  margin: 0.15rem 0 0;
+  padding: 0.88rem 1.15rem;
+  background: #12151b;
+  color: var(--ir-silver);
+  border-inline-start: 5px solid var(--ir-crimson-vivid);
+  box-shadow: 4px 4px 0 rgba(217, 4, 41, 0.52);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.p5-about-page .ir-manifesto-tag {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  padding: 0.06rem 0.42rem;
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+  font-family: var(--ir-font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  vertical-align: 0.08em;
+  transform: skew(-8deg);
+}
+
+.p5-about-page .ir-redact-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-start: 0.45rem;
+  border-top: 1px dashed rgba(18, 21, 27, 0.35);
+  font-family: var(--ir-font-mono);
+  font-size: 0.72rem;
+  color: var(--ir-dossier-muted);
+}
+
+.p5-about-page .ir-redact-hint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 800;
+  color: var(--ir-crimson);
+  letter-spacing: 0.08em;
+}
+
+/* -----------------------------------------------------------------------------
+   5. 核心趣味交互：涂黑保密信息（Redacted Text）
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-redacted {
+  position: relative;
+  display: inline;
+  cursor: pointer;
+  padding: 0.08em 0.38em;
+  margin-inline: 0.12em;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  color: transparent;
+  vertical-align: baseline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.22s ease, background-color 0.22s ease;
+  user-select: none;
+}
+
+.p5-about-page .ir-redacted::before {
+  content: "";
+  position: absolute;
+  inset: -0.02em -0.05em;
+  z-index: 1;
+  background: var(--ir-redact-ink);
+  clip-path: polygon(1% 6%, 99% 0%, 100% 94%, 0% 100%);
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ir-ease-slash), opacity 0.2s ease;
+}
+
+.p5-about-page .ir-redacted::after {
+  content: "REDACTED";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ir-font-display);
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  color: rgba(232, 236, 239, 0.34);
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.p5-about-page .ir-redacted:hover,
+.p5-about-page .ir-redacted:focus-visible,
+.p5-about-page .ir-redacted.is-revealed {
+  color: #ffffff;
+  background: var(--ir-crimson-vivid);
+  user-select: text;
+}
+
+.p5-about-page .ir-redacted:hover::before,
+.p5-about-page .ir-redacted:focus-visible::before,
+.p5-about-page .ir-redacted.is-revealed::before {
+  transform: scaleX(0);
+}
+
+.p5-about-page .ir-redacted:hover::after,
+.p5-about-page .ir-redacted:focus-visible::after,
+.p5-about-page .ir-redacted.is-revealed::after {
+  opacity: 0;
+}
+
+.p5-about-page .ir-manifesto .ir-redacted::before,
+.p5-about-page .ir-qa-answer .ir-redacted::before {
+  background: #020305;
+  box-shadow: inset 0 0 0 1px rgba(232, 236, 239, 0.28);
+}
+
+/* -----------------------------------------------------------------------------
+   6. 通用分节标题
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 2px solid var(--ir-border-steel);
+  position: relative;
+}
+
+.p5-about-page .ir-section-head::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -2px 0;
+  inline-size: clamp(5rem, 16vw, 11rem);
+  block-size: 4px;
+  background: var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-section-code {
+  display: inline-block;
+  margin-block-end: 0.28rem;
+  padding: 0.08rem 0.48rem;
+  background: var(--ir-bg-steel);
+  color: var(--ir-silver);
+  font-family: var(--ir-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.p5-about-page .ir-section-title {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--ir-silver);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.p5-about-page .ir-section-en {
+  font-family: var(--ir-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ir-crimson-vivid);
+  text-transform: uppercase;
+}
+
+.p5-about-page .ir-section-sub {
+  margin: 0;
+  font-family: var(--ir-font-mono);
+  font-size: 0.76rem;
+  color: var(--ir-silver-muted);
+}
+
+/* -----------------------------------------------------------------------------
+   7. 模块二：检方审讯 Q&A 笔录（INTERROGATION TRANSCRIPT）
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-transcript-section {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.p5-about-page .ir-qa-list {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.p5-about-page .ir-qa-card {
+  position: relative;
+  background: rgba(21, 26, 34, 0.92);
+  border: 1.5px solid var(--ir-border-steel);
+  box-shadow: 6px 6px 0 #050505;
+  transition: border-color 0.22s ease, transform 0.22s var(--ir-ease-out), box-shadow 0.22s ease;
+}
+
+.p5-about-page .ir-qa-card.is-active {
+  border-color: rgba(232, 236, 239, 0.65);
+  box-shadow: 7px 7px 0 #050505, -4px 0 0 var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-qa-question-btn {
+  inline-size: 100%;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  gap: 0;
+  color: var(--ir-silver);
+}
+
+.p5-about-page .ir-qa-prosecutor-tag {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.85rem 1.25rem 0.85rem 1rem;
+  background: var(--ir-crimson);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  min-inline-size: 8.4rem;
+  transition: background 0.18s ease;
+}
+
+.p5-about-page .ir-qa-card:hover .ir-qa-prosecutor-tag,
+.p5-about-page .ir-qa-card.is-active .ir-qa-prosecutor-tag {
+  background: var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-qa-role {
+  font-family: var(--ir-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.9;
+}
+
+.p5-about-page .ir-qa-num {
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.p5-about-page .ir-qa-qtext {
+  padding: 0.92rem 1rem 0.92rem 0.65rem;
+  background: #0f141c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.18rem;
+}
+
+.p5-about-page .ir-qa-qline {
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: #f4f7fa;
+}
+
+.p5-about-page .ir-qa-qmeta {
+  font-family: var(--ir-font-mono);
+  font-size: 0.7rem;
+  color: var(--ir-silver-dim);
+  letter-spacing: 0.08em;
+}
+
+.p5-about-page .ir-qa-status-col {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.05rem;
+  background: #0f141c;
+}
+
+.p5-about-page .ir-qa-stamp {
+  padding: 0.14rem 0.46rem;
+  border: 1.5px solid var(--ir-border-steel);
+  font-family: var(--ir-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ir-silver-muted);
+  transform: rotate(-4deg);
+  transition: border-color 0.2s, color 0.2s, transform 0.24s var(--ir-ease-snap);
+}
+
+.p5-about-page .ir-qa-card.is-verified .ir-qa-stamp {
+  border-color: var(--ir-crimson-vivid);
+  color: #ff5c72;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.p5-about-page .ir-qa-chevron {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--ir-silver-muted);
+  transition: transform 0.24s var(--ir-ease-out), color 0.18s;
+}
+
+.p5-about-page .ir-qa-card.is-open .ir-qa-chevron {
+  transform: rotate(180deg);
+  color: var(--ir-silver);
+}
+
+.p5-about-page .ir-qa-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s var(--ir-ease-out);
+}
+
+.p5-about-page .ir-qa-card.is-open .ir-qa-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.p5-about-page .ir-qa-answer-inner {
+  overflow: hidden;
+}
+
+.p5-about-page .ir-qa-answer {
+  padding: 1.15rem 1.35rem 1.25rem;
+  border-top: 1px solid rgba(186, 200, 218, 0.14);
+  background:
+    linear-gradient(90deg, rgba(234, 228, 215, 0.045) 0%, transparent 45%),
+    rgba(24, 30, 40, 0.94);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+}
+
+.p5-about-page .ir-subject-speaker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.34rem 0.62rem;
+  background: var(--ir-dossier-paper);
+  color: var(--ir-dossier-ink);
+  font-family: var(--ir-font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+  min-inline-size: 6.8rem;
+}
+
+.p5-about-page .ir-subject-speaker small {
+  font-size: 0.64rem;
+  color: var(--ir-crimson);
+}
+
+.p5-about-page .ir-qa-body {
+  font-size: 0.96rem;
+  line-height: 1.82;
+  color: #dce3ec;
+}
+
+.p5-about-page .ir-qa-body p {
+  margin: 0;
+}
+
+.p5-about-page .ir-qa-body p + p {
+  margin-block-start: 0.65rem;
+}
+
+.p5-about-page .ir-qa-body strong {
+  color: #ffffff;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(217, 4, 41, 0.7);
+  padding-block-end: 0.04em;
+}
+
+.p5-about-page .ir-qa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 0.85rem;
+}
+
+.p5-about-page .ir-qa-tag {
+  padding: 0.12rem 0.48rem;
+  background: rgba(11, 14, 19, 0.75);
+  border: 1px solid rgba(186, 200, 218, 0.22);
+  font-family: var(--ir-font-mono);
+  font-size: 0.7rem;
+  color: var(--ir-silver-muted);
+}
+
+/* -----------------------------------------------------------------------------
+   8. 模块三：双栏区 —— 心理侧写五维雷达图 & 扣押物证清单
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-profile-exhibits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.4rem, 2.8vw, 2.2rem);
+  align-items: start;
+}
+
+.p5-about-page .ir-panel {
+  position: relative;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: rgba(21, 26, 34, 0.94);
+  border: 2px solid var(--ir-border-steel);
+  box-shadow: 7px 7px 0 #050505;
+}
+
+.p5-about-page .ir-panel::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto -2px;
+  inline-size: 3.5rem;
+  block-size: 4px;
+  background: var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-radar-wrap {
+  margin-block-start: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.p5-about-page .ir-radar-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 380px;
+  aspect-ratio: 1 / 0.95;
+  display: grid;
+  place-items: center;
+}
+
+.p5-about-page .ir-radar-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.p5-about-page .ir-radar-label-btn {
+  cursor: pointer;
+}
+
+.p5-about-page .ir-radar-polygon {
+  transition: d 0.7s var(--ir-ease-snap), fill-opacity 0.25s ease;
+}
+
+.p5-about-page .ir-radar-dot {
+  cursor: pointer;
+  transition: transform 0.22s var(--ir-ease-snap), fill 0.18s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.p5-about-page .ir-radar-dot:hover,
+.p5-about-page .ir-radar-dot.is-active {
+  transform: scale(1.45);
+  fill: #ffffff;
+}
+
+.p5-about-page .ir-stat-inspector {
+  inline-size: 100%;
+  padding: 0.9rem 1.05rem;
+  background: #0d121a;
+  border: 1.5px solid var(--ir-border-steel);
+  border-inline-start: 4px solid var(--ir-crimson-vivid);
+  display: grid;
+  gap: 0.42rem;
+}
+
+.p5-about-page .ir-stat-inspector-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.p5-about-page .ir-stat-inspector-name {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.p5-about-page .ir-stat-inspector-rank {
+  padding: 0.08rem 0.48rem;
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+  font-family: var(--ir-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skew(-10deg);
+}
+
+.p5-about-page .ir-stat-inspector-bar {
+  block-size: 6px;
+  background: var(--ir-bg-steel);
+  overflow: hidden;
+}
+
+.p5-about-page .ir-stat-inspector-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--ir-crimson), #ff4d67);
+  transition: inline-size 0.35s var(--ir-ease-out);
+}
+
+.p5-about-page .ir-stat-inspector-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ir-silver-muted);
+  line-height: 1.55;
+}
+
+.p5-about-page .ir-stat-chips {
+  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.p5-about-page .ir-stat-chip {
+  cursor: pointer;
+  flex: 1 1 auto;
+  padding: 0.35rem 0.58rem;
+  border: 1px solid var(--ir-border-steel);
+  background: #121720;
+  color: var(--ir-silver-muted);
+  font-family: var(--ir-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.p5-about-page .ir-stat-chip:hover,
+.p5-about-page .ir-stat-chip.is-active {
+  background: var(--ir-crimson);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.p5-about-page .ir-exhibits-list {
+  margin-block-start: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.p5-about-page .ir-exhibit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.92rem 0.96rem 0.96rem;
+  background: #11161f;
+  border: 1.5px solid var(--ir-border-steel);
+  box-shadow: 4px 4px 0 #050505;
+  text-decoration: none;
+  color: inherit;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: transform 0.2s var(--ir-ease-snap), border-color 0.18s, box-shadow 0.2s;
+}
+
+.p5-about-page .ir-exhibit-card:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--ir-silver);
+  box-shadow: 7px 7px 0 var(--ir-crimson);
+}
+
+.p5-about-page .ir-exhibit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.p5-about-page .ir-exhibit-id {
+  padding: 0.1rem 0.44rem;
+  background: var(--ir-dossier-paper);
+  color: #0b0e13;
+  font-family: var(--ir-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skew(-8deg);
+}
+
+.p5-about-page .ir-exhibit-card--caution .ir-exhibit-id {
+  background: var(--ir-caution-yellow);
+  color: #050505;
+}
+
+.p5-about-page .ir-exhibit-kind {
+  font-family: var(--ir-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ir-silver-dim);
+  text-transform: uppercase;
+}
+
+.p5-about-page .ir-exhibit-title {
+  margin: 0.12rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #f4f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.p5-about-page .ir-exhibit-arrow {
+  color: var(--ir-crimson-vivid);
+  font-family: var(--ir-font-mono);
+  font-size: 0.88rem;
+  transition: transform 0.18s var(--ir-ease-snap);
+}
+
+.p5-about-page .ir-exhibit-card:hover .ir-exhibit-arrow {
+  transform: translate(2px, -2px);
+}
+
+.p5-about-page .ir-exhibit-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.56;
+  color: var(--ir-silver-muted);
+}
+
+.p5-about-page .ir-exhibit-tags {
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.p5-about-page .ir-exhibit-tag {
+  padding: 0.08rem 0.38rem;
+  background: rgba(42, 50, 63, 0.72);
+  font-family: var(--ir-font-mono);
+  font-size: 0.66rem;
+  color: #c8d3e0;
+}
+
+/* -----------------------------------------------------------------------------
+   9. 模块四：行动轨迹时间线 & 联络暗号 & 补充证词占位
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.4rem, 2.8vw, 2.2rem);
+  align-items: start;
+}
+
+.p5-about-page .ir-timeline {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+
+.p5-about-page .ir-timeline::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem auto 0.5rem 0.56rem;
+  inline-size: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(186, 200, 218, 0.38) 0 6px,
+    transparent 6px 11px
+  );
+}
+
+.p5-about-page .ir-timeline-item {
+  position: relative;
+  padding-inline-start: 2.1rem;
+  padding-block-end: 1.25rem;
+}
+
+.p5-about-page .ir-timeline-item:last-child {
+  padding-block-end: 0;
+}
+
+.p5-about-page .ir-timeline-node {
+  position: absolute;
+  top: 0.38rem;
+  left: 0.16rem;
+  inline-size: 0.86rem;
+  block-size: 0.86rem;
+  background: #0b0e13;
+  border: 2.5px solid var(--ir-silver);
+  transform: rotate(45deg);
+}
+
+.p5-about-page .ir-timeline-item--now .ir-timeline-node {
+  background: var(--ir-crimson-vivid);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(230, 0, 18, 0.85);
+}
+
+.p5-about-page .ir-timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.25rem;
+}
+
+.p5-about-page .ir-timeline-date {
+  font-family: var(--ir-font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-timeline-code {
+  padding: 0.05rem 0.38rem;
+  background: var(--ir-bg-steel);
+  font-family: var(--ir-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--ir-silver);
+}
+
+.p5-about-page .ir-timeline-title {
+  margin: 0 0 0.22rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #f4f7fa;
+}
+
+.p5-about-page .ir-timeline-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ir-silver-muted);
+}
+
+.p5-about-page .ir-channels-list {
+  margin-block-start: 1.2rem;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.p5-about-page .ir-channel-card {
+  cursor: pointer;
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.78rem 0.95rem;
+  border: 1.5px solid var(--ir-border-steel);
+  background: #10151e;
+  color: var(--ir-silver);
+  text-decoration: none;
+  text-align: left;
+  box-shadow: 4px 4px 0 #050505;
+  transition: transform 0.18s var(--ir-ease-snap), border-color 0.16s, background 0.16s, box-shadow 0.18s;
+}
+
+.p5-about-page .ir-channel-card:hover,
+.p5-about-page .ir-channel-card:focus-visible {
+  transform: translate(-3px, -2px);
+  border-color: #ffffff;
+  background: #171e2a;
+  box-shadow: 6px 6px 0 var(--ir-crimson-vivid);
+}
+
+.p5-about-page .ir-channel-icon {
+  inline-size: 2.3rem;
+  block-size: 2.3rem;
+  display: grid;
+  place-items: center;
+  background: var(--ir-bg-steel);
+  color: var(--ir-silver);
+  clip-path: polygon(10% 0%, 100% 4%, 90% 100%, 0% 96%);
+  transition: background 0.18s, color 0.18s;
+}
+
+.p5-about-page .ir-channel-card:hover .ir-channel-icon {
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+}
+
+.p5-about-page .ir-channel-icon svg {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+.p5-about-page .ir-channel-info {
+  min-inline-size: 0;
+}
+
+.p5-about-page .ir-channel-label {
+  display: block;
+  font-family: var(--ir-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ir-crimson-vivid);
+  text-transform: uppercase;
+}
+
+.p5-about-page .ir-channel-value {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f4f7fa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p5-about-page .ir-channel-action {
+  padding: 0.18rem 0.52rem;
+  background: var(--ir-dossier-paper);
+  color: #0b0e13;
+  font-family: var(--ir-font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transform: skew(-8deg);
+  white-space: nowrap;
+}
+
+.p5-about-page .ir-channel-card:hover .ir-channel-action {
+  background: var(--ir-crimson-vivid);
+  color: #ffffff;
+}
+
+/* 底部留言位预留（补充证词 / ADD TESTIMONY） */
+.p5-about-page .ir-testimony-slot {
+  position: relative;
+  padding: clamp(1.3rem, 2.5vw, 1.85rem);
+  background: rgba(17, 22, 31, 0.92);
+  border: 2px dashed rgba(186, 200, 218, 0.34);
+  box-shadow: 6px 6px 0 #050505;
+  display: grid;
+  gap: 1rem;
+}
+
+.p5-about-page .ir-testimony-prose {
+  padding: 1.1rem 1.35rem;
+  background: rgba(11, 14, 19, 0.72);
+  border-inline-start: 4px solid var(--ir-crimson);
+  color: #dce3ec;
+  line-height: 1.8;
+}
+
+.p5-about-page .ir-testimony-prose p:first-child { margin-block-start: 0; }
+.p5-about-page .ir-testimony-prose p:last-child { margin-block-end: 0; }
+.p5-about-page .ir-testimony-prose a { color: #ff6b7f; text-underline-offset: 0.2em; }
+
+.p5-about-page .ir-testimony-placeholder {
+  padding: 1.25rem 1.35rem;
+  background: rgba(11, 14, 19, 0.72);
+  border-inline-start: 4px solid var(--ir-bg-steel);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.4rem;
+}
+
+.p5-about-page .ir-testimony-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ir-silver-muted);
+  line-height: 1.65;
+}
+
+.p5-about-page .ir-testimony-copy code {
+  padding: 0.08rem 0.36rem;
+  background: var(--ir-bg-steel);
+  color: var(--ir-silver);
+  font-family: var(--ir-font-mono);
+  font-size: 0.82rem;
+}
+
+.p5-about-page .ir-testimony-badge {
+  padding: 0.3rem 0.72rem;
+  border: 1.5px solid var(--ir-crimson);
+  color: #ff6b7f;
+  font-family: var(--ir-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* -----------------------------------------------------------------------------
+   10. P5 风格斜切提示条（Toast）
+   ----------------------------------------------------------------------------- */
+.p5-about-page .ir-toast {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.2rem);
+  bottom: clamp(1.2rem, 3vw, 2.2rem);
+  z-index: 80;
+  max-inline-size: min(92vw, 26rem);
+  padding: 0.78rem 1.2rem;
+  background: #0b0e13;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  border-inline-start: 8px solid var(--ir-crimson-vivid);
+  box-shadow: 7px 7px 0 var(--ir-crimson-vivid);
+  clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+  transform: translateY(20px) skew(-5deg) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.24s var(--ir-ease-snap), opacity 0.2s ease;
+}
+
+.p5-about-page .ir-toast.is-visible {
+  transform: translateY(0) skew(-5deg) scale(1);
+  opacity: 1;
+}
+
+.p5-about-page .ir-toast-inner {
+  transform: skew(5deg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.p5-about-page .ir-toast-kicker {
+  font-family: var(--ir-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ff5c72;
+}
+
+.p5-about-page .ir-toast-msg {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* -----------------------------------------------------------------------------
+   11. 响应式断点适配
+   ----------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .p5-about-page .ir-profile-exhibits-grid,
+  .p5-about-page .ir-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .p5-about-page .ir-dossier-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .p5-about-page .ir-mugshot-col {
+    padding-block-start: 0.2rem;
+  }
+
+  .p5-about-page .ir-classified-stamp {
+    top: 1rem;
+    right: 1rem;
+    transform: rotate(9deg) scale(0.86);
+    transform-origin: top right;
+  }
+
+  .p5-about-page .ir-qa-question-btn {
+    grid-template-columns: 1fr auto;
+  }
+
+  .p5-about-page .ir-qa-prosecutor-tag {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    clip-path: none;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .p5-about-page .ir-qa-qtext {
+    padding: 0.8rem 0.75rem 0.85rem 0.9rem;
+  }
+
+  .p5-about-page .ir-qa-answer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .p5-about-page .ir-cctv-frame {
+    inset: 6px;
+  }
+
+  .p5-about-page .ir-intel-grid,
+  .p5-about-page .ir-exhibits-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p5-about-page .ir-folder-tabs {
+    padding-inline-start: 0.4rem;
+  }
+
+  .p5-about-page .ir-folder-tab--sub {
+    display: none;
+  }
+}
+
+/* =============================================================================
+   12. 第三学期丸喜白蓝鎏金浅色模式（maruki-light）全面适配
+   - 保持深色审讯室 metaverse-dark 零改动
+   - 全面融入第三学期冷白/冰蓝纸面、皇家深蓝与伊甸鎏金体系
+   ============================================================================= */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page {
+  background-color: #f4f7fc;
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] ::selection {
+  color: #ffffff;
+  background: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] :focus-visible {
+  outline-color: #153e90;
+}
+
+/* 审讯室背景层 -> 第三学期圣洁白蓝光束画布 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-backdrop {
+  background-color: #f4f7fc;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-backdrop-photo {
+  opacity: 0.12;
+  filter: grayscale(0.75) brightness(1.45) contrast(0.92);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-backdrop-spotlight {
+  background:
+    radial-gradient(ellipse 56% 48% at 50% 4%, rgba(255, 255, 255, 0.92) 0%, rgba(21, 62, 144, 0.08) 42%, transparent 74%),
+    conic-gradient(from 154deg at 50% -12%, transparent 0deg, rgba(56, 189, 248, 0.1) 20deg, rgba(197, 155, 39, 0.1) 27deg, rgba(21, 62, 144, 0.08) 35deg, transparent 54%),
+    linear-gradient(180deg, rgba(244, 247, 252, 0.52) 0%, rgba(244, 247, 252, 0.84) 55%, rgba(235, 243, 253, 0.96) 100%);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-backdrop-grid {
+  background-image:
+    radial-gradient(rgba(21, 62, 144, 0.055) 1px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(21, 62, 144, 0.022) 0px,
+      rgba(21, 62, 144, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* 顶部监控状态条 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-telemetry-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(21, 62, 144, 0.24);
+  border-inline-start-color: #153e90;
+  box-shadow: 5px 5px 0 rgba(21, 62, 144, 0.18);
+  color: #31466b;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-cam-tag {
+  background: #e8f0fc;
+  color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-case-chip {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #c59b27;
+}
+
+/* 主标题与斜切操作按钮 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-hero-title {
+  color: #0e1c36;
+  text-shadow: 3px 3px 0 rgba(21, 62, 144, 0.14);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-hero-title-accent {
+  background: #153e90;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(8, 18, 38, 0.35);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-btn-slash {
+  background: #ffffff;
+  border-color: #153e90;
+  color: #153e90;
+  box-shadow: 4px 4px 0 rgba(21, 62, 144, 0.22);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-btn-slash:hover,
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-btn-slash:focus-visible {
+  background: #153e90;
+  border-color: #c59b27;
+  color: #ffffff;
+  box-shadow: 5px 5px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-btn-slash[aria-pressed="true"] {
+  background: #153e90;
+  border-color: #c59b27;
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-btn-slash[aria-pressed="true"]:hover {
+  background: #1d4ed8;
+  border-color: #c59b27;
+  color: #ffffff;
+}
+
+/* 嫌疑人基础档案卷宗卡 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-folder-tab {
+  background: #ffffff;
+  color: #0e1c36;
+  border-top-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-folder-tab--sub {
+  background: #e8f0fc;
+  color: #31466b;
+  border-top-color: #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-dossier-card {
+  background-color: #ffffff;
+  color: #0e1c36;
+  border-color: #153e90;
+  box-shadow: 8px 8px 0 rgba(21, 62, 144, 0.2), 11px 11px 0 rgba(197, 155, 39, 0.48);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-dossier-card::before {
+  opacity: 0.08;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-dossier-card::after {
+  background: repeating-linear-gradient(
+    -45deg,
+    #153e90 0px,
+    #153e90 14px,
+    #c59b27 14px,
+    #c59b27 28px
+  );
+}
+
+/* 第三学期鎏金印章（融入白蓝鎏金主题） */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-classified-stamp {
+  border-color: rgba(197, 155, 39, 0.9);
+  color: #9a7410;
+  background: radial-gradient(rgba(197, 155, 39, 0.12) 1px, transparent 1.2px) 0 0 / 5px 5px;
+  box-shadow: inset 0 0 0 1px rgba(21, 62, 144, 0.22);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stamp-en {
+  border-top-color: rgba(197, 155, 39, 0.72);
+  color: #153e90;
+}
+
+/* 左侧拍立得证件照 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-frame {
+  background: #ffffff;
+  border-color: #153e90;
+  box-shadow: 6px 6px 0 rgba(21, 62, 144, 0.22);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-frame:hover {
+  box-shadow: 8px 8px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-paperclip {
+  color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-viewport {
+  background: #edf3fc;
+  border-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-img {
+  filter: grayscale(0.18) contrast(1.06) brightness(1.02);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-caption {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-mugshot-id {
+  color: #153e90;
+}
+
+/* 嫌疑人情报栏与个人宣言 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-intel-head {
+  border-block-end-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-subject-name {
+  color: #081226;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-intel-item {
+  background: #f4f8fe;
+  border-inline-start-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-intel-item--wide {
+  border-inline-start-color: #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-manifesto {
+  background: #edf3fc;
+  color: #0e1c36;
+  border-inline-start-color: #153e90;
+  box-shadow: 4px 4px 0 rgba(197, 155, 39, 0.55);
+}
+
+/* 通用分节标题 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-section-head {
+  border-block-end-color: rgba(21, 62, 144, 0.2);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-section-head::after {
+  background: linear-gradient(90deg, #153e90 0%, #c59b27 100%);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-section-title {
+  color: #0e1c36;
+}
+
+/* 检方审讯 Q&A 笔录 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-card {
+  background: #ffffff;
+  border-color: rgba(21, 62, 144, 0.24);
+  box-shadow: 5px 5px 0 rgba(21, 62, 144, 0.16);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-card.is-active {
+  border-color: #153e90;
+  box-shadow: 6px 6px 0 rgba(21, 62, 144, 0.2), -4px 0 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-question-btn {
+  color: #0e1c36;
+  background: #f4f8fe;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-card.is-active .ir-qa-question-btn {
+  background: #edf3fc;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-qtext {
+  background: transparent;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-qline {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-qmeta {
+  color: #536687;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-chevron {
+  color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-qa-card.is-open .ir-qa-chevron {
+  color: #1d4ed8;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-qa-response {
+  background: #ffffff;
+  border-top: 1px solid rgba(21, 62, 144, 0.14);
+  color: #1e3154;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-qa-response strong {
+  color: #153e90;
+  border-bottom: 2px solid rgba(197, 155, 39, 0.62);
+}
+
+/* 通用内容面板（心理评估侧写 / 涉案物证 / 行动轨迹 / 联络暗号） */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-panel {
+  background: #ffffff;
+  border-color: rgba(21, 62, 144, 0.24);
+  box-shadow: 6px 6px 0 rgba(21, 62, 144, 0.18);
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-panel::before {
+  background: #153e90;
+}
+
+/* 心理评估侧写 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-chip {
+  background: #eef4fd;
+  border-color: rgba(21, 62, 144, 0.24);
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-chip:hover,
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-chip.is-active {
+  background: #153e90;
+  border-color: #c59b27;
+  color: #ffffff;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector {
+  background: #f4f8fe;
+  border-color: rgba(21, 62, 144, 0.2);
+  border-inline-start-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector-name {
+  color: #081226;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector-rank {
+  background: #153e90;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector-bar {
+  background: #dce6f7;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector-fill {
+  background: linear-gradient(90deg, #153e90 0%, #38bdf8 72%, #c59b27 100%);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-stat-inspector-note {
+  color: #31466b;
+}
+
+/* 涉案物证 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-card {
+  background: #f8fafe;
+  border-color: rgba(21, 62, 144, 0.22);
+  box-shadow: 4px 4px 0 rgba(21, 62, 144, 0.14);
+  color: #31466b;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-card:hover {
+  background: #ffffff;
+  border-color: #153e90;
+  box-shadow: 6px 6px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-title {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-title a {
+  color: #153e90;
+  text-decoration: none;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-title a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-exhibit-card p {
+  margin: 0;
+  color: #31466b;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* 行动轨迹 & 联络暗号 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .ir-timeline-title {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-timeline li {
+  border-block-end-color: rgba(21, 62, 144, 0.16);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-timeline small {
+  color: #153e90;
+  font-family: var(--ir-font-mono);
+  font-weight: 800;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-timeline p {
+  margin: 0.2rem 0 0;
+  color: #31466b;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-channels li {
+  border-block-end-color: rgba(21, 62, 144, 0.16);
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-channels strong {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-about-channels small {
+  color: #536687;
+}
+
+/* 涂黑保密条（浅色白蓝鎏金适配） */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-redaction {
+  background: #0e1c36;
+  color: transparent;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-redaction[aria-pressed="true"],
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-redaction:hover,
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] .p5-about-page .p5-redaction:focus-visible {
+  background: #153e90;
+  color: #ffffff;
+}
+
+/* 关于页浅色页脚与搜索框 */
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page .site-footer {
+  background: #ffffff;
+  color: #0e1c36;
+  border-block-start-color: #153e90;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page .footer-brand {
+  color: #0e1c36;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page .footer-meta {
+  color: #536687;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page .search-dialog {
+  border-color: #153e90;
+  background: #ffffff;
+  color: #0e1c36;
+  box-shadow: 9px 9px 0 #c59b27;
+}
+
+:root[data-page-theme="interrogation-about"][data-theme="maruki-light"] body.p5-about-page .search-input {
+  border-color: rgba(21, 62, 144, 0.28);
+  background: #f4f7fc;
+  color: #0e1c36;
+}

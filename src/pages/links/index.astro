@@ -1,0 +1,9 @@
+---
+import Friends from '../../components/persona5/Friends';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+import '../../styles/persona5/links-coop.css';
+---
+
+<PersonaLayout title="协助人友链契约" scene="coop-links" bodyClass="p5-links-page">
+  <Friends client:load site={new URL('/', Astro.site).href} />
+</PersonaLayout>

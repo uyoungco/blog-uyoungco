@@ -1,0 +1,289 @@
+{
+  "case_no": "P508954TS",
+  "camera_id": "CAM-04",
+  "room_label": "TOKYO METROPOLITAN // SPECIAL INTERROGATION ROOM",
+  "prosecutor": "NIIJIMA SAE",
+  "stamp_cn": "极秘档案",
+  "stamp_en": "TOP SECRET // CLASSIFIED",
+  "subject": {
+    "codename": "UYOUNG",
+    "alias": "「云深处」站长 · 后端架构与视觉折腾爱好者",
+    "avatar": "/images/avatar.jpg",
+    "status": "STATUS: UNDER INTERROGATION",
+    "ruler_height": "175CM",
+    "fields": [
+      {
+        "label": "CODENAME // 代号",
+        "value": "UYoung（[[redact:深夜两点还在调 clip-path 的怪盗]]）"
+      },
+      {
+        "label": "HIDEOUT // 常驻据点",
+        "value": "中国 · 东八区 / 代码终端与山水之间"
+      },
+      {
+        "label": "OCCUPATION // 已知身份",
+        "value": "后端 / 全栈工程师 · Go & Cloud Native"
+      },
+      {
+        "label": "ACTIVITY // 活跃状态",
+        "value": "持续潜伏中 · 重构个人认知殿堂"
+      },
+      {
+        "label": "ALLEGATION // 涉案事由",
+        "value": "涉嫌长期以 Go 并发笔记、Docker 流水线与 [[redact:过度执着的 P5R 博客主题魔改]] 活跃于网络空间",
+        "wide": true
+      }
+    ],
+    "manifesto": "山水有相逢，文字有回声。在工程架构、命令行与 [[redact:永远在愿望单里排队的二周目 JRPG]] 之间，留一方安静且锋利的自留地。"
+  },
+  "interrogations": [
+    {
+      "topic": "IDENTITY CHECK // 身份核实",
+      "timestamp": "00:01:42",
+      "question": "先报上你的代号。你在网络上搭建这座名为「云深处」的据点，究竟是什么人？",
+      "answer": [
+        "我是 **UYoung**，一名平时与后端服务、容器编排和自动化流水线打交道的开发者。白天把精力交给稳定的线上系统，晚上则把好奇心留给个人实验项目和文字记录。",
+        "「云深处」这个名字带点山水留白的意境，但我的内心其实很吃 **高反差、有性格的视觉设计**——[[redact:所以你现在看到的是一位想走极简风却没忍住做成 P5R 审讯室的矛盾体]]。"
+      ],
+      "tags": [
+        "UYoung",
+        "后端工程",
+        "云深处"
+      ]
+    },
+    {
+      "topic": "MODUS OPERANDI // 技术栈与创作方向",
+      "timestamp": "00:06:18",
+      "question": "根据我们扣押的日志，你频繁使用 Go、Docker 和 Jenkins。如实交代你的核心技术方向。",
+      "answer": [
+        "主线武器是 **Golang 并发编程与后端工程**，偏爱把复杂的 Goroutine / Channel 调度和工程化部署写得清晰克制；同时也重度依赖 **Docker 与 CI/CD 自动化**，能交给脚本和流水线的事情绝不手动点第二次。",
+        "除此之外，我也喜欢折腾 **现代原生前端与 AI Agent 工作流**——不堆臃肿框架，用干净的 HTML / CSS / SVG 把脑海里的画面直接敲出来。[[redact:顺便承认，我给博客写 CSS 的严谨程度偶尔比写业务 CRUD 还高]]。"
+      ],
+      "tags": [
+        "Golang",
+        "Docker",
+        "CI/CD",
+        "原生前端"
+      ]
+    },
+    {
+      "topic": "MOTIVE // 建站动机",
+      "timestamp": "00:11:05",
+      "question": "在算法推送和短内容泛滥的时代，你为什么还要费心维护一座独立的静态博客？",
+      "answer": [
+        "因为很多踩过的坑、拆解过的架构细节，以及某一晚突然冒出来的念头，如果不落成自己的文字，很快就会被信息流冲刷干净。博客像一座 **离线也能存在的精神据点**，不靠流量算法续命，只对未来的自己和偶尔路过的同频读者负责。",
+        "再说得直白一点：[[redact:只有拥有完全控制权的自建站点，才能理直气壮地把关于页改造成新岛冴的特别审讯室]]。"
+      ],
+      "tags": [
+        "独立博客",
+        "长期主义",
+        "数字花园"
+      ]
+    },
+    {
+      "topic": "OFF-DUTY TRACE // 日常与精神殿堂",
+      "timestamp": "00:16:39",
+      "question": "别想蒙混过关。合上终端之后，你的日常消遣和精神据点都在哪里？",
+      "answer": [
+        "标准重度 **JRPG 与独立游戏玩家**，《女神异闻录5 皇家版》的红黑剪影美术与 Acid Jazz 配乐直接奠定了这座博客的灵魂；平时也会看番、听原声带、研究效率工具，周末偶尔跑去真实世界看山看水。",
+        "[[redact:实话招了：只要耳机里切到《Beneath the Mask (rain)》再配一杯冰美式，我的写代码效率会直接暴涨 40%]]。"
+      ],
+      "tags": [
+        "Persona 5 Royal",
+        "JRPG",
+        "Acid Jazz",
+        "冰美式"
+      ]
+    },
+    {
+      "topic": "NEXT CALLING CARD // 近期目标",
+      "timestamp": "00:22:50",
+      "question": "最后一个问题——你的下一封「预告信」打算寄往哪里？别告诉我你没有计划。",
+      "answer": [
+        "把「云深处」这套 P5R 全站视觉企划完整落地，然后把重心重新拉回 **高质量长文输出**：系统整理 Go 工程实践、云原生运维与 AI 辅助开发手记，同时继续打磨 **Divergence** 个人实验室里的奇思妙想。",
+        "以及一个非常朴素的新年祈愿：[[redact:希望这次把博客主题装修到满意之后，真的能少改两行 CSS、多写十篇干货文章]]。"
+      ],
+      "tags": [
+        "预告信",
+        "写作计划",
+        "Divergence"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "label": "代码力",
+      "en": "CODING",
+      "value": 92,
+      "rank": 5,
+      "note": "检方评估：Go 并发架构与工程落地能力扎实，遇到线上异常时异常冷静，擅长从日志蛛丝马迹中定位真凶。"
+    },
+    {
+      "label": "折腾欲",
+      "en": "TINKERING",
+      "value": 96,
+      "rank": 5,
+      "note": "检方评估：极度危险的改造狂热。从 Hexo 主题到自动化脚本，任何不够顺手的工具都会被他拆开重写。"
+    },
+    {
+      "label": "审美力",
+      "en": "AESTHETICS",
+      "value": 85,
+      "rank": 4,
+      "note": "检方评估：对高对比排版、斜切几何和细节动效有近乎偏执的要求，拒绝平庸的模板化界面。"
+    },
+    {
+      "label": "游戏魂",
+      "en": "GAMING",
+      "value": 88,
+      "rank": 4,
+      "note": "检方评估：资深怪盗团精神成员，在剧情向 RPG、策略与独立游戏领域留下大量深夜在线记录。"
+    },
+    {
+      "label": "咖啡因",
+      "en": "CAFFEINE",
+      "value": 94,
+      "rank": 5,
+      "note": "检方评估：血液中冰美式与手冲浓度常年维持高位，疑似其深夜高产重构代码的直接驱动源。"
+    }
+  ],
+  "exhibits": [
+    {
+      "code": "EXHIBIT A-01",
+      "category": "CORE WEAPON",
+      "title": "Go 并发与后端服务",
+      "description": "主力服务端技术栈，专注 Goroutine/Channel 并发模式、性能剖析与简洁可维护的微服务工程。",
+      "tags": [
+        "Golang",
+        "Concurrency",
+        "gRPC"
+      ]
+    },
+    {
+      "code": "EXHIBIT A-02",
+      "category": "INFRASTRUCTURE",
+      "title": "Docker & CI/CD 流水线",
+      "description": "基于 Docker、Jenkins 与 Linux 的自动化构建发布体系，让每次代码提交都能可重复地安全上线。",
+      "tags": [
+        "Docker",
+        "Jenkins",
+        "Linux"
+      ]
+    },
+    {
+      "code": "EXHIBIT A-03",
+      "category": "CRIME SCENE",
+      "title": "云深处 · P5R Hexo 主题",
+      "description": "正在接受检方审查的现行证据：涵盖天鹅绒归档、东京快速移动分类、异世界标签与特别审讯室。",
+      "tags": [
+        "Hexo",
+        "EJS",
+        "P5R UI"
+      ],
+      "caution": true
+    },
+    {
+      "code": "EXHIBIT A-04",
+      "category": "EXTERNAL HIDEOUT",
+      "title": "Divergence 个人实验室",
+      "description": "嫌疑人的外部实验据点，收纳未完待续的小工具、技术验证原型与异世界观测记录。",
+      "url": "https://www.drleaves.icu/",
+      "tags": [
+        "Lab",
+        "Side Projects"
+      ]
+    },
+    {
+      "code": "EXHIBIT A-05",
+      "category": "TACTICAL GEAR",
+      "title": "原生前端与交互动效",
+      "description": "偏好零冗余依赖的现代 CSS 布局、clip-path 几何视觉、手写 SVG 图表与克制的微交互体验。",
+      "tags": [
+        "CSS3",
+        "SVG",
+        "Vanilla JS"
+      ]
+    },
+    {
+      "code": "EXHIBIT A-06",
+      "category": "PERSONAL ITEM",
+      "title": "终端装备与心流补给",
+      "description": "macOS + 键盘快捷键流 + AI Agent 协作编排，常年搭配冰美式与 P5R 原声循环播放。",
+      "tags": [
+        "macOS",
+        "AI Workflow",
+        "OST"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2021.08",
+      "code": "INITIAL SIGNAL",
+      "title": "认知殿堂初次现世",
+      "detail": "搭建第一版 Hexo 博客并发布《Hello World》，随后写下 Docker 部署 Jenkins 与持续集成实战笔记。"
+    },
+    {
+      "date": "2021.08",
+      "code": "SKILL AWAKENING",
+      "title": "确立 Go 并发工程主线",
+      "detail": "系统整理 Golang 并发模型与工程部署文章，开始以文字沉淀日常后端排障与架构经验。"
+    },
+    {
+      "date": "2024.05",
+      "code": "HIDEOUT EXPANSION",
+      "title": "开辟 Divergence 实验室",
+      "detail": "将零散脚本与实验项目收拢进独立实验室入口，探索效率工具链与全栈实践。"
+    },
+    {
+      "date": "2026.11",
+      "code": "PALACE REMODEL",
+      "title": "启动 P5R 全站视觉重构企划",
+      "detail": "打造天鹅绒房间归档页、东京快速移动分类图、异世界导航标签页、COOP 友链羁绊页与特别审讯室关于页。"
+    },
+    {
+      "date": "NOW",
+      "code": "INTERROGATION",
+      "title": "特别审讯室 · 档案持续记录中",
+      "detail": "接受新岛冴检方问询，等待下一封写满新文章与新想法的预告信。",
+      "current": true
+    }
+  ],
+  "channels": [
+    {
+      "icon": "email",
+      "label": "EMAIL // 加密信箱",
+      "display": "hello@uyoung.co",
+      "copyValue": "hello@uyoung.co",
+      "actionText": "截获复制"
+    },
+    {
+      "icon": "github",
+      "label": "GITHUB // 代码仓库",
+      "display": "github.com/uyoung",
+      "url": "https://github.com/",
+      "actionText": "潜入 ↗"
+    },
+    {
+      "icon": "bilibili",
+      "label": "BILIBILI // 影音据点",
+      "display": "Bilibili · UYoung",
+      "url": "https://www.bilibili.com/",
+      "actionText": "访问 ↗"
+    },
+    {
+      "icon": "x",
+      "label": "X / TWITTER // 碎片电波",
+      "display": "@uyoung_dev",
+      "url": "https://x.com/",
+      "actionText": "监听 ↗"
+    },
+    {
+      "icon": "rss",
+      "label": "RSS FEED // 殿堂订阅",
+      "display": "/rss.xml",
+      "copyValue": "/rss.xml",
+      "actionText": "复制暗号"
+    }
+  ]
+}

@@ -1,0 +1,1362 @@
+/* =============================================================================
+   Persona 5 Royal · 贼巢黑胶唱机风格 · 全站页面场景联动 BGM 播放器样式表
+   - 独立作用域前缀：.p5-bgm-*（零全局污染，绝不侵入定稿导航栏 .p5-header）
+   - 独立悬浮于页面左下角（避让左上角日历 HUD 与右下角异世界之眼主题挂件）
+   - 原生支持双主题联动：metaverse-dark（红黑）↔ maruki-light（第三学期白蓝鎏金）
+   ============================================================================= */
+
+:root,
+:root[data-theme="metaverse-dark"] {
+  --bgm-bg: #0D0E14;
+  --bgm-bg-elev: #161822;
+  --bgm-bg-deep: #07080B;
+  --bgm-border: #F2F4F8;
+  --bgm-border-muted: rgba(242, 244, 248, 0.22);
+  --bgm-accent: #E60012;
+  --bgm-accent-bright: #FF2436;
+  --bgm-accent-ink: #FFFFFF;
+  --bgm-gold: #FFC800;
+  --bgm-cyan: #00E5FF;
+  --bgm-text: #F6F7FA;
+  --bgm-muted: #9FA6B8;
+  --bgm-shadow: #E60012;
+  --bgm-shadow-dark: #000000;
+  --bgm-track-bg: rgba(255, 255, 255, 0.14);
+  --bgm-list-hover: rgba(230, 0, 18, 0.18);
+  --bgm-active-bg: #E60012;
+  --bgm-active-text: #FFFFFF;
+  --bgm-active-sub: rgba(255, 255, 255, 0.86);
+  --bgm-badge-bg: #FFFFFF;
+  --bgm-badge-text: #0B0C10;
+  --bgm-vinyl-rim: #262936;
+  --bgm-arm-metal: #DCE1EE;
+  --bgm-featured-bg: rgba(255, 200, 0, 0.16);
+  --bgm-featured-border: #FFC800;
+  --bgm-featured-text: #FFC800;
+}
+
+:root[data-theme="maruki-light"] {
+  --bgm-bg: #FFFFFF;
+  --bgm-bg-elev: #F2F6FD;
+  --bgm-bg-deep: #E6EEFB;
+  --bgm-border: #153E90;
+  --bgm-border-muted: rgba(21, 62, 144, 0.22);
+  --bgm-accent: #153E90;
+  --bgm-accent-bright: #1D4ED8;
+  --bgm-accent-ink: #FFFFFF;
+  --bgm-gold: #C59B27;
+  --bgm-cyan: #38BDF8;
+  --bgm-text: #0E1C36;
+  --bgm-muted: #536687;
+  --bgm-shadow: #C59B27;
+  --bgm-shadow-dark: rgba(21, 62, 144, 0.28);
+  --bgm-track-bg: rgba(21, 62, 144, 0.14);
+  --bgm-list-hover: rgba(21, 62, 144, 0.09);
+  --bgm-active-bg: #153E90;
+  --bgm-active-text: #FFFFFF;
+  --bgm-active-sub: #F4D77B;
+  --bgm-badge-bg: #C59B27;
+  --bgm-badge-text: #081226;
+  --bgm-vinyl-rim: #1E325C;
+  --bgm-arm-metal: #C59B27;
+  --bgm-featured-bg: rgba(197, 155, 39, 0.18);
+  --bgm-featured-border: #C59B27;
+  --bgm-featured-text: #8D6B10;
+}
+
+/* 外层定位容器：固定页面左下角 */
+.p5-bgm-player {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 58;
+  font-family: var(--sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+  user-select: none;
+  isolation: isolate;
+}
+
+.p5-bgm-player *,
+.p5-bgm-player *::before,
+.p5-bgm-player *::after {
+  box-sizing: border-box;
+}
+
+/* 移动端展开时背景遮罩 */
+.p5-bgm-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(6, 7, 11, 0.56);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.p5-bgm-player.is-expanded .p5-bgm-backdrop {
+  opacity: 1;
+}
+
+/* -----------------------------------------------------------------------------
+   1. 默认收起态 —— 左下角斜切黑胶迷你条（MINI DOCK）
+   ----------------------------------------------------------------------------- */
+.p5-bgm-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  inline-size: 292px;
+  block-size: 56px;
+  padding: 0 0.58rem 0 0.52rem;
+  transform: rotate(-1.4deg);
+  transform-origin: bottom left;
+  transition: transform 0.24s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), opacity 0.22s ease;
+}
+
+.p5-bgm-mini:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.p5-bgm-mini::before {
+  content: "";
+  position: absolute;
+  inset: 4px -6px -6px 5px;
+  z-index: -2;
+  background: var(--bgm-shadow);
+  clip-path: polygon(2% 10%, 100% 0%, 97% 92%, 0% 100%);
+  transition: background 0.25s ease, transform 0.22s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-mini::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bgm-bg);
+  clip-path: polygon(1.5% 8%, 99% 0%, 97.5% 94%, 0% 100%);
+  box-shadow: inset 0 0 0 2px var(--bgm-border);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.p5-bgm-mini:hover::before {
+  transform: translate(2px, 2px);
+}
+
+.p5-bgm-mini__accent-bar {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 1px;
+  inline-size: 5px;
+  background: var(--bgm-accent);
+  clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%);
+  pointer-events: none;
+}
+
+/* 旋转黑胶小唱片按钮 */
+.p5-bgm-mini__disc-btn {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 42px;
+  block-size: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+
+.p5-bgm-mini__disc-btn:focus-visible {
+  outline: 2.5px solid var(--bgm-accent);
+  outline-offset: 2px;
+}
+
+.p5-bgm-mini__disc {
+  position: relative;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #111319 0 2px, #1F222E 2px 3px),
+    #0B0C10;
+  border: 2px solid var(--bgm-border);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-items: center;
+  animation: p5BgmSpin 5.6s linear infinite;
+  animation-play-state: paused;
+  overflow: hidden;
+}
+
+.p5-bgm-player.is-playing .p5-bgm-mini__disc {
+  animation-play-state: running;
+}
+
+.p5-bgm-mini__disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 20deg,
+    rgba(255, 255, 255, 0.24) 0deg 24deg,
+    transparent 35deg 165deg,
+    rgba(255, 255, 255, 0.16) 190deg 214deg,
+    transparent 230deg 360deg
+  );
+  pointer-events: none;
+}
+
+.p5-bgm-mini__disc-cover {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--bgm-accent);
+  position: relative;
+  z-index: 1;
+}
+
+.p5-bgm-mini__disc-hole {
+  position: absolute;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--bgm-bg);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  z-index: 2;
+}
+
+.p5-bgm-mini__disc-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(11, 12, 16, 0.74);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.18s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+  z-index: 3;
+}
+
+.p5-bgm-mini__disc-btn:hover .p5-bgm-mini__disc-overlay,
+.p5-bgm-mini__disc-btn:focus-visible .p5-bgm-mini__disc-overlay,
+.p5-bgm-player:not(.is-playing) .p5-bgm-mini__disc-overlay {
+  opacity: 1;
+}
+
+.p5-bgm-player:not(.is-playing) .p5-bgm-mini__disc-overlay {
+  background: rgba(11, 12, 16, 0.48);
+}
+
+.p5-bgm-mini__disc-btn:hover .p5-bgm-mini__disc-overlay {
+  background: var(--bgm-accent);
+  transform: scale(1.04);
+}
+
+.p5-bgm-mini__disc-overlay svg {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: currentColor;
+}
+
+/* 4 根跃动迷你音频柱 */
+.p5-bgm-mini__eq {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  inline-size: 18px;
+  block-size: 20px;
+  padding-block-end: 1px;
+}
+
+.p5-bgm-mini__eq i {
+  display: block;
+  inline-size: 3px;
+  block-size: 20%;
+  background: var(--bgm-accent);
+  transform-origin: bottom center;
+  transition: height 0.08s linear, background 0.25s ease;
+}
+
+.p5-bgm-mini__eq i:nth-child(2) { background: var(--bgm-border); }
+.p5-bgm-mini__eq i:nth-child(4) { background: var(--bgm-gold); }
+
+.p5-bgm-player:not(.is-playing) .p5-bgm-mini__eq i {
+  block-size: 18% !important;
+  opacity: 0.42;
+}
+
+/* 中央跑马灯与场景微标 */
+.p5-bgm-mini__info {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+}
+
+.p5-bgm-mini__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  color: var(--bgm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.p5-bgm-mini__scene-tag {
+  padding: 0.08rem 0.32rem;
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  transform: skew(-10deg);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.p5-bgm-mini__scene-tag > span {
+  display: inline-block;
+  transform: skew(10deg);
+}
+
+.p5-bgm-mini__status-hint {
+  color: var(--bgm-gold);
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p5-bgm-player.is-playing .p5-bgm-mini__status-hint {
+  color: var(--bgm-muted);
+}
+
+.p5-bgm-player.is-loading .p5-bgm-mini__status-hint {
+  color: var(--bgm-cyan);
+  animation: p5BgmPulse 0.9s ease-in-out infinite;
+}
+
+.p5-bgm-marquee {
+  position: relative;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 1.25rem;
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 94%, transparent 100%);
+}
+
+.p5-bgm-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: var(--bgm-text);
+  line-height: 1.25rem;
+  will-change: transform;
+}
+
+.p5-bgm-marquee.is-scrolling .p5-bgm-marquee__track {
+  animation: p5BgmMarquee 11s linear infinite;
+}
+
+.p5-bgm-marquee:hover .p5-bgm-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes p5BgmMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 1.1rem)); }
+}
+
+@keyframes p5BgmPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* 右侧锐利斜角展开箭头按钮 */
+.p5-bgm-mini__expand {
+  flex-shrink: 0;
+  cursor: pointer;
+  inline-size: 32px;
+  block-size: 36px;
+  border: 0;
+  padding: 0;
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  clip-path: polygon(16% 0%, 100% 6%, 84% 100%, 0% 94%);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), background 0.18s ease, color 0.18s ease;
+}
+
+.p5-bgm-mini__expand:hover {
+  background: var(--bgm-border);
+  color: var(--bgm-bg);
+  transform: scale(1.08);
+}
+
+.p5-bgm-mini__expand svg {
+  inline-size: 13px;
+  block-size: 13px;
+  fill: currentColor;
+  transition: transform 0.26s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-player.is-expanded .p5-bgm-mini__expand svg {
+  transform: rotate(180deg);
+}
+
+/* -----------------------------------------------------------------------------
+   2. 展开态 —— P5R 黑胶唱机 & 场景歌单台（EXPANDED DECK）
+   ----------------------------------------------------------------------------- */
+.p5-bgm-deck {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 14px);
+  inline-size: 378px;
+  max-inline-size: calc(100vw - 32px);
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.95) rotate(-1.5deg);
+  transform-origin: bottom left;
+  transition:
+    opacity 0.24s ease,
+    transform 0.3s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)),
+    visibility 0.24s;
+}
+
+.p5-bgm-player.is-expanded .p5-bgm-deck {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+.p5-bgm-deck__shell {
+  position: relative;
+  background: var(--bgm-bg);
+  color: var(--bgm-text);
+  border: 2.5px solid var(--bgm-border);
+  box-shadow: 8px 8px 0 var(--bgm-shadow);
+  overflow: hidden;
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.p5-bgm-deck__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.48rem 0.78rem;
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  border-block-end: 2px solid var(--bgm-border);
+  position: relative;
+}
+
+.p5-bgm-deck__topbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent 0 8px,
+    rgba(0, 0, 0, 0.12) 8px 10px
+  );
+  pointer-events: none;
+}
+
+.p5-bgm-deck__brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.p5-bgm-deck__brand-star {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  fill: var(--bgm-gold);
+}
+
+.p5-bgm-deck__topbar-right {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.p5-bgm-source-pill {
+  padding: 0.08rem 0.36rem;
+  background: rgba(0, 0, 0, 0.34);
+  color: #FFFFFF;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  transform: skew(-8deg);
+}
+
+.p5-bgm-deck__close {
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  background: rgba(0, 0, 0, 0.3);
+  color: #FFFFFF;
+  inline-size: 24px;
+  block-size: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 900;
+  transform: skew(-8deg);
+  transition: background 0.16s, color 0.16s;
+}
+
+.p5-bgm-deck__close:hover {
+  background: #FFFFFF;
+  color: #0B0C10;
+}
+
+/* 唱片视觉主舞台 */
+.p5-bgm-stage {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 0.88rem;
+  align-items: center;
+  padding: 0.92rem 0.92rem 0.72rem;
+  background:
+    radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--bgm-accent) 18%, transparent), transparent 65%),
+    var(--bgm-bg);
+}
+
+.p5-bgm-vinyl-unit {
+  position: relative;
+  inline-size: 144px;
+  block-size: 102px;
+  display: flex;
+  align-items: center;
+}
+
+.p5-bgm-vinyl-record {
+  position: absolute;
+  left: 36px;
+  top: 5px;
+  inline-size: 92px;
+  block-size: 92px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #0E1016 0px,
+      #0E1016 2px,
+      #1E2230 2.5px,
+      #0E1016 4px
+    );
+  border: 2px solid var(--bgm-vinyl-rim);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  transform: translateX(0px);
+  transition: transform 0.45s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-player.is-playing .p5-bgm-vinyl-record {
+  transform: translateX(14px);
+}
+
+.p5-bgm-vinyl-spin {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: p5BgmSpin 7.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.p5-bgm-player.is-playing .p5-bgm-vinyl-spin {
+  animation-play-state: running;
+}
+
+.p5-bgm-vinyl-spin::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 15deg,
+    rgba(255, 255, 255, 0.22) 0deg 26deg,
+    transparent 38deg 172deg,
+    rgba(255, 255, 255, 0.16) 196deg 218deg,
+    transparent 234deg 360deg
+  );
+  pointer-events: none;
+}
+
+.p5-bgm-vinyl-label {
+  position: relative;
+  z-index: 1;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--bgm-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.p5-bgm-vinyl-label img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p5-bgm-vinyl-hole {
+  position: absolute;
+  z-index: 2;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--bgm-bg);
+  border: 1.5px solid #FFFFFF;
+}
+
+.p5-bgm-sleeve {
+  position: relative;
+  z-index: 2;
+  inline-size: 96px;
+  block-size: 96px;
+  border: 2px solid var(--bgm-border);
+  background: #0B0C10;
+  box-shadow: 4px 4px 0 var(--bgm-shadow-dark);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.p5-bgm-sleeve img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), opacity 0.24s ease;
+}
+
+.p5-bgm-sleeve.is-swapping img {
+  opacity: 0.35;
+  transform: scale(1.06);
+}
+
+.p5-bgm-sleeve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 3px, rgba(0, 0, 0, 0.28) 3px 6px, transparent 10px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* 联动金属唱臂 */
+.p5-bgm-tonearm {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  inline-size: 34px;
+  block-size: 76px;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 24px 12px;
+  transform: rotate(-18deg);
+  transition: transform 0.42s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-player.is-playing .p5-bgm-tonearm {
+  transform: rotate(9deg);
+}
+
+/* 右侧曲目元数据 */
+.p5-bgm-track-meta {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.p5-bgm-scene-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.14rem 0.5rem;
+  background: var(--bgm-badge-bg);
+  color: var(--bgm-badge-text);
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  transform: skew(-10deg);
+  box-shadow: 2.5px 2.5px 0 var(--bgm-accent);
+}
+
+.p5-bgm-scene-badge > span {
+  display: inline-block;
+  transform: skew(10deg);
+}
+
+.p5-bgm-track-title {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.22;
+  color: var(--bgm-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.p5-bgm-track-artist {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bgm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p5-bgm-track-note {
+  font-size: 0.72rem;
+  color: var(--bgm-accent);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 实时锐利频谱可视化 Canvas */
+.p5-bgm-viz-wrap {
+  position: relative;
+  margin: 0 0.92rem;
+  block-size: 46px;
+  background: var(--bgm-bg-deep);
+  border: 1.5px solid var(--bgm-border-muted);
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+  overflow: hidden;
+}
+
+.p5-bgm-viz-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.p5-bgm-viz-label {
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--bgm-muted);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* 进度条 + 控制按钮 + 音量 */
+.p5-bgm-controls {
+  padding: 0.68rem 0.92rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.p5-bgm-progress-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.p5-bgm-time {
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--bgm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-bgm-time--right {
+  text-align: right;
+}
+
+.p5-bgm-seek {
+  position: relative;
+  block-size: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.p5-bgm-seek__rail {
+  position: relative;
+  inline-size: 100%;
+  block-size: 7px;
+  background: var(--bgm-track-bg);
+  transform: skew(-14deg);
+  overflow: hidden;
+}
+
+.p5-bgm-seek__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 0%;
+  background: linear-gradient(90deg, var(--bgm-accent), var(--bgm-accent-bright));
+  transition: width 0.08s linear;
+}
+
+.p5-bgm-seek.is-seeking .p5-bgm-seek__fill {
+  transition: none;
+}
+
+.p5-bgm-seek__thumb {
+  position: absolute;
+  left: 0%;
+  top: 50%;
+  inline-size: 11px;
+  block-size: 13px;
+  background: var(--bgm-border);
+  border: 2px solid var(--bgm-accent);
+  transform: translate(-50%, -50%) skew(-14deg);
+  pointer-events: none;
+  transition: transform 0.14s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-seek:hover .p5-bgm-seek__thumb {
+  transform: translate(-50%, -50%) skew(-14deg) scale(1.22);
+}
+
+.p5-bgm-transport-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.p5-bgm-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.p5-bgm-ctrl-btn {
+  cursor: pointer;
+  border: 1.5px solid var(--bgm-border-muted);
+  background: var(--bgm-bg-elev);
+  color: var(--bgm-text);
+  inline-size: 32px;
+  block-size: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: skew(-10deg);
+  transition: transform 0.18s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.p5-bgm-ctrl-btn svg {
+  inline-size: 14px;
+  block-size: 14px;
+  fill: currentColor;
+  transform: skew(10deg);
+}
+
+.p5-bgm-ctrl-btn:hover {
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  border-color: var(--bgm-accent);
+  transform: skew(-10deg) translateY(-1.5px);
+}
+
+.p5-bgm-ctrl-btn--play {
+  inline-size: 42px;
+  block-size: 34px;
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  border: 2px solid var(--bgm-border);
+  box-shadow: 3px 3px 0 var(--bgm-shadow-dark);
+}
+
+.p5-bgm-ctrl-btn--play svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.p5-bgm-ctrl-btn--play:hover {
+  background: var(--bgm-border);
+  color: var(--bgm-bg);
+  border-color: var(--bgm-accent);
+}
+
+.p5-bgm-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  flex: 1;
+  justify-content: flex-end;
+  min-inline-size: 0;
+}
+
+.p5-bgm-mute-btn {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--bgm-muted);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  transition: color 0.16s;
+}
+
+.p5-bgm-mute-btn:hover,
+.p5-bgm-mute-btn.is-muted {
+  color: var(--bgm-accent);
+}
+
+.p5-bgm-mute-btn svg {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: currentColor;
+}
+
+.p5-bgm-vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 86px;
+  block-size: 6px;
+  background: var(--bgm-track-bg);
+  outline: none;
+  cursor: pointer;
+  transform: skew(-14deg);
+}
+
+.p5-bgm-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 12px;
+  block-size: 14px;
+  background: var(--bgm-accent);
+  border: 1.5px solid var(--bgm-border);
+  cursor: pointer;
+}
+
+.p5-bgm-vol-range::-moz-range-thumb {
+  inline-size: 12px;
+  block-size: 14px;
+  border-radius: 0;
+  background: var(--bgm-accent);
+  border: 1.5px solid var(--bgm-border);
+  cursor: pointer;
+}
+
+.p5-bgm-vol-num {
+  min-inline-size: 28px;
+  text-align: right;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.68rem;
+  color: var(--bgm-muted);
+}
+
+/* 三态播放模式切换条 */
+.p5-bgm-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.32rem;
+  padding: 0 0.92rem 0.64rem;
+}
+
+.p5-bgm-mode-btn {
+  cursor: pointer;
+  border: 1.5px solid var(--bgm-border-muted);
+  background: var(--bgm-bg-elev);
+  color: var(--bgm-muted);
+  padding: 0.3rem 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+  transform: skew(-8deg);
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.p5-bgm-mode-btn > span {
+  transform: skew(8deg);
+}
+
+.p5-bgm-mode-btn small {
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  transform: skew(8deg);
+}
+
+.p5-bgm-mode-btn:hover {
+  border-color: var(--bgm-accent);
+  color: var(--bgm-text);
+}
+
+.p5-bgm-mode-btn.is-active {
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  border-color: var(--bgm-border);
+  box-shadow: 2.5px 2.5px 0 var(--bgm-shadow-dark);
+}
+
+/* 场景歌单列表 */
+.p5-bgm-playlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.92rem 0.36rem;
+  border-block-start: 1.5px solid var(--bgm-border-muted);
+  background: var(--bgm-bg-elev);
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--bgm-muted);
+}
+
+.p5-bgm-playlist {
+  margin: 0;
+  padding: 0.34rem 0.6rem 0.56rem;
+  list-style: none;
+  max-block-size: 204px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bgm-bg-deep);
+}
+
+.p5-bgm-playlist::-webkit-scrollbar { inline-size: 5px; }
+.p5-bgm-playlist::-webkit-scrollbar-track { background: transparent; }
+.p5-bgm-playlist::-webkit-scrollbar-thumb { background: var(--bgm-accent); }
+
+.p5-bgm-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.62rem;
+  margin-block: 3px;
+  cursor: pointer;
+  border-inline-start: 3px solid transparent;
+  transition: background 0.16s ease, transform 0.18s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1)), border-color 0.16s;
+}
+
+.p5-bgm-item:hover {
+  background: var(--bgm-list-hover);
+  border-inline-start-color: var(--bgm-accent);
+}
+
+.p5-bgm-item.is-active {
+  background: var(--bgm-active-bg);
+  color: var(--bgm-active-text);
+  border-inline-start-color: var(--bgm-border);
+  clip-path: polygon(0 6%, 98.5% 0, 100% 94%, 1.5% 100%);
+  transform: translateX(3px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.p5-bgm-item__idx {
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bgm-muted);
+  letter-spacing: 0.04em;
+}
+
+.p5-bgm-item.is-active .p5-bgm-item__idx {
+  color: var(--bgm-gold);
+}
+
+.p5-bgm-item__main {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.p5-bgm-item__name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p5-bgm-item__sub {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.67rem;
+  color: var(--bgm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p5-bgm-item.is-active .p5-bgm-item__sub {
+  color: var(--bgm-active-sub);
+}
+
+.p5-bgm-item__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.68rem;
+  color: var(--bgm-muted);
+}
+
+.p5-bgm-item.is-active .p5-bgm-item__right {
+  color: var(--bgm-active-text);
+}
+
+/* 第三学期彩蛋推荐标：仅在 maruki-light 下点亮 */
+.p5-bgm-maruki-pill {
+  display: none;
+  padding: 0.08rem 0.36rem;
+  background: var(--bgm-featured-bg);
+  border: 1px solid var(--bgm-featured-border);
+  color: var(--bgm-featured-text);
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transform: skew(-8deg);
+  white-space: nowrap;
+}
+
+:root[data-theme="maruki-light"] .p5-bgm-item[data-maruki-featured="true"] {
+  border-inline-start: 3px solid #C59B27;
+  background: linear-gradient(90deg, rgba(197, 155, 39, 0.14), rgba(21, 62, 144, 0.06));
+}
+
+:root[data-theme="maruki-light"] .p5-bgm-item[data-maruki-featured="true"].is-active {
+  background: linear-gradient(90deg, #153E90, #1D4ED8);
+  border-inline-start-color: #F4D77B;
+}
+
+:root[data-theme="maruki-light"] .p5-bgm-item[data-maruki-featured="true"] .p5-bgm-maruki-pill {
+  display: inline-block;
+}
+
+:root[data-theme="maruki-light"] .p5-bgm-item[data-maruki-featured="true"].is-active .p5-bgm-maruki-pill {
+  background: #C59B27;
+  color: #081226;
+  border-color: #FFFFFF;
+}
+
+/* 切歌轻量提示浮标 */
+.p5-bgm-toast {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  padding: 0.34rem 0.72rem;
+  background: var(--bgm-bg);
+  color: var(--bgm-text);
+  border: 2px solid var(--bgm-border);
+  box-shadow: 4px 4px 0 var(--bgm-accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) skew(-8deg);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-snap, cubic-bezier(0.22, 1.38, 0.36, 1));
+}
+
+.p5-bgm-toast > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transform: skew(8deg);
+}
+
+.p5-bgm-toast__tag {
+  padding: 0.05rem 0.32rem;
+  background: var(--bgm-accent);
+  color: var(--bgm-accent-ink);
+  font-family: var(--display-en, "Oswald", "Impact", sans-serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.p5-bgm-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) skew(-8deg);
+}
+
+.p5-bgm-player.is-expanded .p5-bgm-toast {
+  opacity: 0 !important;
+}
+
+.p5-bgm-mini__mobile-dot {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  inline-size: 9px;
+  block-size: 9px;
+  background: var(--bgm-accent);
+  border: 1.5px solid var(--bgm-border);
+  transform: rotate(45deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.p5-bgm-player:not(.is-playing) .p5-bgm-mini__mobile-dot {
+  background: var(--bgm-muted);
+}
+
+@keyframes p5BgmSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* -----------------------------------------------------------------------------
+   3. 移动端适配（< 768px）：收起态精简为左下角旋转黑胶图标，展开态底部抽屉
+   ----------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .p5-bgm-player {
+    left: 14px;
+    bottom: 16px;
+  }
+
+  .p5-bgm-backdrop {
+    display: block;
+    pointer-events: none;
+  }
+
+  .p5-bgm-player.is-expanded .p5-bgm-backdrop {
+    pointer-events: auto;
+  }
+
+  .p5-bgm-mini {
+    inline-size: 54px;
+    block-size: 54px;
+    padding: 0;
+    justify-content: center;
+    transform: rotate(-3deg);
+  }
+
+  .p5-bgm-mini::before {
+    inset: 4px -4px -4px 4px;
+    clip-path: polygon(12% 0%, 100% 8%, 88% 100%, 0% 92%);
+  }
+
+  .p5-bgm-mini::after {
+    clip-path: polygon(10% 0%, 100% 6%, 90% 100%, 0% 94%);
+  }
+
+  .p5-bgm-mini__accent-bar,
+  .p5-bgm-mini__eq,
+  .p5-bgm-mini__info,
+  .p5-bgm-mini__expand {
+    display: none;
+  }
+
+  .p5-bgm-mini__disc-btn {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  .p5-bgm-mini__disc {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .p5-bgm-mini__mobile-dot {
+    display: block;
+  }
+
+  .p5-bgm-deck {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    inline-size: min(calc(100vw - 24px), 400px);
+    max-block-size: calc(100dvh - 88px);
+    transform: translate(-50%, 24px) scale(0.96);
+    transform-origin: bottom center;
+  }
+
+  .p5-bgm-player.is-expanded .p5-bgm-deck {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .p5-bgm-deck__shell {
+    max-block-size: calc(100dvh - 88px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .p5-bgm-playlist {
+    max-block-size: 32vh;
+  }
+
+  .p5-bgm-stage {
+    grid-template-columns: 126px 1fr;
+    gap: 0.7rem;
+  }
+
+  .p5-bgm-vinyl-unit { inline-size: 124px; block-size: 90px; }
+  .p5-bgm-sleeve { inline-size: 84px; block-size: 84px; }
+  .p5-bgm-vinyl-record { inline-size: 80px; block-size: 80px; left: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p5-bgm-mini__disc,
+  .p5-bgm-vinyl-spin,
+  .p5-bgm-marquee__track {
+    animation: none !important;
+  }
+  .p5-bgm-deck,
+  .p5-bgm-mini,
+  .p5-bgm-vinyl-record,
+  .p5-bgm-tonearm {
+    transition-duration: 0.01ms !important;
+  }
+}

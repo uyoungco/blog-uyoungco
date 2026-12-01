@@ -1,0 +1,137 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import SiteChrome from '../components/persona5/SiteChrome';
+import PageFrame from '../components/persona5/PageFrame';
+import { readingKey, themeKey } from '../components/persona5/state';
+import '../styles/persona5/persona5.css';
+import '../styles/persona5/theme-toggle.css';
+import '../styles/persona5/hud-calendar.css';
+import '../styles/persona5/bgm-player.css';
+import '../styles/persona5/react.css';
+
+type Props = {
+  title?: string;
+  description?: string;
+  scene?: string;
+  bodyClass?: string;
+  image?: string;
+};
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  scene,
+  bodyClass,
+  image = '/images/persona5/backgrounds/hero-group-photo.jpg',
+} = Astro.props;
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = Astro.url.pathname === '/';
+const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' }).format();
+---
+
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-theme="metaverse-dark"
+  data-appearance="dark"
+  data-reading-mode="metaverse"
+  data-page-theme={scene}
+  transition:animate="none"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ themeKey, readingKey }}>
+      try {
+        const root = document.documentElement;
+        const preference = localStorage.getItem(themeKey);
+        const light =
+          preference === 'maruki-light' ||
+          (preference === 'auto' && !matchMedia('(prefers-color-scheme: dark)').matches);
+        const reading = localStorage.getItem(readingKey);
+        root.dataset.theme = light ? 'maruki-light' : 'metaverse-dark';
+        root.dataset.appearance = light ? 'light' : 'dark';
+        root.dataset.readingMode =
+          reading === 'leblanc' || reading === 'metaverse' ? reading : light ? 'leblanc' : 'metaverse';
+      } catch {
+        /* Keep the default palette when storage is unavailable. */
+      }
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_AUTHOR} />
+    <meta property="og:type" content={scene === 'palace-post' ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, canonical)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png" />
+    <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cinzel:wght@600;700&display=swap"
+    />
+    <ClientRouter fallback="swap" />
+    <script>
+      document.addEventListener('astro:before-swap', (event) => {
+        const current = document.documentElement;
+        const incoming = event.newDocument.documentElement;
+        incoming.dataset.theme = current.dataset.theme;
+        incoming.dataset.appearance = current.dataset.appearance;
+        incoming.dataset.readingMode = current.dataset.readingMode;
+        const headerHeight = current.style.getPropertyValue('--p5-hud-nav-height');
+        if (headerHeight) incoming.style.setProperty('--p5-hud-nav-height', headerHeight);
+        (window as Window & { __p5ClientNav?: boolean }).__p5ClientNav = true;
+      });
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <div class="p5-theme-backdrop" aria-hidden="true" transition:persist="palette-background"></div>
+    <a class="skip-link" href="#main">
+      跳至正文
+    </a>
+    <SiteChrome
+      client:load
+      transition:persist="site-chrome"
+      transition:persist-props
+      pathname={Astro.url.pathname}
+      scene={scene}
+    />
+    <PageFrame client:load>
+      <slot />
+    </PageFrame>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="footer-brand" href="/">
+          {SITE_TITLE}
+        </a>
+        <div class="footer-meta">
+          <span>
+            © {year === '2026' ? year : `2026–${year}`} {SITE_AUTHOR}
+          </span>
+          <a href="https://beian.miit.gov.cn/">鲁ICP备15012762号-3</a>
+          <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37040602005008">
+            鲁公网安备37040602005008号
+          </a>
+        </div>
+      </div>
+      {home && (
+        <p class="wrap artwork-credit">
+          <a href="https://www.p5generator.com/">角色立绘来源</a> · ©ATLUS ©SEGA/ ©KOEI TECMO GAMES All rights
+          reserved.
+          <br />
+          <span lang="ja">
+            株式会社アトラスに関わる画像の著作権、その他一切の知的財産権は、全て株式会社アトラスに帰属します。
+          </span>
+        </p>
+      )}
+    </footer>
+  </body>
+</html>

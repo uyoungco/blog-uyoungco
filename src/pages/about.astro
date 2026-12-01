@@ -1,0 +1,10 @@
+---
+import About from '../components/persona5/About';
+import about from '../data/about.json';
+import PersonaLayout from '../layouts/PersonaLayout.astro';
+import '../styles/persona5/about-interrogation.css';
+---
+
+<PersonaLayout title="关于 · 特别审讯室" scene="interrogation-about" bodyClass="p5-about-page">
+  <About client:load data={about} />
+</PersonaLayout>

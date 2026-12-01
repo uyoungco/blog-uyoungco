@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Archive from '../../components/persona5/Archive';
+import { getPosts, type Post } from '../../data/posts';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+import '../../styles/persona5/velvet-archive.css';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const periods = new Set(
+    posts.flatMap(({ date }) => {
+      const [year, month] = date.split('-');
+      return [year, `${year}/${month}`];
+    }),
+  );
+  return [undefined, ...periods].map((period) => ({ params: { period }, props: { posts } }));
+}) satisfies GetStaticPaths;
+
+type Props = { posts: Post[] };
+const { posts } = Astro.props;
+const [year, month] = Astro.params.period?.split('/') ?? [];
+---
+
+<PersonaLayout
+  title="归档"
+  scene="velvet"
+  bodyClass="is-velvet-archive"
+  image="/images/persona5/backgrounds/velvet-banner.jpg"
+>
+  <Archive client:load posts={posts} initialYear={year} initialMonth={month} />
+</PersonaLayout>

@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { CategoryArchive } from '../../components/persona5/Categories';
+import { CollectionPage } from '../../components/persona5/Editorial';
+import { getPosts, groupPosts, type Taxonomy, type Term } from '../../data/posts';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const kinds = ['categories', 'tags'] as const;
+  return kinds.flatMap((taxonomy) =>
+    groupPosts(posts, taxonomy).map((term) => ({
+      params: { taxonomy, term: term.name },
+      props: { term, taxonomy },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+type Props = { term: Term; taxonomy: Taxonomy };
+const { term, taxonomy } = Astro.props;
+const title = taxonomy === 'categories' ? term.name : `标签 · ${term.name}`;
+---
+
+<PersonaLayout title={title}>
+  {taxonomy === 'categories' ? (
+    <CategoryArchive term={term} />
+  ) : (
+    <CollectionPage title={title} posts={term.posts} back={{ url: '/tags/', label: '全部标签' }} />
+  )}
+</PersonaLayout>

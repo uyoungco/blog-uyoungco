@@ -1,0 +1,10 @@
+---
+import { Tags } from '../../components/persona5/Taxonomies';
+import { getPosts, groupPosts } from '../../data/posts';
+import PersonaLayout from '../../layouts/PersonaLayout.astro';
+import '../../styles/persona5/tags-metaverse.css';
+---
+
+<PersonaLayout title="异世界标签导航" scene="metaverse-tags" bodyClass="p5-tags-page">
+  <Tags client:load terms={groupPosts(await getPosts(), 'tags')} />
+</PersonaLayout>

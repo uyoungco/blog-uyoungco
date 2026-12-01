@@ -1,0 +1,217 @@
+astro-island {
+  display: contents;
+}
+#main:focus {
+  outline: none;
+}
+.p5-theme-flash {
+  position: fixed;
+  z-index: 54;
+  inset: auto;
+  inline-size: 110vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 65%, white);
+  background: radial-gradient(
+    transparent 47%,
+    color-mix(in srgb, var(--accent) 20%, transparent) 66%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+.p5-tag-posts,
+.p5-about-timeline,
+.p5-about-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.p5-tag-posts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.p5-tag-posts time {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.p5-tag-buttons button {
+  min-block-size: 2.65rem;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid #161116;
+  background: #fff8e6;
+  color: #181418;
+  box-shadow: 3px 4px #171117;
+  font-weight: 800;
+  cursor: pointer;
+}
+.p5-tag-buttons button[aria-pressed='true'] {
+  background: #ffe850;
+}
+.p5-tag-buttons button small {
+  margin-inline-start: 0.3rem;
+  opacity: 0.7;
+}
+.p5-tag-posts {
+  padding-bottom: 1.25rem;
+}
+.p5-friend-filters,
+.p5-contract-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.p5-contract-actions {
+  padding: 0 1.2rem 1.25rem;
+}
+.p5-friend-filters {
+  margin-bottom: 1rem;
+}
+
+.p5-redaction {
+  color: transparent;
+  background: #181417;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0.24rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.p5-redaction[aria-pressed='true'],
+.p5-redaction:hover,
+.p5-redaction:focus-visible {
+  color: #fff6e6;
+}
+.p5-transcripts,
+.p5-evidence {
+  display: grid;
+  gap: 0.75rem;
+}
+.p5-evidence {
+  margin-block-start: 1.05rem;
+}
+body.p5-about-page .ir-stat-chips {
+  margin-block-start: 1.05rem;
+}
+body.p5-about-page .ir-stat-inspector {
+  margin-block-start: 0.85rem;
+}
+body.p5-about-page .ir-qa-question-btn {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-inline-end: 0.9rem;
+}
+.p5-qa-response {
+  padding: 0.85rem 1.05rem 1rem;
+  line-height: 1.75;
+}
+.p5-qa-response p {
+  margin: 0;
+}
+.p5-qa-response p + p {
+  margin-block-start: 0.6rem;
+}
+.p5-about-timeline,
+.p5-about-channels {
+  margin-block-start: 0.65rem;
+}
+.p5-about-timeline li,
+.p5-about-channels li {
+  padding: 0.78rem 0.25rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.p5-about-timeline li:last-child,
+.p5-about-channels li:last-child {
+  border-block-end: 0;
+}
+.p5-about-channels li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.p5-about-channels strong,
+.p5-about-channels small {
+  display: block;
+}
+
+.p5-post-top-progress-fill,
+.p5-route-fill {
+  transform-origin: left;
+  inline-size: 100% !important;
+}
+.p5-post-page .p5-post-content pre.astro-code {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  padding: 1rem 1.25rem;
+}
+.p5-post-page .p5-toc-list a[aria-current='location'] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+:root[data-theme='maruki-light'] .p5-post-page .p5-toc-item.is-active a[aria-current='location'] {
+  color: #ffffff;
+  text-decoration: none;
+}
+.p5-reading-mobile {
+  display: none;
+}
+.p5-image-trigger {
+  display: block;
+  max-inline-size: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+}
+.p5-image-dialog {
+  width: min(90vw, 68rem);
+  max-height: 88vh;
+  padding: 1rem;
+  border: 2px solid #fff;
+  background: #110e12;
+  color: #fff;
+}
+.p5-image-dialog::backdrop {
+  background: #0b090ddd;
+}
+.p5-image-dialog form {
+  text-align: end;
+}
+.p5-image-dialog figure {
+  margin: 0.7rem 0 0;
+}
+.p5-image-dialog img {
+  max-height: 70vh;
+  margin: auto;
+  object-fit: contain;
+}
+.p5-image-dialog figcaption {
+  text-align: center;
+}
+
+@media (max-width: 1040px) {
+  .p5-post-page .p5-post-sidebar.p5-reading-sidebar {
+    display: none;
+  }
+  .p5-reading-mobile {
+    display: block;
+    position: fixed;
+    inset: auto 1rem 1.25rem auto;
+    z-index: 54;
+  }
+  .p5-reading-mobile .p5-toc-card {
+    position: absolute;
+    inset: auto 0 100% auto;
+    width: min(74vw, 24rem);
+    max-height: 52vh;
+    overflow: auto;
+    margin-bottom: 0.55rem;
+  }
+}

@@ -1,0 +1,41 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Article from '../components/persona5/Article';
+import { asPost, postPath, sortedEntries, type Post } from '../data/posts';
+import PersonaLayout from '../layouts/PersonaLayout.astro';
+import '../styles/persona5/post-palace.css';
+
+export const getStaticPaths = (async () => {
+  const entries = await sortedEntries();
+  const posts = entries.map(asPost);
+  return entries.map((entry, index) => ({
+    params: { path: postPath(entry) },
+    props: { entry, post: posts[index], newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = { entry: CollectionEntry<'blog'>; post: Post; newer?: Post; older?: Post };
+const { entry, post, newer, older } = Astro.props;
+const { Content, headings } = await render(entry);
+const canonical = new URL(post.url, Astro.site).href;
+---
+
+<PersonaLayout
+  title={post.title}
+  description={post.description}
+  scene="palace-post"
+  bodyClass="p5-post-page"
+  image={post.cover}
+>
+  <Article
+    client:load
+    post={post}
+    headings={headings.filter((heading) => heading.depth <= 4)}
+    canonical={canonical}
+    newer={newer}
+    older={older}
+  >
+    <Content />
+  </Article>
+</PersonaLayout>
