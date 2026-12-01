@@ -1,0 +1,679 @@
+/* =============================================================================
+   Persona 5 Royal · 「Take Your Time」全站加载与路由过场动画系统样式表
+   - 严格作用域前缀：.p5-loader-* / --p5l-*（零全局污染，绝不触碰定稿导航栏 .p5-header）
+   - 原生双主题联动：metaverse-dark（红黑异世界）↔ maruki-light（第三学期丸喜白蓝鎏金）
+   - 支持 3 种场景：首次进站 Splash / Astro ClientRouter 全屏斜切过场 / 右下角轻量与局部容器遮罩
+   - 支持 prefers-reduced-motion 无障碍降级与 0ms 首屏零白屏锁帧
+   ============================================================================= */
+
+:root,
+:root[data-theme="metaverse-dark"] {
+  --p5l-curtain-bg: #070709;
+  --p5l-curtain-dot: rgba(255, 255, 255, 0.055);
+  --p5l-curtain-stripe: rgba(230, 0, 18, 0.08);
+  --p5l-slash-primary: #E60012;
+  --p5l-slash-edge: #FFFFFF;
+  --p5l-slash-deep: #070709;
+
+  /* Take Your Time 徽标与剪报文字色彩 */
+  --p5l-plate-bg: #070709;
+  --p5l-plate-border: #FFFFFF;
+  --p5l-plate-shadow: #E60012;
+  --p5l-text-color: #FFFFFF;
+  --p5l-text-accent-bg: #E60012;
+  --p5l-text-accent-ink: #FFFFFF;
+  --p5l-scan-track: rgba(255, 255, 255, 0.16);
+  --p5l-scan-fill: #E60012;
+  --p5l-scan-tip: #FFFFFF;
+
+  /* 图标 SVG 语义颜色（原版 10 帧炽焰怪盗礼帽 + 6 帧奔跑剪影） */
+  --p5l-hat-outline: #FFFFFF;
+  --p5l-hat-dark: #070709;
+  --p5l-hat-accent: #E60012;
+  --p5l-hat-flame-outer: #E60012;
+  --p5l-hat-flame-inner: #FFFFFF;
+  --p5l-runner-fill: #FFFFFF;
+  --p5l-runner-shadow: #E60012;
+  --p5l-runner-spark: #E60012;
+
+  /* 局部容器遮罩 */
+  --p5l-local-scrim: rgba(7, 7, 10, 0.84);
+  --p5l-local-dot: rgba(255, 255, 255, 0.06);
+  --p5l-local-corner: #E60012;
+}
+
+/* 第三学期彩蛋：丸喜拓人「圣洁纯白 + 认知深蓝 + 伊甸鎏金」过场配色 */
+:root[data-theme="maruki-light"] {
+  --p5l-curtain-bg: #F4F7FC;
+  --p5l-curtain-dot: rgba(21, 62, 144, 0.065);
+  --p5l-curtain-stripe: rgba(197, 155, 39, 0.09);
+  --p5l-slash-primary: #153E90;
+  --p5l-slash-edge: #C59B27;
+  --p5l-slash-deep: #F4F7FC;
+
+  --p5l-plate-bg: #FFFFFF;
+  --p5l-plate-border: #153E90;
+  --p5l-plate-shadow: #C59B27;
+  --p5l-text-color: #0E1C36;
+  --p5l-text-accent-bg: #153E90;
+  --p5l-text-accent-ink: #FFFFFF;
+  --p5l-scan-track: rgba(21, 62, 144, 0.14);
+  --p5l-scan-fill: #153E90;
+  --p5l-scan-tip: #C59B27;
+
+  --p5l-hat-outline: #153E90;
+  --p5l-hat-dark: #0E1C36;
+  --p5l-hat-accent: #1D4ED8;
+  --p5l-hat-flame-outer: #C59B27;
+  --p5l-hat-flame-inner: #FFFFFF;
+  --p5l-runner-fill: #0E1C36;
+  --p5l-runner-shadow: #C59B27;
+  --p5l-runner-spark: #153E90;
+
+  --p5l-local-scrim: rgba(244, 247, 252, 0.88);
+  --p5l-local-dot: rgba(21, 62, 144, 0.075);
+  --p5l-local-corner: #C59B27;
+}
+
+/* -----------------------------------------------------------------------------
+   1. 全屏幕布舞台（共享用于：场景 A 首次进站 Splash & 场景 B 路由切换过场）
+   ----------------------------------------------------------------------------- */
+.p5-loader-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* 高于导航栏(60)、日历HUD(62~80)、BGM播放器(58) 与 Toast(95) */
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+  contain: layout style paint;
+  isolation: isolate;
+}
+
+/* 0ms 首屏零白屏预锁帧：由 <head> 内联脚本在首次进站时立即标记 data-p5-splash="pending" */
+:root[data-p5-splash="pending"] .p5-loader-stage {
+  visibility: visible;
+  pointer-events: auto;
+}
+:root[data-p5-splash="pending"] .p5-loader-curtain {
+  clip-path: polygon(-20% 0, 120% 0, 120% 100%, -20% 100%);
+  opacity: 1;
+}
+:root[data-p5-splash="pending"] .p5-loader-signature {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: none;
+}
+
+.p5-loader-stage[data-state="holding"],
+.p5-loader-stage[data-state="entering"],
+.p5-loader-stage[data-state="exiting"] {
+  visibility: visible;
+}
+
+.p5-loader-stage[data-state="holding"],
+.p5-loader-stage[data-state="entering"] {
+  pointer-events: auto;
+}
+
+/* 底层半色调纯黑/圣洁白幕布 */
+.p5-loader-curtain {
+  position: absolute;
+  inset: 0;
+  background-color: var(--p5l-curtain-bg);
+  background-image:
+    radial-gradient(var(--p5l-curtain-dot) 1.15px, transparent 1.25px),
+    repeating-linear-gradient(
+      -24deg,
+      transparent 0 42px,
+      var(--p5l-curtain-stripe) 42px 44px
+    );
+  background-size: 7px 7px, 100% 100%;
+  will-change: clip-path, opacity;
+  clip-path: polygon(122% 0, 142% 0, 122% 100%, 102% 100%);
+}
+
+/* 先锋斜切猩红/认知蓝刀锋条（入场闭合） */
+.p5-loader-slash-lead {
+  position: absolute;
+  inset: -14vh -26vw;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(125%, 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--p5l-slash-edge) 4%,
+    var(--p5l-slash-edge) 5.2%,
+    var(--p5l-slash-primary) 5.2%,
+    var(--p5l-slash-primary) 26%,
+    var(--p5l-slash-edge) 26%,
+    var(--p5l-slash-edge) 27.6%,
+    var(--p5l-slash-deep) 27.6%,
+    var(--p5l-slash-deep) 100%
+  );
+}
+
+/* 退场反向刀锋（从右下劈向左上甩开幕布） */
+.p5-loader-slash-exit {
+  position: absolute;
+  inset: -14vh -26vw;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(115%, 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--p5l-slash-primary) 0%,
+    var(--p5l-slash-primary) 14%,
+    var(--p5l-slash-edge) 14%,
+    var(--p5l-slash-edge) 16.2%,
+    transparent 16.2%
+  );
+}
+
+/* === 幕布状态机 === */
+.p5-loader-stage[data-mode="splash"][data-state="holding"] .p5-loader-curtain,
+.p5-loader-stage[data-mode="route"][data-state="holding"] .p5-loader-curtain {
+  clip-path: polygon(-20% 0, 120% 0, 120% 100%, -20% 100%);
+  opacity: 1;
+}
+
+.p5-loader-stage[data-mode="route"][data-state="entering"] .p5-loader-curtain {
+  animation: p5lCurtainEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.p5-loader-stage[data-mode="route"][data-state="entering"] .p5-loader-slash-lead {
+  animation: p5lSlashLeadEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.p5-loader-stage[data-mode="splash"][data-state="exiting"] .p5-loader-curtain {
+  animation: p5lCurtainExit 420ms cubic-bezier(0.72, 0, 0.18, 1) forwards;
+}
+.p5-loader-stage[data-mode="splash"][data-state="exiting"] .p5-loader-slash-exit {
+  animation: p5lSlashExitSweep 440ms cubic-bezier(0.72, 0, 0.18, 1) forwards;
+}
+
+.p5-loader-stage[data-mode="route"][data-state="exiting"] .p5-loader-curtain {
+  animation: p5lCurtainExit 340ms cubic-bezier(0.72, 0, 0.18, 1) forwards;
+}
+.p5-loader-stage[data-mode="route"][data-state="exiting"] .p5-loader-slash-exit {
+  animation: p5lSlashExitSweep 360ms cubic-bezier(0.72, 0, 0.18, 1) forwards;
+}
+
+@keyframes p5lCurtainEnter {
+  0% {
+    clip-path: polygon(118% 0, 145% 0, 124% 100%, 96% 100%);
+  }
+  100% {
+    clip-path: polygon(-22% 0, 122% 0, 122% 100%, -22% 100%);
+  }
+}
+
+@keyframes p5lSlashLeadEnter {
+  0% {
+    opacity: 1;
+    transform: translate3d(118%, 0, 0) skewX(-18deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-32%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes p5lCurtainExit {
+  0% {
+    clip-path: polygon(-22% 0, 122% 0, 122% 100%, -22% 100%);
+  }
+  100% {
+    clip-path: polygon(-45% 0, -18% 0, -38% 100%, -65% 100%);
+  }
+}
+
+@keyframes p5lSlashExitSweep {
+  0% {
+    opacity: 1;
+    transform: translate3d(96%, 0, 0) skewX(-18deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-128%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   2. 右下角核心视觉签名（原著级锚定 bottom: 36px; right: 44px;）
+   ----------------------------------------------------------------------------- */
+.p5-loader-signature {
+  position: absolute;
+  right: 44px;
+  bottom: 36px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  user-select: none;
+  opacity: 0;
+  transform: translate3d(18px, 14px, 0) scale(0.94);
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+
+.p5-loader-stage[data-mode="splash"][data-state="holding"] .p5-loader-signature {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-duration: 0.08s;
+}
+.p5-loader-stage[data-mode="route"][data-state="entering"] .p5-loader-signature,
+.p5-loader-stage[data-mode="route"][data-state="holding"] .p5-loader-signature {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 80ms;
+}
+.p5-loader-stage[data-state="exiting"] .p5-loader-signature {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0) skewX(-10deg) scale(0.92);
+  transition: opacity 0.16s ease, transform 0.22s ease-in;
+  transition-delay: 0ms;
+}
+
+.p5-loader-icon-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  margin-inline-end: 6px;
+  margin-block-end: -10px;
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.45));
+}
+:root[data-theme="maruki-light"] .p5-loader-icon-stage {
+  filter: drop-shadow(3px 4px 0 rgba(21, 62, 144, 0.18));
+}
+
+.p5-loader-svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* 图标切换由 :root[data-p5-icon] 或局部 [data-p5-icon] 统一驱动，默认展示原版礼帽 */
+:root:not([data-p5-icon="runner"]) .p5-loader-svg--hat,
+[data-p5-icon="hat"] .p5-loader-svg--hat {
+  display: block;
+}
+:root[data-p5-icon="runner"] .p5-loader-svg--runner,
+[data-p5-icon="runner"] .p5-loader-svg--runner {
+  display: block;
+}
+:root[data-p5-icon="runner"] .p5-loader-svg--hat {
+  display: none;
+}
+
+/* === 图标 A：原版 P5 怪盗礼帽（红黑高礼帽静止，面具内 10 帧 10fps 烈焰狂燃） === */
+.p5-loader-hat-frame {
+  opacity: 0;
+  animation: p5lHatFlameSprite 1s steps(1, end) infinite;
+}
+.p5-loader-hat-frame--0 { animation-delay: 0s; }
+.p5-loader-hat-frame--1 { animation-delay: -0.9s; }
+.p5-loader-hat-frame--2 { animation-delay: -0.8s; }
+.p5-loader-hat-frame--3 { animation-delay: -0.7s; }
+.p5-loader-hat-frame--4 { animation-delay: -0.6s; }
+.p5-loader-hat-frame--5 { animation-delay: -0.5s; }
+.p5-loader-hat-frame--6 { animation-delay: -0.4s; }
+.p5-loader-hat-frame--7 { animation-delay: -0.3s; }
+.p5-loader-hat-frame--8 { animation-delay: -0.2s; }
+.p5-loader-hat-frame--9 { animation-delay: -0.1s; }
+
+@keyframes p5lHatFlameSprite {
+  0%, 9.99% { opacity: 1; }
+  10%, 100% { opacity: 0; }
+}
+
+/* === 图标 B：动感奔跑剪影（6 帧矢量赛璐珞逐帧循环） === */
+.p5-loader-run-frame {
+  opacity: 0;
+  animation: p5lRunSprite 0.48s steps(1, end) infinite;
+}
+.p5-loader-run-frame--0 { animation-delay: 0s; }
+.p5-loader-run-frame--1 { animation-delay: -0.40s; }
+.p5-loader-run-frame--2 { animation-delay: -0.32s; }
+.p5-loader-run-frame--3 { animation-delay: -0.24s; }
+.p5-loader-run-frame--4 { animation-delay: -0.16s; }
+.p5-loader-run-frame--5 { animation-delay: -0.08s; }
+
+@keyframes p5lRunSprite {
+  0%, 16.65%   { opacity: 1; }
+  16.66%, 100% { opacity: 0; }
+}
+
+.p5-loader-run-speedlines {
+  animation: p5lRunSpeed 0.24s steps(2, end) infinite;
+}
+@keyframes p5lRunSpeed {
+  0%   { transform: translateX(0px); opacity: 0.95; }
+  100% { transform: translateX(-8px); opacity: 0.55; }
+}
+
+/* --- Take Your Time 黑底白字剪报斜切排版 --- */
+.p5-loader-wordmark {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 9px 18px 11px 16px;
+  transform: rotate(-4deg) skewX(-8deg);
+  isolation: isolate;
+}
+
+.p5-loader-wordmark::before {
+  content: "";
+  position: absolute;
+  inset: 5px -6px -6px 6px;
+  z-index: -2;
+  background: var(--p5l-plate-shadow);
+  clip-path: polygon(2% 10%, 100% 0%, 97% 92%, 0% 100%);
+}
+
+.p5-loader-wordmark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p5l-plate-bg);
+  clip-path: polygon(1.5% 8%, 99% 0%, 98% 94%, 0% 100%);
+  box-shadow: inset 0 0 0 2.5px var(--p5l-plate-border);
+}
+
+.p5-loader-phrase {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.04em;
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--p5l-text-color);
+  white-space: nowrap;
+}
+
+.p5-loader-char {
+  display: inline-block;
+  animation: p5lLetterWave 1.35s cubic-bezier(0.36, 0, 0.25, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.p5-loader-char--cap {
+  font-size: 1.26em;
+  font-weight: 700;
+  line-height: 0.92;
+}
+.p5-loader-char--t1 {
+  transform: rotate(-6deg);
+  color: var(--p5l-text-color);
+}
+.p5-loader-char--y {
+  padding: 0.04em 0.14em 0.06em;
+  margin-inline: 0.05em 0.03em;
+  background: var(--p5l-text-accent-bg);
+  color: var(--p5l-text-accent-ink);
+  clip-path: polygon(8% 0%, 100% 4%, 92% 100%, 0% 94%);
+  transform: rotate(5deg) translateY(-1px);
+}
+.p5-loader-char--t2 {
+  transform: rotate(-4.5deg);
+}
+.p5-loader-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+@keyframes p5lLetterWave {
+  0%, 62%, 100% { translate: 0 0; }
+  20%           { translate: 0 -3px; }
+  40%           { translate: 0 1px; }
+}
+
+.p5-loader-scan {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  margin-top: 7px;
+  background: var(--p5l-scan-track);
+  overflow: hidden;
+  clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+}
+.p5-loader-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 44%;
+  background: linear-gradient(90deg, var(--p5l-scan-fill) 0 82%, var(--p5l-scan-tip) 82% 100%);
+  animation: p5lScanSweep 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
+}
+@keyframes p5lScanSweep {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(255%); }
+}
+
+.p5-loader-subtag {
+  margin-top: 2px;
+  padding: 1px 8px;
+  background: var(--p5l-text-accent-bg);
+  color: var(--p5l-text-accent-ink);
+  font-family: var(--display-en, "Oswald", "Impact", "Arial Black", sans-serif);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: skewX(-12deg) rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--p5l-plate-bg);
+}
+
+/* -----------------------------------------------------------------------------
+   3. 场景 C-1：右下角轻量非阻断 Take Your Time 徽章（Corner Loader）
+   ----------------------------------------------------------------------------- */
+.p5-loader-corner {
+  position: fixed;
+  right: 28px;
+  bottom: 26px;
+  z-index: 9990;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(52px, 18px, 0) skewX(-12deg) scale(0.86);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.22, 1.38, 0.36, 1),
+    visibility 0.22s;
+}
+.p5-loader-corner[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+}
+
+.p5-loader-corner-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 9px 12px;
+  transform: rotate(-3deg) skewX(-7deg);
+  isolation: isolate;
+}
+.p5-loader-corner-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px -5px -5px 5px;
+  z-index: -2;
+  background: var(--p5l-plate-shadow);
+  clip-path: polygon(2% 10%, 100% 0%, 97% 92%, 0% 100%);
+}
+.p5-loader-corner-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p5l-plate-bg);
+  clip-path: polygon(1.5% 8%, 99% 0%, 98% 94%, 0% 100%);
+  box-shadow: inset 0 0 0 2px var(--p5l-plate-border);
+}
+.p5-loader-corner-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  transform: skewX(7deg);
+}
+.p5-loader-corner-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: skewX(7deg);
+}
+.p5-loader-corner .p5-loader-phrase,
+.p5-loader-local-badge .p5-loader-phrase {
+  font-size: 1.06rem;
+}
+.p5-loader-corner .p5-loader-scan,
+.p5-loader-local-badge .p5-loader-scan {
+  height: 3px;
+  margin-top: 4px;
+}
+.p5-loader-corner-note {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--p5l-text-color);
+  opacity: 0.78;
+}
+
+/* -----------------------------------------------------------------------------
+   4. 场景 C-2：局部容器加载遮罩（P5Loader.mountLocal）
+   ----------------------------------------------------------------------------- */
+.p5-loader-local-host {
+  position: relative !important;
+}
+.p5-loader-local-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background-color: var(--p5l-local-scrim);
+  background-image: radial-gradient(var(--p5l-local-dot) 1.1px, transparent 1.2px);
+  background-size: 6px 6px;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  overflow: hidden;
+}
+.p5-loader-local-overlay[data-visible="true"] {
+  opacity: 1;
+}
+.p5-loader-local-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 34px;
+  height: 34px;
+  background: var(--p5l-local-corner);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.p5-loader-local-overlay::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 44px;
+  height: 16px;
+  background: var(--p5l-local-corner);
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+.p5-loader-local-badge {
+  transform: scale(0.92);
+  transition: transform 0.26s cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+.p5-loader-local-overlay[data-visible="true"] .p5-loader-local-badge {
+  transform: scale(1);
+}
+
+/* -----------------------------------------------------------------------------
+   5. 移动端自适应 & 无障碍减弱动效降级
+   ----------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .p5-loader-signature {
+    right: 20px;
+    bottom: 22px;
+    transform-origin: bottom right;
+  }
+  :root[data-p5-splash="pending"] .p5-loader-signature,
+  .p5-loader-stage[data-mode="splash"][data-state="holding"] .p5-loader-signature,
+  .p5-loader-stage[data-mode="route"][data-state="entering"] .p5-loader-signature,
+  .p5-loader-stage[data-mode="route"][data-state="holding"] .p5-loader-signature {
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+  .p5-loader-corner {
+    right: 14px;
+    bottom: 16px;
+    transform-origin: bottom right;
+  }
+  .p5-loader-corner[data-visible="true"] {
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p5-loader-curtain,
+  .p5-loader-slash-lead,
+  .p5-loader-slash-exit,
+  .p5-loader-signature,
+  .p5-loader-corner,
+  .p5-loader-char,
+  .p5-loader-run-speedlines {
+    animation: none !important;
+  }
+  .p5-loader-stage .p5-loader-curtain {
+    clip-path: none !important;
+    opacity: 0;
+    transition: opacity 0.2s ease !important;
+  }
+  :root[data-p5-splash="pending"] .p5-loader-stage .p5-loader-curtain,
+  .p5-loader-stage[data-state="entering"] .p5-loader-curtain,
+  .p5-loader-stage[data-state="holding"] .p5-loader-curtain {
+    opacity: 1 !important;
+  }
+  .p5-loader-stage[data-state="exiting"] .p5-loader-curtain {
+    opacity: 0 !important;
+  }
+  .p5-loader-slash-lead,
+  .p5-loader-slash-exit {
+    display: none !important;
+  }
+  .p5-loader-signature,
+  .p5-loader-corner {
+    transform: none !important;
+    transition: opacity 0.18s ease !important;
+  }
+  .p5-loader-hat-frame,
+  .p5-loader-run-frame {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .p5-loader-hat-frame--0,
+  .p5-loader-run-frame--0 {
+    opacity: 1 !important;
+  }
+}

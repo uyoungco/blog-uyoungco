@@ -3,11 +3,14 @@ import { ClientRouter } from 'astro:transitions';
 import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import SiteChrome from '../components/persona5/SiteChrome';
 import PageFrame from '../components/persona5/PageFrame';
+import TakeYourTimeLoader from '../components/persona5/TakeYourTimeLoader.astro';
+import { P5_SPLASH_SESSION_KEY } from '../components/persona5/p5Loader';
 import { readingKey, themeKey } from '../components/persona5/state';
 import '../styles/persona5/persona5.css';
 import '../styles/persona5/theme-toggle.css';
 import '../styles/persona5/hud-calendar.css';
 import '../styles/persona5/bgm-player.css';
+import '../styles/persona5/take-your-time.css';
 import '../styles/persona5/react.css';
 
 type Props = {
@@ -43,7 +46,7 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Sh
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline define:vars={{ themeKey, readingKey }}>
+    <script is:inline define:vars={{ themeKey, readingKey, splashSessionKey: P5_SPLASH_SESSION_KEY }}>
       try {
         const root = document.documentElement;
         const preference = localStorage.getItem(themeKey);
@@ -55,10 +58,24 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Sh
         root.dataset.appearance = light ? 'light' : 'dark';
         root.dataset.readingMode =
           reading === 'leblanc' || reading === 'metaverse' ? reading : light ? 'leblanc' : 'metaverse';
+        if (sessionStorage.getItem(splashSessionKey) !== '1') {
+          root.dataset.p5Splash = 'pending';
+          window.__p5SplashStart = performance.now();
+        }
       } catch {
         /* Keep the default palette when storage is unavailable. */
       }
     </script>
+    <noscript>
+      <style>
+        .p5-loader-stage,
+        .p5-loader-corner {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+        }
+      </style>
+    </noscript>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
@@ -86,6 +103,7 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Sh
         incoming.dataset.theme = current.dataset.theme;
         incoming.dataset.appearance = current.dataset.appearance;
         incoming.dataset.readingMode = current.dataset.readingMode;
+        if (current.dataset.p5Icon) incoming.dataset.p5Icon = current.dataset.p5Icon;
         const headerHeight = current.style.getPropertyValue('--p5-hud-nav-height');
         if (headerHeight) incoming.style.setProperty('--p5-hud-nav-height', headerHeight);
         (window as Window & { __p5ClientNav?: boolean }).__p5ClientNav = true;
@@ -93,6 +111,7 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Sh
     </script>
   </head>
   <body class={bodyClass}>
+    <TakeYourTimeLoader defaultIcon="hat" />
     <div class="p5-theme-backdrop" aria-hidden="true" transition:persist="palette-background"></div>
     <a class="skip-link" href="#main">
       跳至正文

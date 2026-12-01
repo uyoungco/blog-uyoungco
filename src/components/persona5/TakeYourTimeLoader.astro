@@ -1,0 +1,309 @@
+---
+import type { P5LoaderIcon, P5LoaderRouteMode } from './p5Loader';
+
+type Props = {
+  defaultIcon?: P5LoaderIcon;
+  onlyOncePerSession?: boolean;
+  minSplashDuration?: number;
+  maxSplashTimeout?: number;
+  defaultRouteMode?: Exclude<P5LoaderRouteMode, 'none'>;
+  fastThresholdMs?: number;
+  skipFullOnFast?: boolean;
+  minTransitionDuration?: number;
+};
+
+const {
+  defaultIcon = 'hat',
+  onlyOncePerSession = true,
+  minSplashDuration = 650,
+  maxSplashTimeout = 4500,
+  defaultRouteMode = 'full',
+  fastThresholdMs = 120,
+  skipFullOnFast = false,
+  minTransitionDuration = 260,
+} = Astro.props;
+
+const loaderConfig = JSON.stringify({
+  icon: defaultIcon,
+  onlyOncePerSession,
+  minSplashDuration,
+  maxSplashTimeout,
+  defaultRouteMode,
+  fastThresholdMs,
+  skipFullOnFast,
+  minTransitionDuration,
+});
+---
+
+<div
+  id="p5-loader-shell"
+  transition:persist="p5-loader"
+  data-p5-icon={defaultIcon}
+  data-p5-config={loaderConfig}
+>
+  <div
+    id="p5-loader-root"
+    class="p5-loader-stage"
+    data-mode="splash"
+    data-state="idle"
+    role="status"
+    aria-live="polite"
+    aria-label="页面加载中"
+  >
+    <div class="p5-loader-curtain" aria-hidden="true"></div>
+    <div class="p5-loader-slash-lead" aria-hidden="true"></div>
+    <div class="p5-loader-slash-exit" aria-hidden="true"></div>
+
+    <div class="p5-loader-signature">
+      <div class="p5-loader-icon-stage" id="p5-loader-icon-source">
+        <svg class="p5-loader-svg p5-loader-svg--hat" viewBox="0 0 120 120.2" fill="none" aria-hidden="true">
+          <!-- 静止外轮廓（原版纯白手绘硬描边 + 暗黑底层） -->
+          <path fill-rule="evenodd" fill="var(--p5l-hat-outline)" d="M31.7 111.9L29.5 109.7L19.5 106.8L14.2 103.9L8.5 97.9L8.2 90.5L11.4 84.8L16.9 80.1L27.6 75L27.9 73.9L25.6 67.1L21.1 58.7L12.3 48.2L2.7 40L1.7 35.3L2.7 31.3L7.1 23.8L13.1 17.9L31.3 7.5L40.7 4.2L52.1 2.1L74.2 2.3L75.6 3.5L75.7 6.3L73.3 18.3L72.7 32.9L74.8 43.7L87.9 43.1L97 41.4L106.7 35.8L107.7 38.5L106.1 46.7L107.9 47.7L115.5 47.3L117.3 48.6L117 50.7L111.7 54.4L113 63.3L110.6 74.9L105 83L95 90.7L84.3 96.5L73.7 109.1L65.3 116.1L60.2 116.1L48.8 113.6L47 118.5L41 118.6Z" />
+          <path fill-rule="evenodd" fill="var(--p5l-hat-dark)" d="M73.3 3.6L74.3 6.3L71.8 19.4L71.3 33.5L71.8 39.4L73.7 45.1L75.1 45.8L94.8 43.4L100.7 41.7L106.1 37.4L107.5 40.2L105.7 45.2L108 48L105 45.6L107.2 39.7L104.6 43.9L104.8 47.6L107.6 49.2L115.9 49.2L110.3 54.4L111.7 58.2L111.8 63.5L110.1 72L107.3 78L102.6 83.2L83.4 95.6L74.2 106.4L65.4 114.4L62.7 115.2L48 112.2L46.8 112.5L46.6 116.5L44.9 117.3L40.9 117L37 114.8L30.5 108.6L15.9 103.2L10.2 97.9L9.1 93.1L12.6 85.5L18 81.1L28 76.6L29.6 74.3L26.4 64.9L20.6 55.6L9.9 43.9L3.8 39L3.8 32.3L7.8 25.3L13.6 19.3L23.1 13L34.5 7.8L52.2 3.5ZM41.2 4.1L27.8 9.3L13.1 18.1L5.3 26.7L2.9 31.3L2 36.5L3 40.2L13.4 49.2L21.3 58.7L25.9 67.1L28.1 73.9L27.6 75.2L15.2 81.5L10.7 86L8.3 91.2L8.9 98.1L12.1 102.1L15.9 104.6L29.5 109.4L39.3 117.7L45.2 118.7L39.3 117.9L29.5 109.7L15.9 104.9L12.1 102.4L8.7 98.1L8.1 91.2L10.5 86L15.2 81.2L27.6 75L27.9 73.9L25.6 67.1L21.1 58.7L12.3 48.2L2.8 40.2L1.7 36.5L2.7 31.3L5.1 26.7L13.1 17.9L27.8 9Z" />
+          <!-- 静止红黑高礼帽主体 -->
+          <path fill-rule="evenodd" fill="var(--p5l-hat-accent)" d="M36.3 89.7L38.9 92.2L43.1 92.1L46.9 89L49.2 84.4L46 87.1L43.9 86.6L38.2 70.7L47.5 66.2L60.2 55.6L62 55.2L55.2 67.8L53.7 72.4L64.2 56.4L71.6 50.7L80.2 47.5L70.2 54.2L62.8 61.1L58.6 67.6L48 91L43.6 96.6L39 100.5L31.3 104L23.5 104.5L15 100.9L10.8 95.7L11.9 89.6L16.1 85.6L24.1 82.4L31.7 83ZM47 63.5L43.9 60.5L37.8 48.5L36.8 48.2L35.7 49.4L32.8 45.3L31.5 41.8L33.5 42.3L34.1 40.9L29.1 32.6L28.5 29.5L15.9 37.4L8.7 38.4L5.2 36.6L5.2 34.3L7.2 29.8L13.1 22.6L23.1 15.8L31.7 11.7L49.5 6.2L59.7 5.6L43.7 14.3L34.2 23.2L35.2 23.5L44.5 17.6L48.7 34.8L56 53.1L55.8 56.2ZM59 52.3L57.8 51.9L55.5 47.2L48.9 27L47.4 17.2L48.2 14.5L50.3 13.2L51.2 13.7L54.2 31.1L60.2 49.8ZM63.9 48L62 47.2L56.6 32.9L54.1 16.3L54.6 13.9L55.9 16.4L56.7 11.7L57.9 11.4ZM45.8 98.4L51.2 90L50.6 97.6L52.8 107.6L56.5 106.7L62.8 107.5L70 106.3L67.2 109.8L62.6 112.4L46.9 109.7L43.8 102.1ZM29.5 102.5L35 101.3L39.6 97.7Z" />
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--0">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M83.4 71.9L81.9 72L80.9 70.3L80.7 64.5L81.7 62.3L85 59.5L93.8 57.5L93.5 61.5L90.9 60.8L88.1 61.9L84.6 65.2L83 68.7ZM64.8 111.5L59.6 112.1L47.9 109.8L46.3 106.3L46.3 97.7L51.8 89.5L50.5 97.9L51.5 108.2L53.4 108.6L57.2 105.7L61.9 107.4L69.3 107.2ZM67.1 70.8L67.8 75.7L67 81.4L64.7 82.6L62.7 81.2L63.3 76.6ZM45.7 91.4L50.4 83.2L48.3 80.6L56 71.5L57.1 70.6L50.6 85.9L46 93.9L45 92.9ZM80.4 83.5L80 81.5L82.4 78.3L88 76L85.6 82.5L83.8 82.4L81.8 84.3ZM70.2 98.7L70 97.5L71.8 96.3L76.3 95.4L76.2 96.3L73.2 99Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M97.4 67.5L100.6 62.6L102.5 61.4L101.1 68.9L97.8 73.9L93.6 75.7L87.4 74L80.5 79.3L79.7 84.3L81.3 85.3L84.1 84.8L82.8 88.3L78.5 92.8L70.6 95.2L68.2 98.1L68.5 99.5L71.2 100.3L78.3 96.6L74.4 102.8L67.6 106L62.3 106L57.2 104L52.9 107L52.4 106.6L51.9 99.3L52.8 92.4L56 85.5L56.4 82.1L58.5 78.3L62.3 74.6L61 79.7L61.9 82.5L64.8 83.6L67.5 82.1L69.1 78.4L69.5 67.6L72.1 63L80.4 58.1L85.2 53.6L84.3 57L79.5 63.5L78.9 68.3L80.3 72.3L83.7 73.2L86.1 65.6L90.8 62.5L89.2 66.8L90 69.7L93.6 69.9ZM104.9 43.1L104.3 45.2L101.3 47.5L98.8 51.7L94.6 53.7L94 55.5L92 55.3L91.4 51.8L95.6 46.6ZM105.8 44.2L106.8 41.5L108.2 40.8ZM110.6 52L106.7 56L104.5 57L106.6 53.7L109.4 51.7Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--1">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M66.3 110.5L63.5 112.1L59.6 112.1L47.9 109.8L46.3 106.3L46.3 97.7L50.1 91.3L53.7 87.8L52.3 106.7L53.8 106.9L59.2 102.4L66.8 104.9L70.9 104.6ZM84.1 70.2L82.4 68.7L82.3 65.6L84.6 59.9L90.8 57.7L93.3 57.4L94 58.4L87.9 62.8L86.1 69ZM89.8 72L88.3 75.7L82.6 79L82.8 76.9L85.3 74ZM45.7 91.4L50.4 83.2L48.3 80.6L56 71.5L57.1 70.6L50.6 85.9L46 93.9L45 92.9ZM67.1 78.3L65.4 76.7L65.9 73.3L67.8 70.2L73.2 67.4L74.5 69.3L74 70.6L69.6 77.3ZM73.6 94.7L72.7 93.7L73.6 92L80.9 89.1L78.2 93.5Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M102.6 60.3L106.3 57.5L103.9 63.7L99 69.9L96.2 71.5L88.8 71.2L85.3 73.1L81.9 76.7L81.8 79.4L83.5 80L87.8 76.4L87 82.5L82.8 87.1L75 90.2L72.4 92.2L72.1 94.5L73.4 95.4L79.7 94.3L71.8 102.9L67.5 104.2L59.2 101.7L57.1 102.5L53.6 106.2L52.9 105.9L54.2 92.3L56.6 83.1L62.3 73.6L66.2 70.1L66.6 70.8L64.6 75.5L65.2 78L67.8 79.1L71.1 76.8L75.5 69.8L73.7 65.6L75.5 60.2L85.6 54.5L81.8 63.8L81.7 68.9L83.2 71.2L86.8 69.6L88.3 63.9L93.3 59.8L94.8 59.7L94 62.2L94.5 64ZM111 36.4L114.1 34.4L114.1 36.2L112.4 37.6L111.1 37.5ZM95.7 50.6L95 49.4L95.7 46.3L98.7 42.5L102.2 40.8L106.3 40.6L104.2 46.5L101.4 49.3L98.9 50.7ZM73 58.2L73.5 57.2L74.8 57.5ZM87.6 50.6L87.1 49.5L88 47.2L90.4 45.8Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--2">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M64.2 111.8L59.6 112.1L48.1 109.9L46.3 106.3L46.3 97.7L50.6 90.7L58.1 83.2L56.5 89.8L52.5 97.6L52.2 105.8L53.4 106.8L57 104.4L63.8 103.6L70.3 105.1L69.1 107.9ZM77.5 64.8L79 68.7L74.8 71.2L68.2 77.9L60.1 80.7L64.1 74.9L66 77L68.4 76.3L71.5 68.1ZM82.4 87.3L78.9 92.6L76.2 93.9L74.9 92.6L76 89.3L78.2 87.7ZM56.1 71.4L57.1 70.6L50.6 85.9L46.1 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM87.5 75.2L89.3 73L88.5 75.4ZM94.1 58.3L89.8 62.3L89.8 65.6L91.1 67.5L88.7 69.3L84 69.1L82.5 67.7L82.9 65.8L87.2 59.2L92.7 57.4Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M71.2 65.9L68.8 74.7L66.8 76.4L65.4 75.6L66.3 71.1ZM96.5 58.9L100.7 60.7L107 58.2L104.6 64.9L101.9 68.4L98.1 69.7L92.2 68.8L88.4 72.4L86.6 75.2L88.5 76.4L88.9 78L87.1 82.8L82.6 85.9L77.4 87.2L75.2 89.1L74.2 91.6L74.5 93.8L76.1 94.6L79.3 94.2L74.6 101.7L70.5 104.2L64.2 102.6L62.1 103.7L56.5 103.7L53.2 106.1L53.4 97.8L57.2 90.2L59.2 83.5L62.8 80L68.9 78.5L74 72.8L79.9 68.9L78.5 64.1L79.5 59.9L87.9 54.4L87.1 57.7L82.1 66.5L82.2 68.9L86.5 70.2L89.5 69.9L92.1 67.7L92.1 66.2L90.5 65.1L90.8 62.3ZM91.7 48L91.7 46.3L93.1 45ZM105.9 40.5L104.1 47.2L100 48.5L99.5 47.6L101.5 42.3ZM115 47.3L116.7 46.3L116.1 47.5ZM108.3 39.9L107.3 45.1L105.8 46.1L105 45.6L107.3 40.3Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--3">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M64.5 74.3L66.3 71.8L68.5 72.6L70.6 71.5L72.8 67.1L80.7 62.2L85.9 62.9L89.8 58L93.8 57.5L93.6 61.1L90.9 69.1L82.8 67.1L75.2 70.5L69.2 76.3L63 77.4ZM63.5 112.1L48.1 109.9L46.3 106.3L46.3 97.7L50.6 90.7L59.8 81.1L56.7 91.6L52.7 93.5L52.9 106.3L65.8 104.8L66.4 101.8L67.8 100.9L72 102.5L69.1 107.9ZM56.1 71.4L57.1 70.6L50.6 85.9L46.1 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM78 90.2L76.6 88.1L77.2 83.8L84.2 84.5L80.7 90Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M56.8 104.6L53.6 105.8L53.2 94.5L57.3 92.4L58.5 86.2L62.8 78.6L70.1 76.8L75.7 71.2L83.1 67.8L85.2 67.8L89.3 70L92.9 68.7L92.9 69.4L90.7 76.8L86.4 81.8L81.6 83.8L77.7 82.8L76.6 83.3L76.4 89.9L77.6 90.9L81.9 90.4L82.4 91.1L80.7 95.7L77.5 99.7L73.3 101.5L68 100L63.9 104.2ZM106.3 57.8L105.4 61.1L102.7 64L99.1 65L97.1 63.5L95.7 60.2L97 58L98.7 57.4L102.4 58.7ZM103.9 44.2L104.9 40.6L109.9 38.5L110 40.3L108.3 43.3L105.8 44.3L107.2 39.7ZM71.9 63.8L72.6 63.9L70.7 70.2L68.7 71.8L67.4 71.5L67.9 67.7ZM89.1 53.2L90.1 53.4L88.3 59.6L85.9 62.2L83.1 61.6L82.8 58.9L83.6 57.1ZM117.3 44.2L118.3 44.3L117.7 45.1Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--4">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M51.6 89.6L52.9 88.9L52.4 94.8L53.7 100L52.8 107.2L70 106.3L64.7 111.6L59.6 112.1L47.9 109.8L46.3 106.3L46.3 97.7ZM93.8 57.5L92.9 63.4L90.7 66.8L89.3 67.3L88 64.8L80.3 66.4L75.1 73.7L68 76L63.8 79.1L60.9 86.4L57.9 88.9L56.6 88.4L56 86.3L57.9 83.5L68.1 70L71.8 68.5L84.6 59.7L86.8 60.4L91.9 57.5ZM78.7 87.2L76.8 85.4L77.8 76.9L81.1 78.9L85.5 78.9L87.4 77.7L87.9 78.4L84.7 83.7ZM56.1 71.4L57.1 70.6L50.6 85.9L46.1 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM71.4 103.6L70.3 102.3L70.7 100.8L75 98.7Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M73.6 62.6L74.2 65.1L69.9 68.4L70.7 65.9ZM54 106.6L53.4 106.1L54.7 99.1L53.1 93.1L55 86.4L56.4 89.5L59.3 89.2L61.6 86.9L64.5 79.5L68.3 76.7L76.6 73.7L78.6 69.3L80.7 67.1L87.5 65.6L89.7 68.3L96.7 63.6L96 64.9L90.3 70L89 74.7L86.7 77.4L81.4 78.2L78 75.8L77.2 76.2L76.4 86.8L79.5 87.8L83.8 85L83.8 91.4L81.8 94.7L70.2 99.9L69.4 101.9L70.3 104.9L65.4 106.2L56.9 105.7ZM91.7 51.7L90.8 57.3L86.5 59.6L87 55.2ZM105.7 60.3L102.6 60.7L100.6 57.9L101.1 55.6L102 55.3L104.1 56.8L107 56.4ZM108.1 40.5L110.3 38.3L110.7 40Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--5">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M51.7 89.5L52.4 89L52.8 89.9L51.9 104.5L52.8 107.6L70.2 105.8L64.2 111.8L59.6 112.1L47.9 109.8L46.3 106.3L46.3 97.7ZM62.7 81.1L60.8 83.1L59.2 83L59.2 81.7L66.9 70.9L85 59.5L93.8 57.5L93.3 62.3L86 81.9L85.2 77.6L83.4 77.6L81.2 79.7L78.9 85.4L76.9 85.4L75.1 81.5L76.1 75.2L78.7 73.1L84.6 73.6L88.7 72L90.4 68.9L90.7 59.9L87.6 60.2L82.6 62.8L77.7 70.3L69.4 74ZM56.1 71.4L57.1 70.6L50.6 85.9L46.1 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM74.6 99L74.3 97.4L75.5 95.3L78.2 93.8Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M89.6 60.5L89.9 67.6L88.7 70.8L85.1 72.7L78.9 72.3L76.7 73.3L75.7 74.5L74.4 80.7L76 85.4L78.6 86.4L80.1 85.5L81.7 80.3L84.1 78.2L85.9 84.7L85.6 87.8L74.8 95.1L73.4 98.3L74.4 102.4L65.7 106.1L57.1 106L53.2 106.9L54 97.1L53.4 90.2L55.3 84L58 80.6L59 84L61.5 83.7L69.7 74.8L78.9 70.3L83.1 63.5ZM94.1 64.8L94.4 62.8L97.9 59.8L96.2 64.1L95 65.2ZM74.3 61.5L74.2 63.2L71.8 64.2ZM90.5 53L90.3 50.4L93.3 48.8L92.5 51.5ZM106.7 54.2L106 56.7L104 56.6L104.4 54.9Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--6">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M91 67.7L89.2 73.7L86.5 74.3L81.3 79.3L80.1 78.2L76.7 78.8L75.8 72.3L74.9 71.3L68.3 74L63 79.9L62 79.7L62 78.2L66.9 70.9L82.1 61.5L79.8 65.9L80 67.9L88.1 68.5ZM54 87.4L54.7 86.8L55.2 88L54.9 96.6L52.4 98.5L52.5 106.9L56.3 106.3L60.2 107.7L70 106.3L67.2 109.8L63.5 112.1L48.1 109.9L46.4 106.7L46.3 97.7L50.1 91.3ZM45.7 91.4L50.4 83.2L48.3 80.6L56 71.5L57.1 70.6L50.6 85.9L46 93.9L45 92.9ZM75.7 96.4L75.7 93.6L79.5 91.3Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M86.2 76L88 74.6L88.3 82.8L84.7 87.1L75 93.4L74.5 96.2L78.3 97.9L74.9 102.4L66.9 106L59.8 107L55.6 105.4L53.7 106.6L53.1 98.6L55.5 97.4L55.9 95.8L55.9 87.7L55 85.2L57 80.2L59.5 77.4L61.3 76.4L61.4 80.4L63.5 80.6L68.8 74.8L74.6 72.3L75.6 78.2L76.7 79.8L79.9 78.9L81.8 80.1ZM93.9 54.8L92.9 64.2L91.1 66.8L87.3 67.8L81.1 67.5L80.4 66.6L81.8 64.6L86 58ZM96.9 60.5L97.7 58.7L100.5 57.1L99.5 59.6ZM94.2 46.7L93.8 47.6L92.6 47.5Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--7">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M56 71.5L57.1 70.6L50.6 85.9L46 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM68.1 108.9L63.5 112.1L47.9 109.8L46.3 106.3L46.3 97.7L50.6 90.5L56.7 84.9L56.7 90.9L53.9 93.4L52 91.6L50.4 93L50.4 97L52.5 100.2L52.1 106.9L55.9 106L62.3 107.5L64.9 105.4L70.9 104.3ZM76.6 91.7L75.4 90.1L76.2 88.1L83.1 86.2L79.4 91.9ZM66.2 72.4L67.8 70.2L81.2 62L82.9 64L86.4 62.5L90.8 62.1L93.2 60.3L92.7 63.9L90.2 70.3L84.3 74.3L80.4 74.8L78.5 76.2L77.3 74.9L75.5 67.5Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M51.1 96.3L51.7 92.3L53.7 94.4L57.7 91L58.3 79.9L57.1 76.3L62.7 69.1L62.6 73.2L64.8 73.6L70.2 71.7L75.4 68.2L76.6 75.3L78 76.9L84.4 75.1L91.6 70.3L92.5 70.6L90.5 74.5L89 81.3L86.2 83.8L77.9 86.2L75 88.4L74.6 90.2L75.7 92.1L79.1 93.7L76.3 98.8L72.8 102.3L64.7 104.5L62.7 106.7L56.3 105.2L52.9 106.6L53.5 100.2ZM93.6 51.8L95.6 51L93 59.3L90.9 61.3L82.6 63L85 57.3ZM107 50.7L106.2 50.8L106.7 50ZM100.3 56.1L100.1 55.2L101.5 53.9Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--8">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M74 100L69.1 107.9L63.5 112.1L48.1 109.9L46.3 106.3L46.3 97.7L50.1 91.6L53 107.5L55.7 104.8L60 106L66.8 105.7L68.5 104.4L67.3 101.3ZM78.3 87.5L76.3 84.9L78.6 81.7L86.2 81.7L82.1 87.5ZM45.7 91.4L50.4 83.2L48.3 80.6L56 71.5L57.1 70.6L50.6 85.9L46 93.9L45 92.9ZM80.2 74L79.3 73.9L77.4 69.7L77.4 64.5L85 59.5L93.2 57.7L94.1 58.3L90.9 68.7L86.7 71.2L85.9 68.5L83.8 68.5ZM60.8 79.7L61.7 78.7L60.3 86.4L57.5 88.3L54.6 87.6Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M65.8 65.1L65.1 69.4L63.4 70.9L61.9 70.4L62.6 67.8ZM53 106.7L51.3 88.8L53.2 86.4L54.4 88.7L55.7 89.1L58 89L60.8 87.1L63.5 76.1L67.8 70L76.6 64.1L76.8 70L79 74.9L81.3 74.2L82.1 71.8L84.6 69.1L85.2 68.9L85.5 71.5L86.8 72.1L90.3 70.2L95.7 66.6L92.8 78L87 80.4L78.7 80.7L76 83.1L76.4 87.3L79.7 88.9L82.2 88.8L80.1 92.8L76.3 97.1L72 99.6L66.6 100.8L66.4 102.4L67.8 104L66.6 105L60.4 105.2L55.6 103.8ZM87 58.4L86.1 57.5L87 55.1L89.8 50.9L95.7 49.4L99.3 47.3L94 56.2Z" />
+          </g>
+          <g class="p5-loader-hat-frame p5-loader-hat-frame--9">
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-outer)" d="M65.4 72.8L66.2 72.5L64.4 81.2L62 85.4L59.7 86.7L57.4 84.7ZM94.1 58L90.2 70.6L88.3 70.6L88.3 64.5L86.5 64.5L82.5 68.7L80.7 73.3L76.9 69.9L76.6 66.8L77.9 64L85.2 59.5L92.9 57.4ZM51.1 90.1L52.3 106.3L53.9 106.6L57.2 104.5L63.6 107L70.1 105.5L69.1 107.9L65.6 110.9L63.5 112.1L59.6 112.1L47.9 109.8L46.3 106.3L46.3 97.7ZM56.1 71.4L57.1 70.6L50.6 85.9L46.1 93.9L45 92.9L45.7 91.4L50.4 83.2L48.3 80.6ZM68.7 100L68.2 99.1L69.3 98.4L76.1 96.9L73.5 100.7ZM78.8 85.6L78.7 81.8L80.5 79.1L83.8 78.2L87.5 79.3L83.2 85.9Z" />
+            <path fill-rule="evenodd" fill="var(--p5l-hat-flame-inner)" d="M95.3 65.9L98.4 62.3L103.1 59.3L98.9 66.8L97 73.9L95 76.3L89.6 78.3L81.4 77.6L78.8 79.8L77.5 84.3L78.5 86.5L81.8 87.1L81 90L74.9 96.3L67.2 99L68.1 100.6L74.2 102.1L66.8 106L61.8 106L57.3 103.8L53.1 105.7L52.2 93.6L54.2 84L56 81.3L57.8 86.6L60.2 87.4L62.5 86.1L65.1 81.6L67.4 71.4L71.6 65.1L79.5 60.1L76.2 65.4L76.1 68.9L76.9 71.3L80.3 74.5L81.5 74L83.8 68.3L87 65.2L87.7 65.6L87.4 70.6L88.8 71.9L90.7 71.3ZM103.9 44.3L97.1 53.8L90.8 57.3L89.7 55.8L91.7 50.9L94.4 48.7ZM67.3 64.6L66.5 67.2L65.6 67.1L65.4 65.9Z" />
+          </g>
+        </svg>
+        <svg class="p5-loader-svg p5-loader-svg--runner" viewBox="0 0 116 96" fill="none" aria-hidden="true">
+                <!-- 动态漫画速度线 -->
+                <g class="p5-loader-run-speedlines" stroke="var(--p5l-runner-spark)" stroke-width="2.4" stroke-linecap="square">
+                  <line x1="8" y1="30" x2="28" y2="30" />
+                  <line x1="4" y1="47" x2="22" y2="47" />
+                  <line x1="12" y1="65" x2="32" y2="65" />
+                </g>
+                <!-- 地面斜切暗影 -->
+                <polygon points="24,86 92,83 84,89 18,90" fill="var(--p5l-runner-shadow)" opacity="0.88" />
+        
+                <!-- Frame 0：大步腾空跨出（右腿前伸、左腿后蹬、长风衣后扬） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--0">
+                  <!-- 猩红偏移残影 -->
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="67" cy="21" r="8.2" />
+                    <path d="M58 30 L72 32 L63 55 L46 53 Z" />
+                    <path d="M52 38 L22 49 L35 55 L19 63 L49 57 Z" />
+                  </g>
+                  <!-- 主体高反差剪影 -->
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="67" cy="21" r="8.2" />
+                    <!-- 锐利飘逸刘海 -->
+                    <polygon points="73,16 82,19 74,23" />
+                    <polygon points="59,17 51,14 58,23" />
+                    <!-- 躯干 -->
+                    <path d="M58 30 L72 32 L63 55 L46 53 Z" />
+                    <!-- 飞扬长风衣尾摆 -->
+                    <path d="M52 38 L21 48 L35 54 L17 62 L49 56 Z" />
+                    <!-- 前摆右臂（持弯肘冲刺） -->
+                    <path d="M68 35 L86 42 L95 33 L91 29 L83 36 L67 30 Z" />
+                    <!-- 后摆左臂 -->
+                    <path d="M56 35 L38 42 L31 53 L36 56 L43 46 L59 40 Z" />
+                    <!-- 前伸右腿 -->
+                    <path d="M58 53 L78 60 L92 77 L85 81 L72 66 L52 57 Z" />
+                    <!-- 后蹬左腿 -->
+                    <path d="M50 53 L34 67 L22 72 L24 78 L40 72 L57 57 Z" />
+                  </g>
+                  <!-- 脚下尘烟星芒 -->
+                  <polygon points="22,82 27,76 30,83 36,80 30,86" fill="var(--p5l-runner-spark)" />
+                </g>
+        
+                <!-- Frame 1：着地缓冲（重心下沉、膝盖微屈、风衣上扬） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--1">
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="65" cy="24" r="8.2" />
+                    <path d="M56 33 L70 35 L62 58 L46 56 Z" />
+                    <path d="M50 40 L20 42 L34 50 L23 58 L49 57 Z" />
+                  </g>
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="65" cy="24" r="8.2" />
+                    <polygon points="71,19 80,22 72,26" />
+                    <polygon points="57,20 49,17 56,26" />
+                    <path d="M56 33 L70 35 L62 58 L46 56 Z" />
+                    <path d="M50 40 L20 42 L34 50 L23 58 L49 57 Z" />
+                    <path d="M67 38 L82 48 L88 41 L84 37 L79 42 L66 34 Z" />
+                    <path d="M55 38 L42 47 L38 58 L44 59 L47 50 L58 43 Z" />
+                    <path d="M58 56 L73 66 L76 84 L69 85 L66 69 L51 60 Z" />
+                    <path d="M49 56 L36 69 L32 82 L38 84 L43 72 L56 60 Z" />
+                  </g>
+                  <polygon points="69,85 77,81 75,88" fill="var(--p5l-runner-spark)" />
+                </g>
+        
+                <!-- Frame 2：中段交替（双腿交错蓄力、重心最低） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--2">
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="64" cy="26" r="8.2" />
+                    <path d="M55 35 L69 37 L61 60 L46 58 Z" />
+                    <path d="M50 42 L22 50 L36 55 L25 65 L49 60 Z" />
+                  </g>
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="64" cy="26" r="8.2" />
+                    <polygon points="70,21 79,24 71,28" />
+                    <polygon points="56,22 48,20 55,28" />
+                    <path d="M55 35 L69 37 L61 60 L46 58 Z" />
+                    <path d="M50 42 L22 50 L36 55 L25 65 L49 60 Z" />
+                    <path d="M65 40 L74 54 L66 60 L63 56 L68 51 L62 41 Z" />
+                    <path d="M55 40 L48 53 L56 59 L60 55 L54 51 L59 42 Z" />
+                    <path d="M56 58 L62 72 L56 86 L49 85 L54 72 L49 61 Z" />
+                    <path d="M52 58 L69 65 L61 77 L56 74 L61 67 L48 61 Z" />
+                  </g>
+                </g>
+        
+                <!-- Frame 3：反向腾空跨步（左腿高抬前冲、右腿全力后蹬） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--3">
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="68" cy="20" r="8.2" />
+                    <path d="M59 29 L73 31 L64 54 L47 52 Z" />
+                    <path d="M53 37 L18 45 L33 52 L16 59 L50 55 Z" />
+                  </g>
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="68" cy="20" r="8.2" />
+                    <polygon points="74,15 84,18 75,22" />
+                    <polygon points="60,16 51,12 59,22" />
+                    <path d="M59 29 L73 31 L64 54 L47 52 Z" />
+                    <path d="M53 37 L18 45 L33 52 L16 59 L50 55 Z" />
+                    <path d="M69 34 L88 38 L94 28 L89 25 L84 33 L68 29 Z" />
+                    <path d="M57 34 L36 41 L27 50 L32 54 L41 46 L60 39 Z" />
+                    <path d="M59 52 L83 58 L89 75 L82 78 L76 64 L53 56 Z" />
+                    <path d="M51 52 L32 64 L18 67 L20 74 L37 70 L57 56 Z" />
+                  </g>
+                  <polygon points="18,79 24,74 26,81 32,79 26,85" fill="var(--p5l-runner-spark)" />
+                </g>
+        
+                <!-- Frame 4：反向落脚蹬伸（前脚压地、风衣翻卷） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--4">
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="66" cy="23" r="8.2" />
+                    <path d="M57 32 L71 34 L63 57 L47 55 Z" />
+                    <path d="M51 39 L22 39 L36 48 L22 56 L50 56 Z" />
+                  </g>
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="66" cy="23" r="8.2" />
+                    <polygon points="72,18 81,21 73,25" />
+                    <polygon points="58,19 50,16 57,25" />
+                    <path d="M57 32 L71 34 L63 57 L47 55 Z" />
+                    <path d="M51 39 L22 39 L36 48 L22 56 L50 56 Z" />
+                    <path d="M67 37 L83 45 L89 37 L84 34 L79 40 L66 33 Z" />
+                    <path d="M56 37 L41 45 L35 55 L41 58 L46 49 L59 42 Z" />
+                    <path d="M59 55 L75 65 L80 83 L73 84 L68 68 L52 59 Z" />
+                    <path d="M50 55 L38 68 L35 81 L41 83 L45 71 L56 59 Z" />
+                  </g>
+                  <polygon points="72,85 81,82 78,89" fill="var(--p5l-runner-spark)" />
+                </g>
+        
+                <!-- Frame 5：提膝蓄力准备起跳（动作紧收、衔接 Frame 0 爆发） -->
+                <g class="p5-loader-run-frame p5-loader-run-frame--5">
+                  <g transform="translate(-4, 2)" fill="var(--p5l-runner-shadow)" opacity="0.82">
+                    <circle cx="65" cy="25" r="8.2" />
+                    <path d="M56 34 L70 36 L62 59 L47 57 Z" />
+                    <path d="M51 41 L24 49 L38 54 L27 63 L50 59 Z" />
+                  </g>
+                  <g fill="var(--p5l-runner-fill)">
+                    <circle cx="65" cy="25" r="8.2" />
+                    <polygon points="71,20 80,23 72,27" />
+                    <polygon points="57,21 49,19 56,27" />
+                    <path d="M56 34 L70 36 L62 59 L47 57 Z" />
+                    <path d="M51 41 L24 49 L38 54 L27 63 L50 59 Z" />
+                    <path d="M66 39 L78 50 L72 56 L68 52 L72 48 L63 40 Z" />
+                    <path d="M56 39 L46 51 L54 58 L58 54 L52 50 L59 41 Z" />
+                    <path d="M57 57 L64 71 L60 85 L53 84 L57 72 L50 60 Z" />
+                    <path d="M53 57 L73 63 L66 76 L60 73 L64 66 L49 60 Z" />
+                  </g>
+                </g>
+              </svg>
+      </div>
+
+      <div class="p5-loader-wordmark">
+        <div id="p5-loader-phrase-source">
+          <span class="p5-loader-phrase" aria-label="Take Your Time">
+            <span class="p5-loader-char p5-loader-char--cap p5-loader-char--t1" style="--i:0">T</span>
+            <span class="p5-loader-char" style="--i:1">a</span>
+            <span class="p5-loader-char" style="--i:2">k</span>
+            <span class="p5-loader-char" style="--i:3">e</span>
+            <span class="p5-loader-space" aria-hidden="true"></span>
+            <span class="p5-loader-char p5-loader-char--cap p5-loader-char--y" style="--i:4">Y</span>
+            <span class="p5-loader-char" style="--i:5">o</span>
+            <span class="p5-loader-char" style="--i:6">u</span>
+            <span class="p5-loader-char" style="--i:7">r</span>
+            <span class="p5-loader-space" aria-hidden="true"></span>
+            <span class="p5-loader-char p5-loader-char--cap p5-loader-char--t2" style="--i:8">T</span>
+            <span class="p5-loader-char" style="--i:9">i</span>
+            <span class="p5-loader-char" style="--i:10">m</span>
+            <span class="p5-loader-char" style="--i:11">e</span>
+          </span>
+        </div>
+        <div class="p5-loader-scan" aria-hidden="true"></div>
+      </div>
+
+      <span class="p5-loader-subtag" id="p5-loader-subtag">INITIALIZING PALACE</span>
+    </div>
+  </div>
+
+  <div
+    id="p5-loader-corner"
+    class="p5-loader-corner"
+    data-visible="false"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="p5-loader-corner-card">
+      <div class="p5-loader-corner-icon" data-slot="icon"></div>
+      <div class="p5-loader-corner-body">
+        <div data-slot="phrase"></div>
+        <div class="p5-loader-scan" aria-hidden="true"></div>
+        <span class="p5-loader-corner-note" id="p5-loader-corner-note">后台同步中 · 可继续浏览</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initP5Loader, type P5LoaderConfig } from './p5Loader';
+
+  const shell = document.getElementById('p5-loader-shell');
+  let overrides: Partial<P5LoaderConfig> | undefined;
+  try {
+    if (shell?.dataset.p5Config) {
+      overrides = JSON.parse(shell.dataset.p5Config) as Partial<P5LoaderConfig>;
+    }
+  } catch {
+    /* Fall back to default config. */
+  }
+  initP5Loader(overrides);
+</script>
