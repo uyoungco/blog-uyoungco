@@ -551,28 +551,37 @@ html {
   color: var(--nav-keycap-hover-text);
 }
 
-:root[data-theme="metaverse-dark"]:not([data-page-theme]) .p5-header .p5-appearance-menu,
+/* 外观切换面板双模式纯颜色映射（第三学期丸喜白蓝鎏金） */
 :root[data-theme="maruki-light"] .p5-header .p5-appearance-menu {
-  background: var(--nav-menu-bg);
-  color: var(--nav-menu-text);
-  border-color: var(--nav-menu-border);
-  box-shadow: 6px 6px 0 var(--nav-menu-shadow);
-}
-
-:root[data-theme="metaverse-dark"]:not([data-page-theme]) .p5-header .p5-appearance-title,
-:root[data-theme="maruki-light"] .p5-header .p5-appearance-title {
-  color: var(--nav-menu-title);
-  border-block-end-color: var(--nav-menu-title-border);
-}
-
-:root[data-theme="metaverse-dark"]:not([data-page-theme]) .p5-header .p5-appearance-menu label:hover,
-:root[data-theme="maruki-light"] .p5-header .p5-appearance-menu label:hover {
-  color: var(--nav-menu-hover);
-}
-
-:root[data-theme="metaverse-dark"]:not([data-page-theme]) .p5-header .p5-appearance-menu input,
-:root[data-theme="maruki-light"] .p5-header .p5-appearance-menu input {
-  accent-color: var(--nav-menu-accent);
+  --p5am-bg: #FFFFFF;
+  --p5am-dot: rgba(21, 62, 144, 0.05);
+  --p5am-border: #153E90;
+  --p5am-shadow: #C59B27;
+  --p5am-shadow-deep: rgba(21, 62, 144, 0.18);
+  --p5am-head-bg: #153E90;
+  --p5am-head-text: #FFFFFF;
+  --p5am-head-border: #C59B27;
+  --p5am-head-pill-bg: #C59B27;
+  --p5am-head-pill-text: #081226;
+  --p5am-diamond: #F4D77B;
+  --p5am-opt-bg: #F4F8FF;
+  --p5am-opt-border: rgba(21, 62, 144, 0.18);
+  --p5am-opt-hover-bg: #E8F0FE;
+  --p5am-opt-hover-border: #153E90;
+  --p5am-opt-text: #0E1C36;
+  --p5am-opt-hint: #536687;
+  --p5am-active-bg: #153E90;
+  --p5am-active-text: #FFFFFF;
+  --p5am-active-hint: #D9E8FF;
+  --p5am-active-shadow: #C59B27;
+  --p5am-star: #F4D77B;
+  --p5am-dot-ring: rgba(21, 62, 144, 0.36);
+  --p5am-foot-bg: #F4F7FC;
+  --p5am-foot-text: #536687;
+  --p5am-foot-border: rgba(21, 62, 144, 0.18);
+  --p5am-kbd-bg: #FFFFFF;
+  --p5am-kbd-text: #153E90;
+  --p5am-kbd-border: #153E90;
 }
 
 @media (max-width: 860px) {

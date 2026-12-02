@@ -480,40 +480,354 @@ img { display: block; max-inline-size: 100%; }
 .p5-appearance { position: relative; }
 .p5-appearance summary::-webkit-details-marker { display: none; }
 
+/* 外观切换面板：P5R 剪纸斜切双层卡片 + 独立局部语义变量（零侵入导航栏） */
 .p5-appearance-menu {
+  --p5am-bg: #101118;
+  --p5am-dot: rgba(255, 255, 255, 0.048);
+  --p5am-border: #ECEEF3;
+  --p5am-shadow: #E60012;
+  --p5am-shadow-deep: rgba(0, 0, 0, 0.62);
+  --p5am-head-bg: #08090D;
+  --p5am-head-text: #FFFFFF;
+  --p5am-head-border: #E60012;
+  --p5am-head-pill-bg: #E60012;
+  --p5am-head-pill-text: #FFFFFF;
+  --p5am-diamond: #E60012;
+  --p5am-opt-bg: #181A24;
+  --p5am-opt-border: rgba(236, 238, 243, 0.16);
+  --p5am-opt-hover-bg: #222434;
+  --p5am-opt-hover-border: rgba(236, 238, 243, 0.55);
+  --p5am-opt-text: #ECEEF3;
+  --p5am-opt-hint: #949AA8;
+  --p5am-active-bg: #E60012;
+  --p5am-active-text: #FFFFFF;
+  --p5am-active-hint: rgba(255, 255, 255, 0.88);
+  --p5am-active-shadow: #FFFFFF;
+  --p5am-star: #FFFFFF;
+  --p5am-dot-ring: rgba(236, 238, 243, 0.42);
+  --p5am-foot-bg: rgba(8, 9, 13, 0.72);
+  --p5am-foot-text: #949AA8;
+  --p5am-foot-border: rgba(236, 238, 243, 0.14);
+  --p5am-kbd-bg: #1E202C;
+  --p5am-kbd-text: #FFFFFF;
+  --p5am-kbd-border: #E60012;
+
   pointer-events: auto;
   position: absolute;
-  inset: calc(100% + 0.65rem) 0 auto auto;
-  min-inline-size: 11.2rem;
+  inset: calc(100% + 0.75rem) 0 auto auto;
+  inline-size: 16.4rem;
+  max-inline-size: min(86vw, 17rem);
   margin: 0;
-  padding: 0.85rem 0.9rem;
-  border: 2.5px solid var(--p5-cream);
-  background: var(--p5-ink);
-  color: var(--p5-cream);
-  box-shadow: 6px 6px 0 var(--p5-red);
-  transform: skew(-4deg);
+  padding: 0;
+  border: 2.5px solid var(--p5am-border);
+  background-color: var(--p5am-bg);
+  background-image: radial-gradient(var(--p5am-dot) 1px, transparent 1.1px);
+  background-size: 6px 6px;
+  color: var(--p5am-opt-text);
+  box-shadow: 7px 7px 0 var(--p5am-shadow), 11px 11px 0 var(--p5am-shadow-deep);
+  transform-origin: top right;
+  transform: rotate(-1deg);
+  isolation: isolate;
 }
-.p5-appearance-menu > * { transform: skew(4deg); }
-.p5-appearance-title {
-  margin: 0 0 0.5rem;
-  padding-block-end: 0.32rem;
-  border-block-end: 2px solid var(--p5-red);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #ff7b83;
+
+.p5-appearance[open] .p5-appearance-menu {
+  animation: p5AppearancePop 0.22s var(--ease-snap) both;
 }
-.p5-appearance-menu label {
+
+@keyframes p5AppearancePop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92) rotate(-2.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-1deg);
+  }
+}
+
+/* 右上角指向触发按钮的斜切尖角 */
+.p5-appearance-menu::before {
+  content: "";
+  position: absolute;
+  inset: -11px 13px auto auto;
+  inline-size: 16px;
+  block-size: 10px;
+  background: var(--p5am-border);
+  clip-path: polygon(58% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+}
+.p5-appearance-menu::after {
+  content: "";
+  position: absolute;
+  inset: -7px 15px auto auto;
+  inline-size: 12px;
+  block-size: 8px;
+  background: var(--p5am-head-bg);
+  clip-path: polygon(58% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+}
+
+/* 顶部斜切标题栏 */
+.p5-appearance-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.3rem 0.25rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
+  padding: 0.62rem 0.85rem 0.58rem;
+  background: var(--p5am-head-bg);
+  border-block-end: 2.5px solid var(--p5am-head-border);
 }
-.p5-appearance-menu label:hover { color: #ff7b83; }
-.p5-appearance-menu input { accent-color: var(--p5-red-vivid); }
+
+.p5-appearance-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--display-en);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--p5am-head-text);
+  white-space: nowrap;
+}
+
+.p5-appearance-diamond {
+  display: inline-block;
+  inline-size: 0.44rem;
+  block-size: 0.44rem;
+  background: var(--p5am-diamond);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.p5-appearance-mode-pill {
+  padding: 0.14rem 0.44rem;
+  background: var(--p5am-head-pill-bg);
+  color: var(--p5am-head-pill-text);
+  font-family: var(--display-en);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  transform: skew(-10deg);
+  white-space: nowrap;
+}
+
+/* 选项列表容器 */
+.p5-appearance-list {
+  display: grid;
+  gap: 0.48rem;
+  padding: 0.72rem 0.76rem;
+}
+
+/* 单个主题斜切选项卡 */
+.p5-appearance-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.52rem 0.68rem 0.54rem 0.62rem;
+  border: 1.8px solid var(--p5am-opt-border);
+  background: var(--p5am-opt-bg);
+  color: var(--p5am-opt-text);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.18s var(--ease-snap),
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.18s ease;
+}
+
+/* 左侧微斜装饰竖条 */
+.p5-appearance-option::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  inline-size: 4px;
+  background: var(--p5am-shadow);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 0.16s ease, transform 0.2s var(--ease-snap);
+}
+
+.p5-appearance-option:hover {
+  background: var(--p5am-opt-hover-bg);
+  border-color: var(--p5am-opt-hover-border);
+  transform: translate(-2px, -1px);
+}
+.p5-appearance-option:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.p5-appearance-option:has(.p5-appearance-radio:focus-visible) {
+  outline: 2.5px solid var(--p5am-shadow);
+  outline-offset: 2px;
+}
+
+/* 选中态：P5R 招牌斜切反色高亮带 */
+.p5-appearance-option.is-active {
+  background: var(--p5am-active-bg);
+  border-color: var(--p5am-active-bg);
+  color: var(--p5am-active-text);
+  box-shadow: 4px 4px 0 var(--p5am-active-shadow);
+  transform: translate(-3px, -1px) rotate(-0.8deg);
+}
+.p5-appearance-option.is-active::before {
+  opacity: 0;
+}
+
+/* 视觉隐藏原生 radio，保留完整无障碍键盘语义 */
+.p5-appearance-radio {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* 主题双色斜切色卡徽标 */
+.p5-appearance-swatch {
+  position: relative;
+  display: block;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border: 2px solid var(--p5am-border);
+  background: #0B0C10;
+  transform: skew(-10deg) rotate(-3deg);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.p5-appearance-option.is-active .p5-appearance-swatch {
+  border-color: var(--p5am-active-text);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.42);
+}
+.p5-appearance-swatch-a,
+.p5-appearance-swatch-b {
+  position: absolute;
+  inset: 0;
+}
+
+/* 暖纸浅色（丸喜白蓝鎏金）色卡 */
+.p5-appearance-option[data-swatch="light"] .p5-appearance-swatch-a {
+  background: linear-gradient(135deg, #FFFFFF 0 54%, #153E90 54% 100%);
+}
+.p5-appearance-option[data-swatch="light"] .p5-appearance-swatch-b {
+  background: linear-gradient(135deg, transparent 47%, #C59B27 47% 58%, transparent 58%);
+}
+
+/* 暗夜宫殿（红黑异世界）色卡 */
+.p5-appearance-option[data-swatch="dark"] .p5-appearance-swatch-a {
+  background: linear-gradient(135deg, #0B0C10 0 54%, #E60012 54% 100%);
+}
+.p5-appearance-option[data-swatch="dark"] .p5-appearance-swatch-b {
+  background: linear-gradient(135deg, transparent 48%, #FFFFFF 48% 56%, transparent 56%);
+}
+
+/* 跟随设备（昼夜对角劈开）色卡 */
+.p5-appearance-option[data-swatch="auto"] .p5-appearance-swatch-a {
+  background: linear-gradient(135deg, #F4F7FC 0 49%, #0B0C10 51% 100%);
+}
+.p5-appearance-option[data-swatch="auto"] .p5-appearance-swatch-b {
+  background: linear-gradient(135deg, transparent 45%, #153E90 45% 50%, #E60012 50% 55%, transparent 55%);
+}
+
+/* 双行文案 */
+.p5-appearance-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-inline-size: 0;
+}
+.p5-appearance-name {
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.p5-appearance-hint {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--p5am-opt-hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p5-appearance-option.is-active .p5-appearance-hint {
+  color: var(--p5am-active-hint);
+}
+
+/* 右侧选中星标 / 未选中斜切菱形框 */
+.p5-appearance-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex-shrink: 0;
+}
+.p5-appearance-mark svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  color: var(--p5am-star);
+  transform: rotate(10deg);
+  filter: drop-shadow(1.5px 1.5px 0 rgba(0, 0, 0, 0.45));
+}
+.p5-appearance-dot {
+  display: block;
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  border: 1.8px solid var(--p5am-dot-ring);
+  transform: rotate(45deg);
+  transition: border-color 0.16s ease, transform 0.18s var(--ease-snap);
+}
+.p5-appearance-option:hover .p5-appearance-dot {
+  border-color: var(--p5am-shadow);
+  transform: rotate(45deg) scale(1.18);
+}
+
+/* 底部快捷键提示栏 */
+.p5-appearance-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.46rem 0.85rem 0.5rem;
+  background: var(--p5am-foot-bg);
+  border-block-start: 1.5px dashed var(--p5am-foot-border);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--p5am-foot-text);
+}
+
+.p5-appearance-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+.p5-appearance-keys kbd {
+  display: inline-block;
+  padding: 0.06rem 0.36rem;
+  background: var(--p5am-kbd-bg);
+  color: var(--p5am-kbd-text);
+  border: 1.5px solid var(--p5am-kbd-border);
+  font-family: var(--display-en);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  transform: skew(-8deg);
+}
 
 .menu-toggle { display: none; }
 

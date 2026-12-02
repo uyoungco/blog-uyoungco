@@ -311,32 +311,75 @@ export default function SiteChrome({
               </summary>
               <fieldset className="p5-appearance-menu">
                 <legend className="sr-only">页面外观</legend>
-                <p className="p5-appearance-title" aria-hidden="true">
-                  PALACE APPEARANCE
-                </p>
-                {(
-                  [
-                    ['maruki-light', '暖纸浅色'],
-                    ['metaverse-dark', '暗夜宫殿'],
-                    ['auto', '跟随设备'],
-                  ] as const
-                ).map(([value, label]) => (
-                  <label key={value}>
-                    <input
-                      type="radio"
-                      name="appearance"
-                      value={value}
-                      checked={appearance === value}
-                      onChange={(event) => {
-                        const trigger =
-                          appearanceMenu.current?.querySelector('summary') ?? event.currentTarget;
-                        chooseAppearance(value, trigger);
-                        trigger.focus();
-                      }}
-                    />
-                    <span>{label}</span>
-                  </label>
-                ))}
+                <div className="p5-appearance-head" aria-hidden="true">
+                  <span className="p5-appearance-title">
+                    <span className="p5-appearance-diamond" />
+                    PALACE APPEARANCE
+                  </span>
+                  <span className="p5-appearance-mode-pill">
+                    {light ? '3RD SEM' : 'METAVERSE'}
+                  </span>
+                </div>
+                <div className="p5-appearance-list">
+                  {(
+                    [
+                      ['maruki-light', '暖纸浅色', '第三学期 · 理想现实', 'light'],
+                      ['metaverse-dark', '暗夜宫殿', '异世界 · 红黑殿堂', 'dark'],
+                      ['auto', '跟随设备', '自动同步系统昼夜', 'auto'],
+                    ] as const
+                  ).map(([value, label, hint, swatch]) => {
+                    const checked = appearance === value;
+                    return (
+                      <label
+                        key={value}
+                        className={`p5-appearance-option${checked ? ' is-active' : ''}`}
+                        data-swatch={swatch}
+                      >
+                        <input
+                          className="p5-appearance-radio"
+                          type="radio"
+                          name="appearance"
+                          value={value}
+                          checked={checked}
+                          onChange={(event) => {
+                            const trigger =
+                              appearanceMenu.current?.querySelector('summary') ?? event.currentTarget;
+                            chooseAppearance(value, trigger);
+                            trigger.focus();
+                          }}
+                        />
+                        <span className="p5-appearance-swatch" aria-hidden="true">
+                          <span className="p5-appearance-swatch-a" />
+                          <span className="p5-appearance-swatch-b" />
+                        </span>
+                        <span className="p5-appearance-copy">
+                          <span className="p5-appearance-name">{label}</span>
+                          <span className="p5-appearance-hint">{hint}</span>
+                        </span>
+                        <span className="p5-appearance-mark" aria-hidden="true">
+                          {checked ? (
+                            <svg viewBox="0 0 24 24">
+                              <path
+                                fill="currentColor"
+                                d="M12 1.5l2.9 7.1 7.6.7-5.8 5 1.8 7.5L12 17.7l-6.5 4.1 1.8-7.5-5.8-5 7.6-.7z"
+                              />
+                            </svg>
+                          ) : (
+                            <span className="p5-appearance-dot" />
+                          )}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+                <div className="p5-appearance-foot" aria-hidden="true">
+                  <span>快捷切换昼夜</span>
+                  <span className="p5-appearance-keys">
+                    <kbd>Shift</kbd>
+                    <span>+</span>
+                    <kbd>T</kbd>
+                  </span>
+                </div>
               </fieldset>
             </details>
             <button
