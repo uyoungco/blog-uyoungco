@@ -12,6 +12,7 @@ export interface P5LoaderConfig {
   splashExitMs: number;
   fastThresholdMs: number;
   skipFullOnFast: boolean;
+  skipFullOnVisited: boolean;
   minTransitionDuration: number;
   maxRouteTimeout: number;
 }
@@ -26,11 +27,14 @@ export interface P5LoaderAPI {
   hideCorner(): void;
   mountLocal(targetEl: Element | null, options?: { note?: string }): void;
   unmountLocal(targetEl: Element | null): void;
+  hasVisited(target?: string | URL): boolean;
+  clearVisited(): void;
 }
 
 interface AstroBeforePreparationEvent extends Event {
   from: URL;
   to: URL;
+  navigationType?: 'push' | 'replace' | 'traverse';
   sourceElement?: Element;
   loader: () => Promise<void>;
 }
@@ -44,8 +48,48 @@ declare global {
 }
 
 export const P5_SPLASH_SESSION_KEY = 'p5r-take-your-time-splash-seen';
+const P5_VISITED_SESSION_KEY = 'p5r-take-your-time-visited-routes';
+const MAX_VISITED_ROUTES = 200;
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+function normalizeRouteKey(input: URL | Location | string): string {
+  const url =
+    typeof input === 'string'
+      ? new URL(input, window.location.origin)
+      : input instanceof URL
+        ? input
+        : new URL(input.href);
+  const path = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+  return `${path}${url.search}`;
+}
+
+function loadVisitedRoutes(): Set<string> {
+  const set = new Set<string>();
+  try {
+    const raw = sessionStorage.getItem(P5_VISITED_SESSION_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (typeof item === 'string') set.add(item);
+        }
+      }
+    }
+  } catch {
+    /* Ignore storage errors. */
+  }
+  return set;
+}
+
+function saveVisitedRoutes(set: Set<string>): void {
+  try {
+    const items = [...set].slice(-MAX_VISITED_ROUTES);
+    sessionStorage.setItem(P5_VISITED_SESSION_KEY, JSON.stringify(items));
+  } catch {
+    /* Ignore storage errors. */
+  }
+}
 
 function isReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,9 +149,21 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
     splashExitMs: overrides?.splashExitMs ?? 420,
     fastThresholdMs: overrides?.fastThresholdMs ?? 120,
     skipFullOnFast: overrides?.skipFullOnFast ?? false,
+    skipFullOnVisited: overrides?.skipFullOnVisited ?? true,
     minTransitionDuration: overrides?.minTransitionDuration ?? 260,
     maxRouteTimeout: overrides?.maxRouteTimeout ?? 8000,
   };
+
+  // 记录本会话已访问过的路由（初始化即包含当前首屏页面）
+  const visitedRoutes = loadVisitedRoutes();
+  const markVisited = (input: URL | Location | string) => {
+    const key = normalizeRouteKey(input);
+    if (!visitedRoutes.has(key)) {
+      visitedRoutes.add(key);
+      saveVisitedRoutes(visitedRoutes);
+    }
+  };
+  markVisited(window.location);
 
   let state: 'idle' | 'entering' | 'holding' | 'exiting' = 'idle';
   let activeRunId = 0;
@@ -118,7 +174,19 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
   let routeSafetyTimer: number | undefined;
   let splashMaxTimer: number | undefined;
   let cornerAutoTimer: number | undefined;
+  let routeCornerTimer: number | undefined;
   let routeCornerActive = false;
+
+  const clearRouteCorner = () => {
+    if (routeCornerTimer !== undefined) {
+      window.clearTimeout(routeCornerTimer);
+      routeCornerTimer = undefined;
+    }
+    if (routeCornerActive) {
+      routeCornerActive = false;
+      api.hideCorner();
+    }
+  };
 
   const clearRouteTimers = () => {
     if (routeFastTimer !== undefined) {
@@ -338,6 +406,19 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
         }
       }, 240);
     },
+
+    hasVisited(target = window.location.href) {
+      return visitedRoutes.has(normalizeRouteKey(target));
+    },
+
+    clearVisited() {
+      visitedRoutes.clear();
+      try {
+        sessionStorage.removeItem(P5_VISITED_SESSION_KEY);
+      } catch {
+        /* Ignore storage errors. */
+      }
+    },
   };
 
   // 初始化图标属性
@@ -347,21 +428,46 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
   document.addEventListener('astro:before-preparation', (rawEvent) => {
     const event = rawEvent as AstroBeforePreparationEvent;
 
-    // 同一页面仅 hash 锚点滚动时不触发全屏过场
+    // 同一页面仅 hash 锚点滚动时不触发过场
     if (event.from.pathname === event.to.pathname && event.from.search === event.to.search) {
       return;
     }
 
     const trigger = event.sourceElement?.closest?.('[data-transition]');
     const rawMode = trigger?.getAttribute('data-transition');
-    const mode: P5LoaderRouteMode =
-      rawMode === 'none' || rawMode === 'corner' || rawMode === 'full' ? rawMode : config.defaultRouteMode;
+    const explicitMode = rawMode === 'none' || rawMode === 'corner' || rawMode === 'full' ? rawMode : null;
+    const mode: P5LoaderRouteMode = explicitMode ?? config.defaultRouteMode;
 
     if (mode === 'none') return;
 
+    // 显式指定右下角轻量加载
     if (mode === 'corner') {
+      clearRouteCorner();
       routeCornerActive = true;
       api.showCorner('切换页面中…');
+      return;
+    }
+
+    // 方案 A：已访问过的路由或浏览器前进/后退默认降级为秒切，仅慢网超过阈值时浮现右下角轻量角标
+    const targetKey = normalizeRouteKey(event.to);
+    const isRevisit = visitedRoutes.has(targetKey) || event.navigationType === 'traverse';
+    if (!explicitMode && config.skipFullOnVisited && isRevisit) {
+      clearRouteCorner();
+      const originalLoader = event.loader;
+      routeCornerTimer = window.setTimeout(() => {
+        routeCornerTimer = undefined;
+        routeCornerActive = true;
+        api.showCorner('正在同步页面…');
+      }, config.fastThresholdMs);
+
+      event.loader = async () => {
+        try {
+          await originalLoader();
+        } catch (error) {
+          clearRouteCorner();
+          throw error;
+        }
+      };
       return;
     }
 
@@ -380,7 +486,7 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
         }
       };
     } else {
-      // 完整过场模式（默认）：fetch 与 260ms 斜切闭合并行，确保幕布完全盖住后再执行 DOM 交换
+      // 完整过场模式（首次访问新路由）：fetch 与 260ms 斜切闭合并行，确保幕布完全盖住后再执行 DOM 交换
       event.loader = async () => {
         const enterPromise = api.beginRouteTransition({ label, forceImmediate: true });
         try {
@@ -394,13 +500,11 @@ export function initP5Loader(overrides?: Partial<P5LoaderConfig>): P5LoaderAPI |
   });
 
   document.addEventListener('astro:page-load', () => {
+    markVisited(window.location);
     if (routeActive) {
       void api.endRouteTransition();
     }
-    if (routeCornerActive) {
-      routeCornerActive = false;
-      api.hideCorner();
-    }
+    clearRouteCorner();
   });
 
   window.P5Loader = api;

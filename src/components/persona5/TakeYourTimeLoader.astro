@@ -9,6 +9,7 @@ type Props = {
   defaultRouteMode?: Exclude<P5LoaderRouteMode, 'none'>;
   fastThresholdMs?: number;
   skipFullOnFast?: boolean;
+  skipFullOnVisited?: boolean;
   minTransitionDuration?: number;
 };
 
@@ -20,6 +21,7 @@ const {
   defaultRouteMode = 'full',
   fastThresholdMs = 120,
   skipFullOnFast = false,
+  skipFullOnVisited = true,
   minTransitionDuration = 260,
 } = Astro.props;
 
@@ -31,6 +33,7 @@ const loaderConfig = JSON.stringify({
   defaultRouteMode,
   fastThresholdMs,
   skipFullOnFast,
+  skipFullOnVisited,
   minTransitionDuration,
 });
 ---
