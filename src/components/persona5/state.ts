@@ -11,7 +11,6 @@ import {
   BGM_DEFAULT_MODE,
   BGM_DEFAULT_VOLUME,
   bgmTracks,
-  type BgmEngineKind,
   type BgmPlayMode,
 } from '../../data/bgm';
 
@@ -95,7 +94,7 @@ export const bgmExpandedAtom = atom(false);
 export const bgmPlayingAtom = atom(false);
 export const bgmLoadingAtom = atom(false);
 export const bgmResumeHintAtom = atom(false);
-export const bgmEngineKindAtom = atom<BgmEngineKind>('idle');
+export const bgmBilingualAtom = atom(true);
 export const bgmToastAtom = atom<BgmToast>(null);
 
 export function readPreference(key: string) {
