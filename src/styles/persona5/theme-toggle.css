@@ -1460,8 +1460,9 @@ html {
   left: 50%;
   z-index: 95;
   pointer-events: none;
-  max-inline-size: min(92vw, 38rem);
-  padding: 0.62rem 1.35rem 0.62rem 1.15rem;
+  inline-size: max-content;
+  max-inline-size: min(calc(100vw - 2.5rem), 38rem);
+  padding: 0.64rem 1.35rem 0.64rem 1.45rem;
   background: var(--toast-bg);
   color: var(--toast-text);
   border: 2.5px solid var(--toast-border);
@@ -1489,22 +1490,30 @@ html {
 .p5-toast-inner {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   transform: skew(10deg);
   font-size: 0.88rem;
   font-weight: 800;
+  line-height: 1.35;
   letter-spacing: 0.03em;
 }
 
 .p5-toast-kicker {
+  flex-shrink: 0;
   padding: 0.12rem 0.48rem;
   background: var(--toast-accent);
   color: #FFFFFF;
   font-family: var(--display-en);
   font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.1em;
   white-space: nowrap;
+}
+
+.p5-toast-message {
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 :root[data-theme="maruki-light"] .p5-toast-kicker {
@@ -1524,10 +1533,31 @@ html {
     display: none;
   }
   .p5-cognitive-toast {
-    padding: 0.52rem 0.9rem;
+    top: calc(var(--p5-hud-nav-height, 4.6rem) + 0.65rem);
+    max-inline-size: calc(100vw - 2.25rem);
+    padding: 0.64rem 1.15rem 0.68rem 1.3rem;
+    border-width: 2px;
+    transform: translate(-50%, -14px) skew(-6deg) scale(0.95);
+  }
+  .p5-cognitive-toast::before {
+    inline-size: 5px;
+  }
+  .p5-cognitive-toast.is-visible {
+    transform: translate(-50%, 0) skew(-6deg) scale(1);
   }
   .p5-toast-inner {
-    font-size: 0.8rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.36rem;
+    transform: skew(6deg);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .p5-toast-kicker {
+    padding: 0.1rem 0.44rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
   }
 }
 

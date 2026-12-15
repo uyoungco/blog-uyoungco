@@ -404,7 +404,7 @@ export default function SiteChrome({
         {announcement && (
           <div className="p5-toast-inner">
             <span className="p5-toast-kicker">{light ? 'ACTUALIZATION' : 'TAKE YOUR HEART'}</span>
-            <span>{announcement}</span>
+            <span className="p5-toast-message">{announcement}</span>
           </div>
         )}
       </div>
